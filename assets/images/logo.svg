@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="شعار هومي هون">
+  <!-- Soft Navy Badge Container -->
+  <rect width="64" height="64" rx="16" fill="#1B2A4A"/>
+  <!-- Outer Wi-Fi / Steam Glow Arc (Yellow) -->
+  <path d="M20 23.5C23.2 19.6 27.4 17.5 32 17.5C36.6 17.5 40.8 19.6 44 23.5" stroke="#F4C430" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Inner Wi-Fi / Steam Arc (Yellow) -->
+  <path d="M24.5 27.5C26.6 25.1 29.2 23.8 32 23.8C34.8 23.8 37.4 25.1 39.5 27.5" stroke="#F4C430" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Glowing Lightbulb Filament / Core Drop -->
+  <circle cx="32" cy="30.5" r="2.7" fill="#D64045"/>
+  <!-- Subtle Filament Rays -->
+  <path d="M32 11.5V14" stroke="#F4C430" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M18.2 15.8L20 17.6" stroke="#F4C430" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+  <path d="M45.8 15.8L44 17.6" stroke="#F4C430" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+  <!-- Warm Home-Cooked Bowl / Cup Silhouette -->
+  <path d="M15 36.5H49V38.5C49 46.8 42.3 53 32 53C21.7 53 15 46.8 15 38.5V36.5Z" fill="#F7F4EF"/>
+  <!-- Bowl Accent Rim -->
+  <rect x="13" y="34.5" width="38" height="3.8" rx="1.9" fill="#F4C430"/>
+  <!-- Bowl Base Foot -->
+  <rect x="24" y="52.5" width="16" height="3" rx="1.5" fill="#D6E4EC"/>
+</svg>
