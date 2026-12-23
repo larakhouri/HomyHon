@@ -1,34 +1,161 @@
 /* ==========================================================================
-   Homey Hon (هومي هون) — Interactive Presentation Controls
-   Pure vanilla JS: menu filter tabs, floor comparison toggle, Thursday vote
-   visual preview, scroll-reveal animations, sticky navbar & mobile menu.
+   Homey Hon (هومي هون) — Interactive Presentation Script
+   - Configurable Exchange Rate (USD -> SYP)
+   - Daily Rotating Menu Tabs (Saturday to Friday + Daily Add-ons)
+   - Floor Switcher (Rectangle 01)
+   - Interactive Fun Voting Pop-up Modal with Live Bars, Confetti & localStorage
    ========================================================================== */
 
+const EXCHANGE_RATE = 15000;
+const VOTE_STORAGE_KEY = 'homeyhon_thursday_vote_v1';
+const AUTO_MODAL_SEEN_KEY = 'homeyhon_vote_auto_shown_v1';
+
+const formatUSD = (usd) => `$${Number(usd).toFixed(2)}`;
+const formatSYP = (usd) => `${Math.round(usd * EXCHANGE_RATE).toLocaleString('en-US')} ل.س`;
+
+/* Daily Rotating Menu Data (7 Days from the 19-Dish Economic Menu) */
+const DAILY_MENU = {
+  sun: {
+    label: 'الأحد',
+    subtitle: 'أطباق الأحد الساخنة — سكب مباشر بعلب كرتون فندقي',
+    dishes: [
+      { name: 'برغل ببندورة', usd: 1.00, tier: 'طبق التوفير', tierClass: 'eco' },
+      { name: 'بطاطا بالصينية', usd: 1.25, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { name: 'رز ببازيلا مع دجاج مسحّب', usd: 1.60, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+    ]
+  },
+  mon: {
+    label: 'الاثنين',
+    subtitle: 'أطباق الاثنين الطازجة — بداية أسبوع مشبعة واقتصادية',
+    dishes: [
+      { name: 'بطاطا مهروسة وخبز مقمّر', usd: 0.75, tier: 'طبق التوفير', tierClass: 'eco' },
+      { name: 'فاصوليا حب يخنة مع رز', usd: 1.15, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { name: 'رز وفروج', usd: 1.75, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+    ]
+  },
+  tue: {
+    label: 'الثلاثاء',
+    subtitle: 'أطباق الثلاثاء البيتية — طبخات سورية دافئة ومغذّية',
+    dishes: [
+      { name: 'شوربة عدس', usd: 0.75, tier: 'طبق التوفير', tierClass: 'eco' },
+      { name: 'سبانخ ورز', usd: 1.35, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { name: 'ملوخية ورز بالدجاج', usd: 1.65, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+    ]
+  },
+  wed: {
+    label: 'الأربعاء',
+    subtitle: 'أطباق الأربعاء المتنوعة — توازن مثالي لمنتصف الأسبوع',
+    dishes: [
+      { name: 'فاصوليا خضرا بزيت', usd: 1.00, tier: 'طبق التوفير', tierClass: 'eco' },
+      { name: 'سلطة تونة مشبعة', usd: 1.35, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { name: 'رز بفول ودجاج مسحّب', usd: 1.50, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+    ]
+  },
+  thu: {
+    label: 'الخميس (يوم التصويت ⭐)',
+    subtitle: 'طبخة يختارها زبائن ومشتركو هومي هون بالتصويت الأسبوعي',
+    isThursday: true,
+    dishes: [
+      {
+        name: 'طبق نباتي فائز بالتصويت',
+        usdRange: [0.85, 1.00],
+        tier: 'طبق التوفير • تصويت',
+        tierClass: 'eco'
+      },
+      {
+        name: 'شاكرية بالدجاج مع رز',
+        usd: 1.75,
+        tier: '★ طبق التصويت المميّز',
+        tierClass: 'vote',
+        featured: true
+      }
+    ]
+  },
+  fri: {
+    label: 'الجمعة',
+    subtitle: 'أطباق الجمعة الهادئة — خيارات خفيفة ووجبة غداء كاملة',
+    dishes: [
+      { name: 'خيار بلبن صحن كبير', usd: 0.75, tier: 'طبق التوفير', tierClass: 'eco' },
+      { name: 'مسبحة', usd: 1.25, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { name: 'رز وفروج', usd: 1.75, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+    ]
+  },
+  sat: {
+    label: 'السبت',
+    subtitle: 'أطباق السبت الاقتصادية — طاقة مثالية لعطلة الدراسة والعمل',
+    dishes: [
+      { name: 'مجدرة برغل', usd: 0.85, tier: 'طبق التوفير', tierClass: 'eco' },
+      { name: 'سلطة فول مدمس', usd: 1.00, tier: 'طبق التوفير', tierClass: 'eco' },
+      { name: 'برغل بحمص ودبوس فروج', usd: 1.50, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+    ]
+  }
+};
+
+/* Fixed Daily Side Add-ons */
+const DAILY_ADDONS = [
+  { name: 'خبز إضافي / مقمّر', usd: 0.15 },
+  { name: 'مخلل وزيتون', usd: 0.20 },
+  { name: 'لبن / عيران', usd: 0.25 },
+  { name: 'سلطة جانبية', usd: 0.30 },
+  { name: 'خيار بلبن جانبي', usd: 0.35 },
+  { name: 'حصة دجاج إضافية', usd: 0.65 }
+];
+
+/* Thursday Voting Dishes (Mock Baseline Votes) */
+const VOTE_DISHES = [
+  { id: 'shakriyeh', name: 'شاكرية بالدجاج مع رز', emoji: '🍗', votes: 46 },
+  { id: 'kabsa', name: 'كبسة دجاج', emoji: '🍛', votes: 29 },
+  { id: 'mulukhiyah', name: 'ملوخية ورز بالدجاج', emoji: '🌿', votes: 22 },
+  { id: 'fasolia', name: 'فاصولياء حب ورز', emoji: '🍲', votes: 14 }
+];
+
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Sticky Navbar Elevation & Active Link Highlighting
+  // 1. Update Exchange Rate Label & Package SYP Equivalents from EXCHANGE_RATE
+  const rateLabel = document.getElementById('exchangeRateLabel');
+  if (rateLabel) {
+    rateLabel.textContent = `1$ ≈ ${EXCHANGE_RATE.toLocaleString('en-US')} ل.س`;
+  }
+
+  document.querySelectorAll('[data-syp-usd]').forEach((el) => {
+    const usd = Number(el.getAttribute('data-syp-usd'));
+    if (!Number.isNaN(usd)) {
+      el.textContent = `≈ ${formatSYP(usd)}`;
+    }
+  });
+
+  // 2. Toast Helper
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  const showToast = (message) => {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('is-visible');
+    }, 4200);
+  };
+
+  // 3. Sticky Navbar & Mobile Menu
   const navbar = document.getElementById('navbar');
   const navToggle = document.getElementById('navToggle');
   const mobileMenu = document.getElementById('mobileMenu');
   const navLinks = document.querySelectorAll('.nav-links .nav-link');
-  const sections = document.querySelectorAll('main section[id]');
+  const trackedSections = document.querySelectorAll('main section[id]');
 
   const onScroll = () => {
-    if (window.scrollY > 24) {
-      navbar.classList.add('is-scrolled');
-    } else {
-      navbar.classList.remove('is-scrolled');
+    if (navbar) {
+      navbar.classList.toggle('is-scrolled', window.scrollY > 20);
     }
-
     let currentId = '';
-    const scrollPos = window.scrollY + 140;
-    sections.forEach((sec) => {
+    const scrollPos = window.scrollY + 150;
+    trackedSections.forEach((sec) => {
       if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
         currentId = sec.getAttribute('id');
       }
     });
-
     navLinks.forEach((link) => {
-      const target = link.getAttribute('href').replace('#', '');
+      const target = (link.getAttribute('href') || '').replace('#', '');
       link.classList.toggle('is-active', target === currentId);
     });
   };
@@ -36,22 +163,20 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Mobile Menu Toggle
   if (navToggle && mobileMenu) {
     navToggle.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(open));
+      const isOpen = mobileMenu.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
     });
-
-    mobileMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
+    mobileMenu.querySelectorAll('a, button').forEach((item) => {
+      item.addEventListener('click', () => {
         mobileMenu.classList.remove('is-open');
         navToggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
 
-  // 2. Dual-Floor Comparison / Focus Switcher
+  // 4. Rectangle 01 — Dual-Floor Toggle
   const switchBtns = document.querySelectorAll('[data-floor-view]');
   const floorsGrid = document.getElementById('floorsGrid');
   const floorCards = document.querySelectorAll('[data-floor-card]');
@@ -59,7 +184,6 @@ document.addEventListener('DOMContentLoaded', () => {
   switchBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const view = btn.getAttribute('data-floor-view');
-
       switchBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle('is-active', active);
@@ -68,96 +192,114 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (view === 'both') {
         floorsGrid.classList.remove('is-single');
-        floorCards.forEach((card) => card.classList.remove('is-hidden'));
+        floorCards.forEach((c) => c.classList.remove('is-hidden'));
       } else {
         floorsGrid.classList.add('is-single');
-        floorCards.forEach((card) => {
-          const type = card.getAttribute('data-floor-card');
-          card.classList.toggle('is-hidden', type !== view);
+        floorCards.forEach((c) => {
+          c.classList.toggle('is-hidden', c.getAttribute('data-floor-card') !== view);
         });
       }
     });
   });
 
-  // 3. Economic Menu Filter Tabs
-  const menuTabs = document.querySelectorAll('[data-menu-filter]');
-  const menuTiers = document.querySelectorAll('[data-tier]');
+  // 5. Rectangle 03 — Render Daily Rotating Menu & Fixed Add-ons
+  const dayTabs = document.querySelectorAll('#dayTabs [data-day]');
+  const dayBoard = document.getElementById('dayBoard');
+  const addonsGrid = document.getElementById('addonsGrid');
 
-  menuTabs.forEach((tab) => {
+  if (addonsGrid) {
+    addonsGrid.innerHTML = DAILY_ADDONS.map(
+      (item) => `
+        <div class="addon-chip">
+          <span class="addon-name">${item.name}</span>
+          <div class="addon-prices">
+            <span class="addon-usd ltr-num">${formatUSD(item.usd)}</span>
+            <span class="addon-syp">${formatSYP(item.usd)}</span>
+          </div>
+        </div>
+      `
+    ).join('');
+  }
+
+  const renderDayMenu = (dayKey) => {
+    const data = DAILY_MENU[dayKey] || DAILY_MENU.sun;
+    if (!dayBoard) return;
+
+    const dishesMarkup = data.dishes
+      .map((dish) => {
+        const usdText = dish.usdRange
+          ? `${formatUSD(dish.usdRange[0])}–${formatUSD(dish.usdRange[1])}`
+          : formatUSD(dish.usd);
+        const sypText = dish.usdRange
+          ? `${Math.round(dish.usdRange[0] * EXCHANGE_RATE).toLocaleString('en-US')} – ${formatSYP(dish.usdRange[1])}`
+          : formatSYP(dish.usd);
+
+        return `
+          <article class="dish-card ${dish.featured ? 'dish-card--vote' : ''}">
+            <div>
+              <span class="dish-tier-pill dish-tier-pill--${dish.tierClass}">${dish.tier}</span>
+              <h4 class="dish-name">${dish.name}</h4>
+            </div>
+            <div class="dish-prices">
+              <span class="price-usd ltr-num">${usdText}</span>
+              <span class="price-syp">${sypText}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    const thursdayCta = data.isThursday
+      ? `
+        <div class="thursday-cta-bar">
+          <p><strong>شارك باختيار طبخة الخميس القادم!</strong> صوتك بيحدد شو رح نطبخ الأسبوع الجاي.</p>
+          <button type="button" class="btn btn-yellow btn-sm" data-open-vote>
+            <span aria-hidden="true">🗳️</span>
+            <span>صوّت لطبخة الخميس القادم</span>
+          </button>
+        </div>
+      `
+      : '';
+
+    dayBoard.innerHTML = `
+      <div class="day-board-head">
+        <div>
+          <h3 class="day-board-title">منيو يوم ${data.label}</h3>
+          <p class="day-board-sub">${data.subtitle}</p>
+        </div>
+      </div>
+      <div class="day-dishes-grid ${data.dishes.length === 2 ? 'is-two' : ''}">
+        ${dishesMarkup}
+      </div>
+      ${thursdayCta}
+    `;
+
+    // Re-bind modal trigger inside Thursday tab
+    dayBoard.querySelectorAll('[data-open-vote]').forEach((btn) => {
+      btn.addEventListener('click', () => openVoteModal());
+    });
+  };
+
+  dayTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const filter = tab.getAttribute('data-menu-filter');
-
-      menuTabs.forEach((t) => {
+      const dayKey = tab.getAttribute('data-day');
+      dayTabs.forEach((t) => {
         const active = t === tab;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
-
-      menuTiers.forEach((tier) => {
-        const tierKey = tier.getAttribute('data-tier');
-        const show = filter === 'all' || filter === tierKey;
-        tier.classList.toggle('is-hidden', !show);
-      });
+      renderDayMenu(dayKey);
     });
   });
 
-  // 4. Interactive Visual Preview: Thursday Dish Vote ("طبخة الخميس")
-  const voteContainer = document.getElementById('thursdayVote');
-  const voteFeedback = document.getElementById('voteFeedback');
+  // Initial day render (Sunday by default to showcase full 3-tier spread clearly)
+  renderDayMenu('sun');
 
-  if (voteContainer && voteFeedback) {
-    const options = Array.from(voteContainer.querySelectorAll('.vote-option'));
-
-    options.forEach((option) => {
-      option.addEventListener('click', () => {
-        const chosenDish = option.getAttribute('data-dish');
-
-        // Recompute visual preview percentages with a gentle boost for the chosen dish
-        const weights = options.map((opt) => {
-          const base = Number(opt.getAttribute('data-base')) || 20;
-          return opt === option ? base + 8 : base;
-        });
-        const total = weights.reduce((a, b) => a + b, 0);
-        const percents = weights.map((w) => Math.round((w / total) * 100));
-        // Ensure total sums to 100%
-        const diff = 100 - percents.reduce((a, b) => a + b, 0);
-        percents[0] += diff;
-
-        const maxPercent = Math.max(...percents);
-
-        options.forEach((opt, idx) => {
-          const pct = percents[idx];
-          opt.classList.toggle('is-selected', opt === option);
-          opt.classList.toggle('is-leading', pct === maxPercent);
-          const pctEl = opt.querySelector('.vote-percent');
-          const barEl = opt.querySelector('.vote-bar-fill');
-          if (pctEl) pctEl.textContent = `${pct}%`;
-          if (barEl) barEl.style.width = `${pct}%`;
-        });
-
-        voteFeedback.textContent = `تم تسجيل اختيارك التجريبي لطبق «${chosenDish}» — يُغلق التصويت الفعلي كل أربعاء الساعة 8 مساءً.`;
-      });
-    });
-  }
-
-  // 5. Showcase Toast for Package & Social Preview Buttons
-  const toastEl = document.getElementById('toast');
-  let toastTimer = null;
-
-  const showToast = (message) => {
-    if (!toastEl) return;
-    toastEl.textContent = message;
-    toastEl.classList.add('is-visible');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.classList.remove('is-visible');
-    }, 3800);
-  };
-
-  document.querySelectorAll('[data-package-preview]').forEach((btn) => {
+  // 6. Package Booking & Social Preview Toast Handlers
+  document.querySelectorAll('[data-book-pkg]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const label = btn.getAttribute('data-package-preview');
-      showToast(`للاشتراك في ${label}، تفضّل بزيارة استقبال هومي هون في حمص أو امسح كود QR في أسفل الصفحة.`);
+      const pkg = btn.getAttribute('data-book-pkg');
+      showToast(`لحجز ${pkg}: تفضّل عند الكاشير في حي الحميدية أو أرسل لنا رسالة واتساب لاستلام بطاقة Homey Pass فوراً.`);
     });
   });
 
@@ -165,11 +307,223 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const name = link.getAttribute('data-social');
-      showToast(`صفحة ${name} الرسمية — قريباً عند الافتتاح في حمص.`);
+      showToast(`${name} — تواصل معنا للطلب المسبق أو حجز باقتك في حي الحميدية، حمص.`);
     });
   });
 
-  // 6. Subtle Scroll-Reveal Entrance Animations (only for below-the-fold items)
+  // 7. Interactive Fun Thursday Voting Pop-up Modal
+  const voteModal = document.getElementById('voteModal');
+  const voteModalClose = document.getElementById('voteModalClose');
+  const voteDishesGrid = document.getElementById('voteDishesGrid');
+  const confirmVoteBtn = document.getElementById('confirmVoteBtn');
+  const resetVoteBtn = document.getElementById('resetVoteBtn');
+  const voteModalStatus = document.getElementById('voteModalStatus');
+  const confettiLayer = document.getElementById('confettiLayer');
+  const floatingVoteBtn = document.getElementById('floatingVoteBtn');
+
+  let selectedDishId = null;
+
+  const getSavedVote = () => {
+    try {
+      return localStorage.getItem(VOTE_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  };
+
+  const setSavedVote = (dishId) => {
+    try {
+      if (dishId) {
+        localStorage.setItem(VOTE_STORAGE_KEY, dishId);
+      } else {
+        localStorage.removeItem(VOTE_STORAGE_KEY);
+      }
+    } catch {
+      // ignore storage errors in private browsing
+    }
+  };
+
+  const launchConfetti = () => {
+    if (!confettiLayer) return;
+    confettiLayer.innerHTML = '';
+    const colors = ['#F4C430', '#D64045', '#1B2A4A', '#6FA8DC', '#6BBF8A'];
+    for (let i = 0; i < 34; i += 1) {
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      piece.style.left = `${Math.random() * 96 + 2}%`;
+      piece.style.backgroundColor = colors[i % colors.length];
+      piece.style.animationDelay = `${(Math.random() * 0.35).toFixed(2)}s`;
+      piece.style.transform = `rotate(${Math.floor(Math.random() * 360)}deg)`;
+      confettiLayer.appendChild(piece);
+    }
+    setTimeout(() => {
+      if (confettiLayer) confettiLayer.innerHTML = '';
+    }, 2000);
+  };
+
+  const updateFloatingBadge = () => {
+    const saved = getSavedVote();
+    if (!floatingVoteBtn) return;
+    if (saved) {
+      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">✅</span><span>تم تصويتك للخميس • شاهد النتائج</span>`;
+    } else {
+      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">🗳️</span><span>شو حابب ناكل الخميس؟ صوّت الآن!</span>`;
+    }
+  };
+
+  const renderVoteModal = (animateBars = false) => {
+    const savedVote = getSavedVote();
+    const hasVoted = Boolean(savedVote);
+
+    // Compute counts & percentages when voted
+    const counts = VOTE_DISHES.map((d) => d.votes + (d.id === savedVote ? 6 : 0));
+    const total = counts.reduce((sum, n) => sum + n, 0);
+    const percents = counts.map((c) => Math.round((c / total) * 100));
+    const diff = 100 - percents.reduce((a, b) => a + b, 0);
+    percents[0] += diff;
+    const maxPct = Math.max(...percents);
+
+    voteDishesGrid.innerHTML = VOTE_DISHES.map((dish, idx) => {
+      const isSelected = hasVoted ? dish.id === savedVote : dish.id === selectedDishId;
+      const pct = percents[idx];
+      const isWinner = hasVoted && pct === maxPct;
+
+      return `
+        <button
+          type="button"
+          class="vote-dish-card ${isSelected ? 'is-selected' : ''} ${isWinner ? 'is-winner' : ''}"
+          data-vote-dish="${dish.id}"
+          ${hasVoted ? 'disabled' : ''}
+        >
+          <div class="vote-dish-top">
+            <span class="vote-dish-label">
+              <span class="vote-emoji" aria-hidden="true">${dish.emoji}</span>
+              <span>${dish.name}</span>
+            </span>
+            ${
+              hasVoted
+                ? `<span class="vote-pct-badge ltr-num">${pct}%</span>`
+                : `<span class="vote-radio" aria-hidden="true">${isSelected ? '✓' : ''}</span>`
+            }
+          </div>
+          ${
+            hasVoted
+              ? `<div class="vote-progress"><div class="vote-progress-fill" data-target-width="${pct}%" style="width: ${animateBars ? '0%' : `${pct}%`};"></div></div>`
+              : ''
+          }
+        </button>
+      `;
+    }).join('');
+
+    if (hasVoted) {
+      const chosen = VOTE_DISHES.find((d) => d.id === savedVote);
+      voteModalStatus.textContent = `يسلمو! تم تسجيل صوتك لـ «${chosen ? chosen.name : ''}» بنجاح 🎉 بنشوفك الخميس!`;
+      confirmVoteBtn.hidden = true;
+      resetVoteBtn.hidden = false;
+
+      if (animateBars) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            voteDishesGrid.querySelectorAll('.vote-progress-fill').forEach((bar) => {
+              bar.style.width = bar.getAttribute('data-target-width');
+            });
+          });
+        });
+      }
+    } else {
+      voteModalStatus.textContent = '';
+      confirmVoteBtn.hidden = false;
+      confirmVoteBtn.disabled = !selectedDishId;
+      resetVoteBtn.hidden = true;
+
+      voteDishesGrid.querySelectorAll('[data-vote-dish]').forEach((card) => {
+        card.addEventListener('click', () => {
+          selectedDishId = card.getAttribute('data-vote-dish');
+          renderVoteModal(false);
+        });
+      });
+    }
+
+    updateFloatingBadge();
+  };
+
+  const openVoteModal = () => {
+    if (!voteModal) return;
+    renderVoteModal(false);
+    voteModal.classList.add('is-open');
+    voteModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    try {
+      sessionStorage.setItem(AUTO_MODAL_SEEN_KEY, '1');
+    } catch {
+      // ignore
+    }
+  };
+
+  const closeVoteModal = () => {
+    if (!voteModal) return;
+    voteModal.classList.remove('is-open');
+    voteModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  };
+
+  document.querySelectorAll('[data-open-vote]').forEach((btn) => {
+    btn.addEventListener('click', openVoteModal);
+  });
+
+  if (voteModalClose) {
+    voteModalClose.addEventListener('click', closeVoteModal);
+  }
+
+  if (voteModal) {
+    voteModal.addEventListener('click', (e) => {
+      if (e.target === voteModal) closeVoteModal();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && voteModal && voteModal.classList.contains('is-open')) {
+      closeVoteModal();
+    }
+  });
+
+  if (confirmVoteBtn) {
+    confirmVoteBtn.addEventListener('click', () => {
+      if (!selectedDishId) return;
+      setSavedVote(selectedDishId);
+      renderVoteModal(true);
+      launchConfetti();
+      showToast('يسلمو! تم تسجيل صوتك بنجاح 🎉 بنشوفك الخميس!');
+    });
+  }
+
+  if (resetVoteBtn) {
+    resetVoteBtn.addEventListener('click', () => {
+      setSavedVote(null);
+      selectedDishId = null;
+      renderVoteModal(false);
+    });
+  }
+
+  updateFloatingBadge();
+
+  // Gentle one-time auto-open 4 seconds after page load if user hasn't voted or dismissed it yet
+  let autoAlreadyShown = false;
+  try {
+    autoAlreadyShown = Boolean(sessionStorage.getItem(AUTO_MODAL_SEEN_KEY));
+  } catch {
+    autoAlreadyShown = false;
+  }
+
+  if (!getSavedVote() && !autoAlreadyShown) {
+    setTimeout(() => {
+      if (!voteModal.classList.contains('is-open')) {
+        openVoteModal();
+      }
+    }, 4000);
+  }
+
+  // 8. Progressive Scroll Reveal (visible by default for anything already in view)
   const revealItems = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -182,7 +536,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
     );
     revealItems.forEach((el) => {
       const rect = el.getBoundingClientRect();
