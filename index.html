@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>هومي هون | Homey Hon — مطعم مينسا وكافيه دراسة وعمل في حمص</title>
-  <meta name="description" content="هومي هون (Homey Hon) في قلب حمص: طعام منزلي صحي بأسعار اقتصادية في الطابق السفلي (المينسا)، وكافيه دراسة وعمل عن بُعد هادئ مع كهرباء وإنترنت 24/7 في الطابق العلوي." />
+  <title>هومي هون | Homey Hon — حي الحميدية، حمص | مطعم مينسا وكافيه دراسة وعمل</title>
+  <meta name="description" content="هومي هون (Homey Hon) في حي الحميدية بحمص (بين شارع الحميدية الرئيسي وكنيسة أم الزنار): طعام منزلي صحي بأسعار اقتصادية في الطابق السفلي، وكافيه دراسة وعمل هادئ مع كهرباء وإنترنت 24/7 في الطابق العلوي." />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,16 +27,18 @@
       </a>
 
       <nav class="nav-links" aria-label="التنقل الرئيسي">
-        <a href="#why" class="nav-link">الفكرة</a>
-        <a href="#floors" class="nav-link">الخدمات</a>
-        <a href="#menu" class="nav-link">المنيو</a>
-        <a href="#packages" class="nav-link">الباقات</a>
-        <a href="#delivery" class="nav-link">التوصيل والدفع</a>
+        <a href="#rect-about" class="nav-link"><span class="nav-num">01</span> لمحة عنّا</a>
+        <a href="#rect-logistics" class="nav-link"><span class="nav-num">02</span> الدفع والتوصيل</a>
+        <a href="#rect-menu" class="nav-link"><span class="nav-num">03</span> المنيو اليومي</a>
+        <a href="#rect-packages" class="nav-link"><span class="nav-num">04</span> الباقات والحجز</a>
         <a href="#location" class="nav-link">الموقع</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#menu" class="btn btn-yellow btn-sm">المنيو اليومي</a>
+        <button type="button" class="btn btn-yellow btn-sm" data-open-vote>
+          <span aria-hidden="true">🗳️</span>
+          <span>صوّت لطبخة الخميس</span>
+        </button>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7" />
@@ -49,20 +51,22 @@
 
     <div class="mobile-menu" id="mobileMenu" aria-label="قائمة الجوال">
       <div class="mobile-menu-links">
-        <a href="#why" class="nav-link">الفكرة</a>
-        <a href="#floors" class="nav-link">الخدمات</a>
-        <a href="#menu" class="nav-link">المنيو</a>
-        <a href="#packages" class="nav-link">الباقات</a>
-        <a href="#delivery" class="nav-link">التوصيل والدفع</a>
-        <a href="#location" class="nav-link">الموقع</a>
+        <a href="#rect-about" class="nav-link">01 • لمحة عن «هومي هون» وشغلنا</a>
+        <a href="#rect-logistics" class="nav-link">02 • طرق الدفع، الطلب، والتوصيل</a>
+        <a href="#rect-menu" class="nav-link">03 • المنيو اليومي بالدولار والليرة</a>
+        <a href="#rect-packages" class="nav-link">04 • الباقات الشهرية وطرق الحجز</a>
+        <a href="#location" class="nav-link">الموقع في حي الحميدية</a>
       </div>
-      <a href="#packages" class="btn btn-yellow" style="width: 100%;">تعرّف على الباقات</a>
+      <button type="button" class="btn btn-yellow" style="width: 100%;" data-open-vote>
+        <span aria-hidden="true">🗳️</span>
+        <span>صوّت لطبخة الخميس</span>
+      </button>
     </div>
   </header>
 
   <main>
     <!-- ====================================================================
-         Section 1: Hero Section (الواجهة الرئيسية — مصمّم خصيصاً لك)
+         Hero Banner (الواجهة الرئيسية — Navy #1B2A4A)
          ==================================================================== -->
     <section class="hero" id="hero">
       <div class="container">
@@ -70,15 +74,15 @@
           <div class="hero-content">
             <div class="hero-badge">
               <span class="hero-badge-dot" aria-hidden="true"></span>
-              <span>حمص • طابقان لتجربة متكاملة</span>
+              <span>حمص • حي الحميدية — بين شارع الحميدية الرئيسي وكنيسة أم الزنار</span>
             </div>
 
             <h1 class="hero-title">
-              هومي هون — <span class="hero-title-accent">حلّ صُمّم خصيصاً لك</span> في قلب حمص
+              هومي هون — <span class="hero-title-accent">حلّ صُمّم خصيصاً لك</span>
             </h1>
 
             <p class="hero-subtitle">
-              طعام منزلي صحي بسعر أرخص من الوجبات السريعة، مع كهرباء <span class="ltr-num">24/7</span>، إنترنت فائق السرعة، وهدوء يضمن لك أعلى إنتاجية تحت سقف واحد.
+              طعام منزلي صحي بأسعار اقتصادية، مع كهرباء وإنترنت <span class="ltr-num">24/7</span> وهدوء للدراسة والعمل تحت سقف واحد.
             </p>
 
             <div class="hero-slogan">
@@ -86,13 +90,17 @@
             </div>
 
             <div class="hero-actions">
-              <a href="#menu" class="btn btn-yellow">
+              <a href="#rect-menu" class="btn btn-yellow">
                 <span>استكشف المنيو اليومي</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M19 12H5M12 19l-7-7 7-7" />
                 </svg>
               </a>
-              <a href="#packages" class="btn btn-outline-cream">تعرّف على الباقات</a>
+              <a href="#rect-packages" class="btn btn-outline-cream">الباقات والاشتراك</a>
+              <button type="button" class="btn btn-red-soft" data-open-vote>
+                <span aria-hidden="true">🗳️</span>
+                <span>صوّت لطبخة الخميس</span>
+              </button>
             </div>
           </div>
 
@@ -111,760 +119,458 @@
           </div>
         </div>
 
-        <!-- Quick KPI Strip -->
-        <div class="kpi-strip">
-          <div class="kpi-item">
-            <div class="kpi-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 11h18v2a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8v-2z" />
-                <path d="M7 7c0-1.5 1-2.5 2-3.5M12 7c0-1.5 1-2.5 2-3.5M17 7c0-1.5 1-2.5 2-3.5" />
-              </svg>
+        <!-- Quick 4-Rectangle Index Strip -->
+        <div class="hero-index" aria-label="دليل الأقسام الأربعة الرئيسية">
+          <a href="#rect-about" class="hero-index-item">
+            <span class="hero-index-num">01</span>
+            <div>
+              <strong>لمحة عن «هومي هون»</strong>
+              <span>المينسا + Study Café</span>
             </div>
-            <div class="kpi-text">
-              وجبات تبدأ من <span class="ltr-num">$0.75</span>
-              <span class="kpi-sub">19 طبقاً منزلياً بلا تكرار</span>
+          </a>
+          <a href="#rect-logistics" class="hero-index-item">
+            <span class="hero-index-num">02</span>
+            <div>
+              <strong>الطلب، التوصيل والدفع</strong>
+              <span>كاش، سيريتل، MTN، QR</span>
             </div>
-          </div>
-
-          <div class="kpi-item">
-            <div class="kpi-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-              </svg>
+          </a>
+          <a href="#rect-menu" class="hero-index-item">
+            <span class="hero-index-num">03</span>
+            <div>
+              <strong>المنيو اليومي المتجدد</strong>
+              <span>بالدولار والليرة السورية</span>
             </div>
-            <div class="kpi-text">
-              كهرباء وإنترنت <span class="ltr-num">24/7</span>
-              <span class="kpi-sub">طاقة شمسية + شبكة VLAN</span>
+          </a>
+          <a href="#rect-packages" class="hero-index-item">
+            <span class="hero-index-num">04</span>
+            <div>
+              <strong>الباقات وطرق الحجز</strong>
+              <span>4 باقات مرنة للجميع</span>
             </div>
-          </div>
-
-          <div class="kpi-item">
-            <div class="kpi-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="8" rx="2" />
-                <rect x="3" y="13" width="18" height="8" rx="2" />
-              </svg>
-            </div>
-            <div class="kpi-text">
-              طابقان معزولان صوتياً
-              <span class="kpi-sub">عزل تام للروائح والضجيج</span>
-            </div>
-          </div>
-
-          <div class="kpi-item">
-            <div class="kpi-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <polyline points="12 7 12 12 15.5 14" />
-              </svg>
-            </div>
-            <div class="kpi-text">
-              خدمة ذاتية سريعة بلا انتظار
-              <span class="kpi-sub">صالة أو Takeaway فوري</span>
-            </div>
-          </div>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         Section 2: Designed For You — Problem vs. Solution
+         Main Stack: 4 Prominent Rectangular Sections (01 to 04)
          ==================================================================== -->
-    <section class="section personas-section" id="why">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker">حلّ صُمّم خصيصاً لك</span>
-          <h2 class="section-title">لماذا صُمّم هومي هون لك؟</h2>
-          <p class="section-subtitle">
-            لأننا نعرف تحديات يومك في حمص: بين وجبات سريعة غير صحية، انقطاع الكهرباء، ضعف الإنترنت، والمقاهي الصاخبة — بنينا مكاناً يجمع كل ما تحتاجه بهدوء وجودة وسعر يناسب ميزانيتك.
-          </p>
-        </div>
+    <div class="rects-wrapper">
+      <div class="container rects-stack">
 
-        <div class="personas-grid">
-          <!-- Persona 1: University Students -->
-          <article class="persona-card persona-card--student reveal">
-            <div class="persona-top">
-              <div class="persona-icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                </svg>
-              </div>
-              <span class="persona-tag">محيط جامعة البعث</span>
-            </div>
-            <h3 class="persona-title">لطلاب الجامعات</h3>
-            <p class="persona-desc">
-              وداعاً للفلافل والمناقيش اليومية والضجيج — وجبات مطبوخة صحية (<span class="ltr-num">$0.75–$1.75</span>) ومساحة دراسة فردية وجماعية مثالية لمواسم الامتحانات.
-            </p>
-            <div class="persona-vs">
-              <div class="vs-row vs-bad"><span>✕</span><span>أكل سريع متكرر وضجيج المقاهي</span></div>
-              <div class="vs-row vs-good"><span>✓</span><span>طبخ بيتي اقتصادي + هدوء مكتبة</span></div>
-            </div>
-          </article>
-
-          <!-- Persona 2: Freelancers / Remote Workers -->
-          <article class="persona-card persona-card--remote reveal">
-            <div class="persona-top">
-              <div class="persona-icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="4" width="20" height="13" rx="2" />
-                  <path d="M2 20h20" />
-                </svg>
-              </div>
-              <span class="persona-tag">Remote &amp; Tech</span>
-            </div>
-            <h3 class="persona-title">للعاملين عن بُعد (Freelancers)</h3>
-            <p class="persona-desc">
-              إنترنت مستقر بشبكة مخصصة للاجتماعات (VLAN)، طاقة شمسية وكهرباء لا تنقطع، ومقعد مريح لساعات عملك الطويلة.
-            </p>
-            <div class="persona-vs">
-              <div class="vs-row vs-bad"><span>✕</span><span>انقطاع الكهرباء وتقطّع الاجتماعات</span></div>
-              <div class="vs-row vs-good"><span>✓</span><span>طاقة مستمرة 24/7 + مأخذ عند كل مقعد</span></div>
-            </div>
-          </article>
-
-          <!-- Persona 3: Local Employees & Offices -->
-          <article class="persona-card persona-card--office reveal">
-            <div class="persona-top">
-              <div class="persona-icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="7" width="18" height="14" rx="2" />
-                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                  <path d="M3 13h18" />
-                </svg>
-              </div>
-              <span class="persona-tag">استراحة غداء سريعة</span>
-            </div>
-            <h3 class="persona-title">لموظفي المنطقة والمكاتب</h3>
-            <p class="persona-desc">
-              غداء منزلي ساخن وسريع بعلب كرتون فندقي جاهزة للاستلام الفوري (Takeaway) أو التوصيل المباشر لمكتبك.
-            </p>
-            <div class="persona-vs">
-              <div class="vs-row vs-bad"><span>✕</span><span>انتظار طويل أو تغليف غير عملي</span></div>
-              <div class="vs-row vs-good"><span>✓</span><span>استلام فوري أو توصيل ساخن لمكتبك</span></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Section 3: 3D Virtual Tour & Services (جولة داخل الطابقين وخدماتنا)
-         ==================================================================== -->
-    <section class="section floors-section" id="floors">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker kicker--sage">هوية مزدوجة تحت سقف واحد</span>
-          <h2 class="section-title">جولة داخل الطابقين وخدماتنا</h2>
-          <p class="section-subtitle">
-            صُمّم كل طابق بهوية لونية ووظيفية مستقلة بالكامل: حيوية وسرعة في الطابق السفلي، وهدوء وتركيز مريح للعين في الطابق العلوي.
-          </p>
-        </div>
-
-        <!-- Interactive Floor Comparison Toggle -->
-        <div class="floor-switcher reveal" role="tablist" aria-label="عرض الطابقين">
-          <button type="button" class="switch-btn is-active" data-floor-view="both" role="tab" aria-selected="true">مقارنة الطابقين معاً</button>
-          <button type="button" class="switch-btn" data-floor-view="mensa" role="tab" aria-selected="false">الطابق السفلي — المينسا</button>
-          <button type="button" class="switch-btn" data-floor-view="study" role="tab" aria-selected="false">الطابق العلوي — كافيه الدراسة</button>
-        </div>
-
-        <div class="floors-grid" id="floorsGrid">
-          <!-- Ground Floor: The Mensa -->
-          <article class="floor-card floor-card--mensa reveal" data-floor-card="mensa">
-            <div class="floor-media">
-              <img src="assets/images/interior-mensa-ground.png" alt="تصميم داخلي ثلاثي الأبعاد للطابق السفلي — المينسا بنظام الخدمة الذاتية السريعة والألوان الكحلي والأصفر والأحمر" width="1280" height="720" loading="lazy" />
-              <span class="floor-chip floor-chip--mensa">الطابق السفلي • حيوي وسريع</span>
-              <span class="floor-capacity">سعة 50–60 شخصاً</span>
-            </div>
-            <div class="floor-body">
+        <!-- ================================================================
+             RECTANGLE 01: لمحة عن «هومي هون» وشغلنا (About Us & What We Do)
+             ================================================================ -->
+        <section class="rect-card rect-card--about reveal" id="rect-about" aria-labelledby="title-rect-1">
+          <div class="rect-head">
+            <div class="rect-head-main">
+              <span class="rect-badge rect-badge--navy">01</span>
               <div>
-                <h3 class="floor-title">الطابق السفلي — المينسا (نظام الخدمة الذاتية السريعة QSR)</h3>
-                <p class="floor-subtitle">تجربة غداء منزلية منظمة بدون انتظار وبلا بقشيش</p>
-              </div>
-
-              <ul class="floor-features">
-                <li>
-                  <span class="feature-dot" aria-hidden="true">✓</span>
-                  <span>تصميم حيوي بالأزرق الكحلي والأصفر والأحمر (سعة 50–60 شخصاً).</span>
-                </li>
-                <li>
-                  <span class="feature-dot" aria-hidden="true">✓</span>
-                  <span>مسار خطي سريع: صينية ← سكب مباشر بعلب كرتون فندقي ← كاشير ← أكل بالصالة أو Takeaway فوري بلا انتظار.</span>
-                </li>
-                <li>
-                  <span class="feature-dot" aria-hidden="true">✓</span>
-                  <span>محطة فرز وإرجاع الصواني لتوفير الوقت وإلغاء البقشيش.</span>
-                </li>
-              </ul>
-
-              <div class="qsr-flow" aria-label="خطوات الخدمة الذاتية السريعة">
-                <div class="qsr-step"><span>01</span>صينية</div>
-                <div class="qsr-step"><span>02</span>سكب مباشر</div>
-                <div class="qsr-step"><span>03</span>كاشير</div>
-                <div class="qsr-step"><span>04</span>صالة أو Takeaway</div>
+                <span class="rect-kicker">حلّ صُمّم خصيصاً للطلاب والعاملين عن بُعد والموظفين</span>
+                <h2 class="rect-title" id="title-rect-1">لمحة عن «هومي هون» وشغلنا</h2>
               </div>
             </div>
-          </article>
-
-          <!-- Upper Floor: Study Café -->
-          <article class="floor-card floor-card--study reveal" data-floor-card="study">
-            <div class="floor-media">
-              <img src="assets/images/interior-study-upper.png" alt="تصميم داخلي ثلاثي الأبعاد للطابق العلوي — كافيه الدراسة والعمل بألوان الباستيل الهادئة ومكاتب الدراسة الفردية" width="1280" height="720" loading="lazy" />
-              <span class="floor-chip floor-chip--study">الطابق العلوي • هادئ ومركز</span>
-              <span class="floor-capacity">سعة 45–55 شخصاً</span>
+            <div class="floor-switcher" role="tablist" aria-label="عرض صور الطابقين">
+              <button type="button" class="switch-btn is-active" data-floor-view="both" role="tab" aria-selected="true">الطابقان معاً</button>
+              <button type="button" class="switch-btn" data-floor-view="mensa" role="tab" aria-selected="false">الطابق السفلي</button>
+              <button type="button" class="switch-btn" data-floor-view="study" role="tab" aria-selected="false">الطابق العلوي</button>
             </div>
-            <div class="floor-body">
-              <div>
-                <h3 class="floor-title">الطابق العلوي — كافيه الدراسة والعمل (Study Café)</h3>
-                <p class="floor-subtitle">بيئة باستيل هادئة معزولة بالكامل للإنتاجية والتركيز العميق</p>
-              </div>
+          </div>
 
-              <ul class="floor-features">
-                <li>
-                  <span class="feature-dot" aria-hidden="true">✓</span>
-                  <span>ألوان باستيل هادئة مريحة للعين (سعة 45–55 شخصاً) مع عزل كامل للصوت وروائح المطبخ.</span>
-                </li>
-                <li>
-                  <span class="feature-dot" aria-hidden="true">✓</span>
-                  <span>منطقة هدوء تام (Silent Zone — مشروبات فقط) + منطقة عمل جماعي (Group Area) + بار مشروبات ذاتي الخدمة.</span>
-                </li>
-                <li>
-                  <span class="feature-dot" aria-hidden="true">✓</span>
-                  <span>مكاتب فردية مريحة مع إضاءة دافئة ومأخذ كهرباء وUSB عند كل مقعد.</span>
-                </li>
-              </ul>
-
-              <div class="study-zones">
-                <span class="zone-pill">Silent Zone • مشروبات فقط</span>
-                <span class="zone-pill">Group Area • عمل جماعي</span>
-                <span class="zone-pill">بار مشروبات ذاتي الخدمة</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Infrastructure & Services Grid -->
-        <h3 class="infra-heading reveal">أبرز خدماتنا وبنيتنا التحتية</h3>
-        <div class="infra-grid">
-          <article class="infra-card reveal">
-            <div class="infra-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-            </div>
-            <h4>طاقة شمسية وبطاريات ليثيوم + مولدة احتياطية</h4>
-            <p>كهرباء وتدفئة وتكييف مستمر <span class="ltr-num">24/7</span> في الصيف والشتاء لضمان راحتك دون أي انقطاع.</p>
-          </article>
-
-          <article class="infra-card reveal">
-            <div class="infra-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12.55a11 11 0 0 1 14.08 0" />
-                <path d="M1.42 9a16 16 0 0 1 21.16 0" />
-                <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-                <circle cx="12" cy="20" r="1" />
-              </svg>
-            </div>
-            <h4>إنترنت سريع مقسّم (VLAN) + مأخذ كهرباء عند كل مقعد</h4>
-            <p>شبكة منفصلة ذات أولوية لمكالمات الفيديو والاجتماعات مع مقابس كهرباء متاحة لكل شخص.</p>
-          </article>
-
-          <article class="infra-card reveal">
-            <div class="infra-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="4" width="16" height="16" rx="2" />
-                <line x1="12" y1="4" x2="12" y2="20" />
-                <circle cx="9" cy="12" r="1" />
-                <circle cx="15" cy="12" r="1" />
-              </svg>
-            </div>
-            <h4>خزائن شخصية (Lockers)</h4>
-            <p>خزائن آمنة لحفظ كتبك واللابتوب ومتعلقاتك الشخصية بكل طمأنينة أثناء استراحتك أو يومياً للمشتركين.</p>
-          </article>
-        </div>
-
-        <!-- Interactive Visual Preview: Thursday Dish Vote -->
-        <div class="vote-showcase reveal" aria-label="معاينة نظام تصويت طبخة الخميس">
-          <div class="vote-info">
-            <span class="kicker kicker--navy">ميزة تفاعلية أسبوعية • تقليل الهدر</span>
-            <h4>نظام تصويت «طبخة الخميس»</h4>
+          <div class="about-pitch">
+            <div class="pitch-badge">ليش صُمّمنا هومي هون؟</div>
             <p>
-              في كل أسبوع يختار زبائن ومشتركو هومي هون طبخة يوم الخميس المفضّلة عبر تصويت سريع — لنقدّم ما تحبّونه فعلاً ونقلل هدر الطعام لأدنى حد ممكن.
+              لأننا نعرف روتينك اليومي في حمص — بنينا لك <strong>بديلاً صحياً وأرخص من الوجبات السريعة</strong>، ومكاناً يخلّصك من <strong>انقطاع الكهرباء وضعف الإنترنت وضجيج المقاهي</strong>؛ طابقان مستقلان يجمعان الأكل البيتي السريع مع هدوء المكتبة تحت سقف واحد.
             </p>
-            <div class="vote-note">★ جرّب النقر على أحد الأطباق لمعاينة آلية التصويت الأسبوعي:</div>
           </div>
 
-          <div class="vote-options" id="thursdayVote">
-            <button type="button" class="vote-option is-leading" data-dish="شاكرية بالدجاج مع رز" data-base="54">
-              <div class="vote-option-head">
-                <span>شاكرية بالدجاج مع رز — <span class="ltr-num">$1.75</span></span>
-                <span class="vote-percent ltr-num">54%</span>
+          <div class="about-floors-grid" id="floorsGrid">
+            <!-- Ground Floor: Mensa -->
+            <article class="floor-panel floor-panel--mensa" data-floor-card="mensa">
+              <div class="floor-media">
+                <img src="assets/images/interior-mensa-ground.png" alt="تصميم داخلي ثلاثي الأبعاد للطابق السفلي — المينسا بنظام الخدمة الذاتية السريعة" width="1280" height="720" loading="lazy" />
+                <span class="floor-chip floor-chip--mensa">الطابق السفلي • المينسا QSR</span>
               </div>
-              <div class="vote-bar"><div class="vote-bar-fill" style="width: 54%;"></div></div>
-            </button>
-
-            <button type="button" class="vote-option" data-dish="ملوخية ورز بالدجاج" data-base="29">
-              <div class="vote-option-head">
-                <span>ملوخية ورز بالدجاج — <span class="ltr-num">$1.65</span></span>
-                <span class="vote-percent ltr-num">29%</span>
-              </div>
-              <div class="vote-bar"><div class="vote-bar-fill" style="width: 29%;"></div></div>
-            </button>
-
-            <button type="button" class="vote-option" data-dish="رز ببازيلا مع دجاج مسحّب" data-base="17">
-              <div class="vote-option-head">
-                <span>رز ببازيلا مع دجاج مسحّب — <span class="ltr-num">$1.60</span></span>
-                <span class="vote-percent ltr-num">17%</span>
-              </div>
-              <div class="vote-bar"><div class="vote-bar-fill" style="width: 17%;"></div></div>
-            </button>
-
-            <div class="vote-feedback" id="voteFeedback" aria-live="polite">
-              معاينة صورية: يتصدّر هذا الأسبوع طبق «شاكرية بالدجاج مع رز».
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Section 4: The Economic Menu (قائمة الطعام اليومية — المينسا)
-         ==================================================================== -->
-    <section class="section menu-section" id="menu">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker kicker--red">منيو المينسا الاقتصادي</span>
-          <h2 class="section-title">قائمة الطعام اليومية — المينسا</h2>
-          <p class="section-subtitle">
-            وجبات منزلية متوازنة تُطبخ يومياً بمكونات طازجة وتُقدّم بأسعار تنافس الوجبات السريعة في حمص.
-          </p>
-        </div>
-
-        <!-- Menu Intro Card with Food Packaging Photo -->
-        <div class="menu-intro reveal">
-          <div class="menu-intro-copy">
-            <span class="kicker kicker--sage">منيو دوري لأسبوعين بدون تكرار</span>
-            <h3 style="font-size: clamp(1.35rem, 2.5vw, 1.8rem); color: var(--navy); margin-bottom: 0.75rem;">
-              19 طبقاً منزلياً ضمن منيو دوري لأسبوعين بدون تكرار — بأسعار تنافس الوجبات السريعة
-            </h3>
-            <p style="color: var(--ink-muted); font-size: 0.98rem;">
-              تُسكب جميع الوجبات مباشرة أمامك في علب كرتون فندقي صديقة للبيئة ومحكمة الإغلاق، جاهزة للأكل في الصالة أو للاستلام السريع (Takeaway) بنفس السعر وبلا أي تأخير.
-            </p>
-            <div class="menu-highlights">
-              <span class="menu-pill menu-pill--yellow">تبدأ من <span class="ltr-num">$0.75</span></span>
-              <span class="menu-pill">تغليف كرتون فندقي</span>
-              <span class="menu-pill">طبخ يومي طازج</span>
-              <span class="menu-pill">6 إضافات جانبية</span>
-            </div>
-          </div>
-          <div class="menu-intro-img">
-            <img src="assets/images/food-packaging-box.png" alt="وجبات منزلية سورية صحية (دجاج مع أرز بسمتي، مجدرة، سلطة طازجة) داخل علب كرتون فندقي أنيقة بشعار هومي هون" width="1280" height="720" loading="lazy" />
-          </div>
-        </div>
-
-        <!-- Menu Category Filter Tabs -->
-        <div class="menu-tabs reveal" role="tablist" aria-label="تصفية شرائح المنيو">
-          <button type="button" class="menu-tab is-active" data-menu-filter="all" role="tab" aria-selected="true">
-            <span>الكل</span>
-            <span class="tab-count ltr-num">19 + 6</span>
-          </button>
-          <button type="button" class="menu-tab" data-menu-filter="tier1" role="tab" aria-selected="false">
-            <span>الشريحة 1: التوفير اليومي</span>
-            <span class="tab-count ltr-num">8</span>
-          </button>
-          <button type="button" class="menu-tab" data-menu-filter="tier2" role="tab" aria-selected="false">
-            <span>الشريحة 2: الفئة الوسطى</span>
-            <span class="tab-count ltr-num">5</span>
-          </button>
-          <button type="button" class="menu-tab" data-menu-filter="tier3" role="tab" aria-selected="false">
-            <span>الشريحة 3: البروتين والوجبات الكاملة</span>
-            <span class="tab-count ltr-num">6</span>
-          </button>
-          <button type="button" class="menu-tab" data-menu-filter="addons" role="tab" aria-selected="false">
-            <span>الإضافات الجانبية</span>
-            <span class="tab-count ltr-num">6</span>
-          </button>
-        </div>
-
-        <!-- Menu Tiers Container -->
-        <div class="menu-tiers">
-          <!-- Tier 1: Daily Savings ($0.75 – $1.00) -->
-          <div class="menu-tier" data-tier="tier1">
-            <div class="tier-head">
-              <div class="tier-title-wrap">
-                <span class="tier-badge tier-badge--1">1</span>
-                <div>
-                  <h3 class="tier-title">الشريحة 1: التوفير اليومي</h3>
+              <div class="floor-body">
+                <h3>الطابق السفلي (المينسا — خدمة ذاتية سريعة QSR)</h3>
+                <p>
+                  أكل بيتي مطبوخ يومياً بمكونات طازجة، سكب مباشر بعلب كرتون فندقي جاهزة للأكل بالصالة أو <strong>Takeaway فوري بلا انتظار وبلا بقشيش</strong>.
+                </p>
+                <div class="floor-tags">
+                  <span class="ftag ftag--dark">طبخ منزلي يومي</span>
+                  <span class="ftag ftag--dark">تغليف كرتون فندقي</span>
+                  <span class="ftag ftag--dark">بلا انتظار أو بقشيش</span>
                 </div>
               </div>
-              <span class="tier-range ltr-num">$0.75 – $1.00</span>
-            </div>
+            </article>
 
-            <div class="dishes-grid">
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">شوربة عدس</span></div>
-                <span class="dish-price ltr-num">$0.75</span>
+            <!-- Upper Floor: Study Café -->
+            <article class="floor-panel floor-panel--study" data-floor-card="study">
+              <div class="floor-media">
+                <img src="assets/images/interior-study-upper.png" alt="تصميم داخلي ثلاثي الأبعاد للطابق العلوي — كافيه الدراسة والعمل الهادئ بألوان الباستيل" width="1280" height="720" loading="lazy" />
+                <span class="floor-chip floor-chip--study">الطابق العلوي • Study Café</span>
               </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">بطاطا مهروسة مع ثوم وزيت وخبز مقمّر</span></div>
-                <span class="dish-price ltr-num">$0.75</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">خيار بلبن - صحن كبير</span></div>
-                <span class="dish-price ltr-num">$0.75</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">سلطة خس وخيار - صحن كبير</span></div>
-                <span class="dish-price ltr-num">$0.75</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">مجدرة برغل</span></div>
-                <span class="dish-price ltr-num">$0.85</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">برغل ببندورة</span></div>
-                <span class="dish-price ltr-num">$1.00</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">سلطة فول مدمس</span></div>
-                <span class="dish-price ltr-num">$1.00</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">فاصوليا خضرا بزيت وبندورة</span></div>
-                <span class="dish-price ltr-num">$1.00</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tier 2: Mid Tier ($1.15 – $1.35) -->
-          <div class="menu-tier" data-tier="tier2">
-            <div class="tier-head">
-              <div class="tier-title-wrap">
-                <span class="tier-badge tier-badge--2">2</span>
-                <div>
-                  <h3 class="tier-title">الشريحة 2: الفئة الوسطى</h3>
+              <div class="floor-body">
+                <h3>الطابق العلوي (Study Café — هدوء وتركيز)</h3>
+                <p>
+                  طابق معزول صوتياً وعن الروائح بألوان باستيل مريحة للعين، <strong>كهرباء طاقة شمسية <span class="ltr-num">24/7</span></strong>، <strong>إنترنت سريع (VLAN)</strong>، بار مشروبات ذاتي الخدمة، و<strong>خزائن شخصية (Lockers)</strong>.
+                </p>
+                <div class="floor-tags">
+                  <span class="ftag ftag--light">عزل صوتي وروائح</span>
+                  <span class="ftag ftag--light">طاقة شمسية 24/7</span>
+                  <span class="ftag ftag--light">إنترنت VLAN</span>
+                  <span class="ftag ftag--light">خزائن Lockers</span>
                 </div>
               </div>
-              <span class="tier-range ltr-num">$1.15 – $1.35</span>
-            </div>
+            </article>
+          </div>
+        </section>
 
-            <div class="dishes-grid">
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">فاصوليا حب يخنة مع رز</span></div>
-                <span class="dish-price ltr-num">$1.15</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">مسبحة - حمص ولبن بطحينة</span></div>
-                <span class="dish-price ltr-num">$1.25</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">بطاطا بالصينية</span></div>
-                <span class="dish-price ltr-num">$1.25</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">سبانخ ورز</span></div>
-                <span class="dish-price ltr-num">$1.35</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">سلطة تونة مشبعة</span></div>
-                <span class="dish-price ltr-num">$1.35</span>
+        <!-- ================================================================
+             RECTANGLE 02: طرق الدفع، الطلب، والتوصيل (Ordering, Delivery & Payment)
+             ================================================================ -->
+        <section class="rect-card rect-card--logistics reveal" id="rect-logistics" aria-labelledby="title-rect-2">
+          <div class="rect-head">
+            <div class="rect-head-main">
+              <span class="rect-badge rect-badge--sky">02</span>
+              <div>
+                <span class="rect-kicker">مرونة كاملة في الاستلام والتوصيل والدفع المحلي</span>
+                <h2 class="rect-title" id="title-rect-2">طرق الدفع، الطلب، والتوصيل</h2>
               </div>
             </div>
+            <span class="rect-pill">حي الحميدية ومحيطها</span>
           </div>
 
-          <!-- Tier 3: Protein & Full Meals ($1.50 – $1.75) -->
-          <div class="menu-tier" data-tier="tier3">
-            <div class="tier-head">
-              <div class="tier-title-wrap">
-                <span class="tier-badge tier-badge--3">3</span>
-                <div>
-                  <h3 class="tier-title">الشريحة 3: فئة البروتين والوجبات الكاملة</h3>
+          <div class="logistics-grid">
+            <!-- Column 1: How to Order -->
+            <div class="log-col">
+              <div class="log-col-head">
+                <div class="log-icon log-icon--navy" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                    <rect x="9" y="3" width="6" height="4" rx="1" />
+                    <path d="M9 12h6M9 16h4" />
+                  </svg>
+                </div>
+                <h3>كيف تطلب؟ (آلية الطلب والخدمة)</h3>
+              </div>
+
+              <div class="log-items">
+                <div class="log-box">
+                  <strong>داخل الصالة / Takeaway فوري</strong>
+                  <p>مسار خطي سريع يختصر وقتك بالكامل:</p>
+                  <div class="qsr-mini" aria-label="خطوات الطلب السريع">
+                    <span>صينية</span>
+                    <span class="arrow" aria-hidden="true">←</span>
+                    <span>سكب بالعلبة</span>
+                    <span class="arrow" aria-hidden="true">←</span>
+                    <span>كاشير</span>
+                    <span class="arrow" aria-hidden="true">←</span>
+                    <span>استلام فوري</span>
+                  </div>
+                </div>
+
+                <div class="log-box">
+                  <strong>طلب مسبق قبل وصولك</strong>
+                  <p>تواصل معنا عبر <strong>الواتساب أو الموقع</strong> لتجهيز وجبتك الساخنة مسبقاً لتستلمها فوراً دون أي انتظار.</p>
                 </div>
               </div>
-              <span class="tier-range ltr-num">$1.50 – $1.75</span>
             </div>
 
-            <div class="dishes-grid">
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">برغل بحمص مع دبوس فروج</span></div>
-                <span class="dish-price ltr-num">$1.50</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">رز بفول مع دجاج مسحّب</span></div>
-                <span class="dish-price ltr-num">$1.50</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">رز ببازيلا مع دجاج مسحّب</span></div>
-                <span class="dish-price ltr-num">$1.60</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">ملوخية ورز بالدجاج</span></div>
-                <span class="dish-price ltr-num">$1.65</span>
-              </div>
-              <div class="dish-card">
-                <div class="dish-info"><span class="dish-name">رز وفروج</span></div>
-                <span class="dish-price ltr-num">$1.75</span>
-              </div>
-              <div class="dish-card dish-card--featured">
-                <div class="dish-info">
-                  <span class="dish-name">شاكرية بالدجاج مع رز</span>
-                  <span class="dish-tag">★ طبق التصويت الأسبوعي</span>
+            <!-- Column 2: Delivery Service -->
+            <div class="log-col">
+              <div class="log-col-head">
+                <div class="log-icon log-icon--sage" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13" rx="2" />
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg>
                 </div>
-                <span class="dish-price ltr-num">$1.75</span>
+                <h3>خدمة التوصيل (Delivery)</h3>
               </div>
-            </div>
-          </div>
 
-          <!-- Side Add-ons -->
-          <div class="menu-tier" data-tier="addons">
-            <div class="tier-head">
-              <div class="tier-title-wrap">
-                <span class="tier-badge tier-badge--addons">+</span>
-                <div>
-                  <h3 class="tier-title">الإضافات الجانبية (Side Add-ons)</h3>
+              <div class="log-items">
+                <div class="log-box">
+                  <strong>توصيل سريع في حي الحميدية ومحيطها</strong>
+                  <p>نصل إلى <strong>المكاتب، العيادات، الجامعة، والمنازل</strong> بعلب كرتون فندقي محكمة تحفظ الحرارة والطعم الطازج.</p>
                 </div>
-              </div>
-              <span class="tier-range ltr-num">$0.15 – $0.65</span>
-            </div>
 
-            <div class="addons-grid">
-              <div class="addon-card">
-                <span class="addon-name">رغيف خبز إضافي أو مقمّر</span>
-                <span class="addon-price ltr-num">$0.15</span>
-              </div>
-              <div class="addon-card">
-                <span class="addon-name">مخلل وزيتون وحامض</span>
-                <span class="addon-price ltr-num">$0.20</span>
-              </div>
-              <div class="addon-card">
-                <span class="addon-name">صحن لبن أو عيران</span>
-                <span class="addon-price ltr-num">$0.25</span>
-              </div>
-              <div class="addon-card">
-                <span class="addon-name">سلطة خس وخيار جانبية</span>
-                <span class="addon-price ltr-num">$0.30</span>
-              </div>
-              <div class="addon-card">
-                <span class="addon-name">خيار بلبن جانبي</span>
-                <span class="addon-price ltr-num">$0.35</span>
-              </div>
-              <div class="addon-card">
-                <span class="addon-name">حصة بروتين / دبوس فروج إضافي</span>
-                <span class="addon-price ltr-num">$0.65</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Section 5: Membership Packages (باقات الاشتراك المصممة لك)
-         ==================================================================== -->
-    <section class="section packages-section" id="packages">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker">اشتراكات مرنة توفر وقتك وميزانيتك</span>
-          <h2 class="section-title">باقات الاشتراك المصممة لك</h2>
-          <p class="section-subtitle">
-            اختر الباقة التي تناسب روتينك اليومي — سواء كنت تدرس للامتحانات، تعمل عن بُعد، أو تبحث عن اشتراك غداء صحي لمكتبك.
-          </p>
-        </div>
-
-        <div class="packages-grid">
-          <!-- Package 1: Student Pass -->
-          <article class="pkg-card pkg-card--student reveal">
-            <span class="pkg-badge pkg-badge--sky">مثالية لطلاب الجامعات</span>
-            <h3 class="pkg-name">باقة الطالب</h3>
-            <div class="pkg-en">Student Pass</div>
-            <div class="pkg-price">
-              <span class="pkg-amount ltr-num">$25</span>
-              <span class="pkg-period">/ شهرياً</span>
-            </div>
-            <ul class="pkg-list">
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>دخول يومي غير محدود للطابق العلوي (Study Café)</span></li>
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>خصم <span class="ltr-num">15%</span> على جميع الوجبات والمشروبات</span></li>
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>خزانة شخصية (Locker) لحفظ الكتب واللابتوب</span></li>
-            </ul>
-            <button type="button" class="pkg-cta" data-package-preview="باقة الطالب (Student Pass — $25/شهرياً)">تفاصيل الاشتراك بالفرع</button>
-          </article>
-
-          <!-- Package 2: Remote Pro (Highlighted) -->
-          <article class="pkg-card pkg-card--remote reveal">
-            <span class="pkg-badge pkg-badge--yellow">★ الأكثر تميزاً</span>
-            <h3 class="pkg-name">باقة العمل عن بُعد</h3>
-            <div class="pkg-en">Remote Pro ★</div>
-            <div class="pkg-price">
-              <span class="pkg-amount ltr-num">$45</span>
-              <span class="pkg-period">/ شهرياً</span>
-            </div>
-            <ul class="pkg-list">
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>مقعد مضمون في الطابق العلوي طوال الشهر</span></li>
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>أولوية إنترنت (VLAN) مستقرة للاجتماعات</span></li>
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>مشروب ساخن مجاني يومياً من البار</span></li>
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>خصم <span class="ltr-num">15%</span> على الوجبات + توصيل مجاني</span></li>
-            </ul>
-            <button type="button" class="pkg-cta" data-package-preview="باقة العمل عن بُعد (Remote Pro — $45/شهرياً)">تفاصيل الاشتراك بالفرع</button>
-          </article>
-
-          <!-- Package 3: Lunch Club -->
-          <article class="pkg-card pkg-card--lunch reveal">
-            <span class="pkg-badge pkg-badge--red">وفر 14% • <span class="ltr-num">$1.30</span>/وجبة</span>
-            <h3 class="pkg-name">باقة الوجبات الصحية</h3>
-            <div class="pkg-en">Lunch Club</div>
-            <div class="pkg-price">
-              <span class="pkg-amount ltr-num">$26</span>
-              <span class="pkg-period">/ شهرياً</span>
-            </div>
-            <ul class="pkg-list">
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>20 وجبة غداء كاملة مع سلطة أو لبن</span></li>
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>استلام فوري أو توصيل مجاني للمكاتب القريبة</span></li>
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>4 زيارات مجانية للطابق العلوي شهرياً</span></li>
-            </ul>
-            <button type="button" class="pkg-cta" data-package-preview="باقة الوجبات الصحية (Lunch Club — $26/شهرياً)">تفاصيل الاشتراك بالفرع</button>
-          </article>
-
-          <!-- Package 4: Exam Sprint -->
-          <article class="pkg-card pkg-card--exam reveal">
-            <span class="pkg-badge pkg-badge--navy">موسمية للامتحانات</span>
-            <h3 class="pkg-name">باقة الامتحانات</h3>
-            <div class="pkg-en">Exam Sprint</div>
-            <div class="pkg-price">
-              <span class="pkg-amount ltr-num">$12</span>
-              <span class="pkg-period">/ أسبوعياً</span>
-            </div>
-            <ul class="pkg-list">
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>دخول غير محدود 7 أيام متتالية للطابق العلوي</span></li>
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>شاي ومياه مجانية طوال ساعات الدراسة</span></li>
-              <li><span class="pkg-check" aria-hidden="true">✓</span><span>وجبة غداء يومية اقتصادية مشمولة</span></li>
-            </ul>
-            <button type="button" class="pkg-cta" data-package-preview="باقة الامتحانات (Exam Sprint — $12/أسبوعياً)">تفاصيل الاشتراك بالفرع</button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Section 6: Delivery, Takeaway & Payment Methods
-         ==================================================================== -->
-    <section class="section delivery-section" id="delivery">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker">سرعة الاستلام ومرونة الدفع في حمص</span>
-          <h2 class="section-title">التوصيل، الاستلام الفوري، وطرق الدفع</h2>
-          <p class="section-subtitle">
-            سواء أردت وجبتك ساخنة داخل الصالة، أو استلامها فوراً على الطريق، أو توصيلها لمكتبك — كل خطوة مصممة لتكون سهلة وسريعة.
-          </p>
-        </div>
-
-        <div class="delivery-grid">
-          <div class="delivery-visual reveal">
-            <div class="delivery-photo">
-              <img src="assets/images/delivery-and-card-mockup.png" alt="علبة وجبة هومي هون الكرتونية الفندقية بجانب بطاقة عضوية Remote Pro باللون الكحلي والأصفر" width="1280" height="720" loading="lazy" />
-            </div>
-            <div class="delivery-floating-tag">
-              <span>تغليف فندقي محكم +</span>
-              <strong>بطاقة عضوية ذكية</strong>
-            </div>
-          </div>
-
-          <div class="delivery-blocks">
-            <!-- Block 1: Delivery & Grab-and-Go -->
-            <div class="info-panel reveal">
-              <h3>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="1" y="3" width="15" height="13" rx="2" />
-                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-                  <circle cx="5.5" cy="18.5" r="2.5" />
-                  <circle cx="18.5" cy="18.5" r="2.5" />
-                </svg>
-                <span>التوصيل والاستلام الفوري (Delivery &amp; Grab-and-Go)</span>
-              </h3>
-
-              <div class="delivery-points">
-                <div class="delivery-point">
-                  <span class="point-icon" aria-hidden="true">✓</span>
+                <div class="log-box log-box--highlight">
+                  <span class="free-tag">توصيل مجاني ★</span>
                   <p>
-                    <strong>تغليف كرتون فندقي محكم:</strong> وجبتك جاهزة للأكل بالصالة أو للاستلام الفوري (Takeaway) دون انتظار التغليف.
-                  </p>
-                </div>
-                <div class="delivery-point">
-                  <span class="point-icon" aria-hidden="true">✓</span>
-                  <p>
-                    <strong>توصيل سريع في حمص:</strong> خدمة توصيل للمكاتب، العيادات، محيط الجامعة، والمنازل (مجانية لمشتركي Remote Pro ومجموعات Lunch Club).
+                    مجاني بالكامل لمشتركي باقة <strong>Remote Pro</strong> ولمجموعات المكاتب (<strong>3 موظفين فأكثر</strong> في باقة <strong>Lunch Club</strong>).
                   </p>
                 </div>
               </div>
             </div>
 
-            <!-- Block 2: Flexible Payment Methods -->
-            <div class="info-panel reveal">
-              <h3>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="5" width="20" height="14" rx="2" />
-                  <line x1="2" y1="10" x2="22" y2="10" />
-                </svg>
-                <span>طرق الدفع المرنة (Payment Methods)</span>
-              </h3>
+            <!-- Column 3: Payment Methods -->
+            <div class="log-col">
+              <div class="log-col-head">
+                <div class="log-icon log-icon--yellow" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <line x1="2" y1="10" x2="22" y2="10" />
+                  </svg>
+                </div>
+                <h3>طرق الدفع المتاحة</h3>
+              </div>
 
-              <div class="payments-grid">
-                <div class="payment-card">
-                  <div class="payment-badge payment-badge--cash">CASH</div>
+              <div class="payments-stack">
+                <div class="pay-card">
+                  <span class="pay-badge pay-badge--cash">CASH</span>
                   <div>
-                    <span class="payment-title">الدفع النقدي (Cash)</span>
-                    <span class="payment-sub">عند الكاشير أو عند الاستلام</span>
+                    <strong>نقدي (Cash)</strong>
+                    <span>عند الكاشير أو عند الاستلام</span>
                   </div>
                 </div>
 
-                <div class="payment-card">
-                  <div class="payment-badge payment-badge--syriatel">SYR</div>
+                <div class="pay-card">
+                  <span class="pay-badge pay-badge--syriatel">SYR</span>
                   <div>
-                    <span class="payment-title">سيريتل كاش (Syriatel Cash)</span>
-                    <span class="payment-sub">دفع إلكتروني فوري ومريح</span>
+                    <strong>سيريتل كاش (Syriatel Cash)</strong>
+                    <span>تحويل فوري وسريع</span>
                   </div>
                 </div>
 
-                <div class="payment-card">
-                  <div class="payment-badge payment-badge--mtn">MTN</div>
+                <div class="pay-card">
+                  <span class="pay-badge pay-badge--mtn">MTN</span>
                   <div>
-                    <span class="payment-title">MTN كاش (MTN Cash)</span>
-                    <span class="payment-sub">تحويل سريع بدون عمولة إضافية</span>
+                    <strong>MTN كاش (MTN Cash)</strong>
+                    <span>دفع إلكتروني مريح</span>
                   </div>
                 </div>
 
-                <div class="payment-card">
-                  <div class="payment-badge payment-badge--qr">QR</div>
+                <div class="pay-card">
+                  <span class="pay-badge pay-badge--qr">QR</span>
                   <div>
-                    <span class="payment-title">الدفع السريع عبر QR Code</span>
-                    <span class="payment-sub">امسح الكود وادفع مباشرة عند الكاشير</span>
+                    <strong>دفع سريع عبر QR Code</strong>
+                    <span>امسح وادفع مباشرة عند الكاشير</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+
+          <!-- Compact Packaging & Card Showcase Strip -->
+          <div class="logistics-banner">
+            <div class="logistics-banner-img">
+              <img src="assets/images/delivery-and-card-mockup.png" alt="علبة وجبة هومي هون الكرتونية الفندقية بجانب بطاقة عضوية Remote Pro" width="1280" height="720" loading="lazy" />
+            </div>
+            <div class="logistics-banner-copy">
+              <strong>تغليف كرتون فندقي + بطاقة عضوية Homey Pass</strong>
+              <p>علب صديقة للبيئة ومحكمة الإغلاق تحافظ على حرارة الطبخ المنزلي من المينسا حتى مكتبك أو منزلك، مع بطاقة عضوية تسهّل دخولك وخصوماتك يومياً.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             RECTANGLE 03: المنيو اليومي — قابل للتغيير (Daily Menu in USD & SYP)
+             ================================================================ -->
+        <section class="rect-card rect-card--menu reveal" id="rect-menu" aria-labelledby="title-rect-3">
+          <div class="rect-head">
+            <div class="rect-head-main">
+              <span class="rect-badge rect-badge--red">03</span>
+              <div>
+                <span class="rect-kicker">منيو اقتصادي متجدد بالدولار والليرة السورية</span>
+                <h2 class="rect-title" id="title-rect-3">المنيو اليومي — قابل للتغيير</h2>
+              </div>
+            </div>
+            <span class="rect-pill rect-pill--yellow">المنيو يومي وقابل للتغيير أسبوعياً حسب الموسم وتصويتكم</span>
+          </div>
+
+          <!-- Menu Top Overview + Photo -->
+          <div class="menu-hero-strip">
+            <div class="menu-hero-copy">
+              <p class="menu-lead">
+                اختر اليوم من التبويبات أدناه لاستعراض أطباق المينسا الطازجة لهذا اليوم — نجمع بين <strong>طبق التوفير الاقتصادي</strong>، <strong>الفئة الوسطى</strong>، و<strong>وجبة البروتين الكاملة</strong> من أصل 19 طبقاً منزلياً متنوعاً.
+              </p>
+              <div class="rate-note">
+                <span class="rate-dot" aria-hidden="true"></span>
+                <span>الأسعار بالليرة السورية تقريبية وتُحدّث حسب سعر الصرف اليومي (<span class="ltr-num" id="exchangeRateLabel">1$ ≈ 15,000 ل.س</span>).</span>
+              </div>
+            </div>
+            <div class="menu-hero-photo">
+              <img src="assets/images/food-packaging-box.png" alt="وجبات منزلية سورية طازجة في علب كرتون فندقي بشعار هومي هون" width="1280" height="720" loading="lazy" />
+            </div>
+          </div>
+
+          <!-- Interactive 7-Day Tabs -->
+          <div class="day-tabs" id="dayTabs" role="tablist" aria-label="أيام الأسبوع للمنيو اليومي">
+            <button type="button" class="day-tab" data-day="sat" role="tab" aria-selected="false">السبت</button>
+            <button type="button" class="day-tab is-active" data-day="sun" role="tab" aria-selected="true">الأحد</button>
+            <button type="button" class="day-tab" data-day="mon" role="tab" aria-selected="false">الاثنين</button>
+            <button type="button" class="day-tab" data-day="tue" role="tab" aria-selected="false">الثلاثاء</button>
+            <button type="button" class="day-tab" data-day="wed" role="tab" aria-selected="false">الأربعاء</button>
+            <button type="button" class="day-tab day-tab--thursday" data-day="thu" role="tab" aria-selected="false">الخميس ⭐</button>
+            <button type="button" class="day-tab" data-day="fri" role="tab" aria-selected="false">الجمعة</button>
+          </div>
+
+          <!-- Dynamic Daily Menu Board -->
+          <div class="day-board" id="dayBoard" role="tabpanel" aria-live="polite">
+            <!-- Populated cleanly by script.js using EXCHANGE_RATE = 15000 -->
+          </div>
+
+          <!-- Daily Fixed Side Add-ons Strip -->
+          <div class="addons-panel">
+            <div class="addons-head">
+              <h3>الإضافات الجانبية الثابتة يومياً</h3>
+              <span class="addons-sub">متوفرة مع أي وجبة طوال الأسبوع</span>
+            </div>
+            <div class="addons-grid" id="addonsGrid">
+              <!-- Populated cleanly by script.js using EXCHANGE_RATE = 15000 -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             RECTANGLE 04: الباقات الشهرية وطرق الحجز والاشتراك
+             ================================================================ -->
+        <section class="rect-card rect-card--packages reveal" id="rect-packages" aria-labelledby="title-rect-4">
+          <div class="rect-head">
+            <div class="rect-head-main">
+              <span class="rect-badge rect-badge--sage">04</span>
+              <div>
+                <span class="rect-kicker">اشتراكات شهرية وأسبوعية توفر وقتك وميزانيتك</span>
+                <h2 class="rect-title" id="title-rect-4">الباقات الشهرية وطرق الحجز والاشتراك</h2>
+              </div>
+            </div>
+            <span class="rect-pill">بالدولار والمقابل التقريبي بالليرة</span>
+          </div>
+
+          <div class="packages-grid">
+            <!-- Package 1: Student Pass -->
+            <article class="pkg-card pkg-card--student">
+              <span class="pkg-badge pkg-badge--sky">لطلاب الجامعات</span>
+              <h3 class="pkg-name">باقة الطالب</h3>
+              <div class="pkg-en">Student Pass</div>
+              <div class="pkg-price-block">
+                <div class="pkg-price-usd">
+                  <span class="pkg-amount ltr-num">$25</span>
+                  <span class="pkg-period">/ شهر</span>
+                </div>
+                <div class="pkg-price-syp" data-syp-usd="25">≈ 375,000 ل.س</div>
+              </div>
+              <ul class="pkg-list">
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>دخول يومي غير محدود للطابق العلوي (Study Café)</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>خصم <span class="ltr-num">15%</span> على الأكل والمشروبات</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>خزانة شخصية (Locker)</span></li>
+              </ul>
+              <button type="button" class="pkg-cta" data-book-pkg="باقة الطالب (Student Pass — $25/شهر)">احجز هذه الباقة</button>
+            </article>
+
+            <!-- Package 2: Remote Pro (Highlighted Navy + Yellow) -->
+            <article class="pkg-card pkg-card--remote">
+              <span class="pkg-badge pkg-badge--yellow">★ الأكثر تميزاً</span>
+              <h3 class="pkg-name">باقة العمل عن بُعد</h3>
+              <div class="pkg-en">Remote Pro ★</div>
+              <div class="pkg-price-block">
+                <div class="pkg-price-usd">
+                  <span class="pkg-amount ltr-num">$45</span>
+                  <span class="pkg-period">/ شهر</span>
+                </div>
+                <div class="pkg-price-syp" data-syp-usd="45">≈ 675,000 ل.س</div>
+              </div>
+              <ul class="pkg-list">
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>مقعد مضمون + إنترنت أولوية (VLAN)</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>مشروب ساخن مجاني يومياً</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>خصم <span class="ltr-num">15%</span> على الوجبات + توصيل مجاني</span></li>
+              </ul>
+              <button type="button" class="pkg-cta" data-book-pkg="باقة العمل عن بُعد (Remote Pro — $45/شهر)">احجز هذه الباقة</button>
+            </article>
+
+            <!-- Package 3: Lunch Club -->
+            <article class="pkg-card pkg-card--lunch">
+              <span class="pkg-badge pkg-badge--red">وفر 14%</span>
+              <h3 class="pkg-name">باقة الوجبات الصحية</h3>
+              <div class="pkg-en">Lunch Club</div>
+              <div class="pkg-price-block">
+                <div class="pkg-price-usd">
+                  <span class="pkg-amount ltr-num">$26</span>
+                  <span class="pkg-period">/ شهر</span>
+                </div>
+                <div class="pkg-price-syp" data-syp-usd="26">≈ 390,000 ل.س</div>
+              </div>
+              <ul class="pkg-list">
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>20 وجبة غداء كاملة مع سلطة أو لبن</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>استلام فوري أو توصيل مجاني للمكاتب</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>4 زيارات مجانية للطابق العلوي</span></li>
+              </ul>
+              <button type="button" class="pkg-cta" data-book-pkg="باقة الوجبات الصحية (Lunch Club — $26/شهر)">احجز هذه الباقة</button>
+            </article>
+
+            <!-- Package 4: Exam Sprint -->
+            <article class="pkg-card pkg-card--exam">
+              <span class="pkg-badge pkg-badge--navy">موسمية للامتحانات</span>
+              <h3 class="pkg-name">باقة الامتحانات</h3>
+              <div class="pkg-en">Exam Sprint</div>
+              <div class="pkg-price-block">
+                <div class="pkg-price-usd">
+                  <span class="pkg-amount ltr-num">$12</span>
+                  <span class="pkg-period">/ أسبوع</span>
+                </div>
+                <div class="pkg-price-syp" data-syp-usd="12">≈ 180,000 ل.س</div>
+              </div>
+              <ul class="pkg-list">
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>دخول غير محدود 7 أيام متتالية</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>شاي ومياه مجانية طوال الدراسة</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>وجبة غداء اقتصادية يومية مشمولة</span></li>
+              </ul>
+              <button type="button" class="pkg-cta" data-book-pkg="باقة الامتحانات (Exam Sprint — $12/أسبوع)">احجز هذه الباقة</button>
+            </article>
+          </div>
+
+          <!-- How to Book Strip (3 Simple Steps) -->
+          <div class="booking-strip" id="howToBook">
+            <div class="booking-strip-head">
+              <h3>كيف تحجز باقتك؟</h3>
+              <span>3 خطوات بسيطة وتبدأ فوراً</span>
+            </div>
+            <div class="booking-steps">
+              <div class="book-step">
+                <span class="book-step-num">1</span>
+                <div>
+                  <strong>اختر الباقة المناسبة لك</strong>
+                  <p>حدّد الاشتراك الشهري أو الأسبوعي الذي يلائم دراستك أو عملك.</p>
+                </div>
+              </div>
+              <div class="book-step">
+                <span class="book-step-num">2</span>
+                <div>
+                  <strong>احجز مباشرةً بسهولة</strong>
+                  <p>عبر <strong>الكاشير في المحل (حي الحميدية)</strong> أو عبر <strong>رسالة واتساب / إنستغرام</strong>.</p>
+                </div>
+              </div>
+              <div class="book-step">
+                <span class="book-step-num">3</span>
+                <div>
+                  <strong>ادفع واستلم Homey Pass فوراً</strong>
+                  <p>ادفع (كاش أو سيريتل/MTN كاش) واستلم <strong>بطاقة العضوية (Homey Pass)</strong> الخاصة بك فوراً.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </div>
-    </section>
+    </div>
 
     <!-- ====================================================================
-         Section 7: Location in Homs (الموقع في حمص والتواصل)
+         Location Card (موقعنا في قلب حمص — حي الحميدية)
          ==================================================================== -->
     <section class="section location-section" id="location">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker kicker--sage">قريبون من جامعتك ومكتبك</span>
-          <h2 class="section-title">الموقع في حمص وساعات العمل</h2>
-          <p class="section-subtitle">
-            نقطة التقاء مثالية بين طلاب جامعة البعث والمناطق الحيوية السكنية والتجارية في حمص.
-          </p>
-        </div>
-
         <div class="location-card reveal">
           <div class="location-details">
             <div>
-              <span class="kicker" style="margin-bottom: 0.65rem;">موقعنا في مدينة حمص</span>
-              <h3 style="font-size: 1.5rem; color: var(--navy);">في قلب الأحياء الجامعية والحيوية</h3>
+              <span class="kicker kicker--sage">في قلب حمص التاريخية والحيوية</span>
+              <h2 class="section-title" style="margin-bottom: 0.4rem;">موقعنا في قلب حمص</h2>
+              <p style="color: var(--ink-muted); font-size: 0.96rem;">
+                موقع مركزي يسهل الوصول إليه سيراً أو بالمواصلات من كافة أحياء حمص.
+              </p>
             </div>
 
             <div class="location-list">
@@ -876,8 +582,8 @@
                   </svg>
                 </div>
                 <div>
-                  <strong>العنوان المستهدف</strong>
-                  <span>مدينة حمص — محيط جامعة البعث / حي الحضارة / الإنشاءات / الحمرا</span>
+                  <strong>العنوان الدقيق</strong>
+                  <span>حي الحميدية — بين شارع الحميدية الرئيسي وكنيسة أم الزنار</span>
                 </div>
               </div>
 
@@ -897,82 +603,94 @@
               <div class="location-item">
                 <div class="location-icon" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 11h18v2a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8v-2z" />
-                    <path d="M12 3v4" />
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                   </svg>
                 </div>
                 <div>
-                  <strong>الطابقان مفتوحان يومياً</strong>
-                  <span>المينسا للوجبات الساخنة + الطابق العلوي للدراسة والعمل المتواصل</span>
+                  <strong>الطلب المسبق والحجز</strong>
+                  <span>مباشرة عند الكاشير في حي الحميدية أو عبر واتساب وإنستغرام</span>
                 </div>
               </div>
             </div>
 
-            <div class="nearby-pills" aria-label="الأحياء المخدّمة بالتوصيل السريع">
-              <span class="nearby-pill">محيط جامعة البعث</span>
-              <span class="nearby-pill">حي الحضارة</span>
-              <span class="nearby-pill">الإنشاءات</span>
-              <span class="nearby-pill">الحمرا</span>
+            <div class="nearby-pills">
+              <span class="nearby-pill">شارع الحميدية الرئيسي</span>
+              <span class="nearby-pill">كنيسة أم الزنار</span>
+              <span class="nearby-pill">حي الحميدية</span>
+              <span class="nearby-pill">قلب حمص</span>
             </div>
           </div>
 
-          <!-- Stylized Homs Neighborhood Map Graphic -->
-          <div class="homs-map-wrap" aria-label="خريطة توضيحية لموقع هومي هون في حمص ومحيط جامعة البعث">
-            <svg class="homs-map-svg" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="خريطة أحياء حمص: جامعة البعث، الحضارة، الإنشاءات، الحمرا">
-              <!-- Base Land -->
-              <rect width="600" height="400" fill="#E8F0F4" />
-              <!-- Green Parks / Campus Blocks -->
-              <rect x="65" y="210" width="145" height="115" rx="18" fill="#DCE8DF" stroke="#BBD3C1" stroke-width="2" />
-              <rect x="370" y="55" width="160" height="90" rx="18" fill="#F2EFE8" stroke="#DDD6C9" stroke-width="2" />
-              <rect x="395" y="245" width="140" height="95" rx="18" fill="#F2EFE8" stroke="#DDD6C9" stroke-width="2" />
-              <rect x="70" y="50" width="135" height="88" rx="18" fill="#F2EFE8" stroke="#DDD6C9" stroke-width="2" />
+          <!-- Stylized Map Graphic pinned on Al-Hamidiyah / Umm al-Zinnar Church, Homs -->
+          <div class="homs-map-wrap" aria-label="خريطة توضيحية لموقع هومي هون في حي الحميدية بين شارع الحميدية الرئيسي وكنيسة أم الزنار">
+            <svg class="homs-map-svg" viewBox="0 0 600 410" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="خريطة حي الحميدية في حمص بين شارع الحميدية الرئيسي وكنيسة أم الزنار">
+              <!-- Map Ground -->
+              <rect width="600" height="410" fill="#E8F0F4" />
 
-              <!-- Main Homs Arterial Roads -->
-              <path d="M0 180 C150 175, 240 185, 600 170" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" />
-              <path d="M0 180 C150 175, 240 185, 600 170" stroke="#D6E4EC" stroke-width="2" stroke-dasharray="8 8" />
-              <path d="M295 0 L295 400" stroke="#FFFFFF" stroke-width="16" />
-              <path d="M295 0 L295 400" stroke="#D6E4EC" stroke-width="2" stroke-dasharray="8 8" />
-              <path d="M120 0 L260 400" stroke="#FFFFFF" stroke-width="10" opacity="0.85" />
-              <path d="M460 0 L355 400" stroke="#FFFFFF" stroke-width="10" opacity="0.85" />
+              <!-- Old Homs / Hamidiyah Urban Blocks -->
+              <rect x="44" y="42" width="165" height="94" rx="16" fill="#F2EFE8" stroke="#DDD6C9" stroke-width="2" />
+              <rect x="392" y="42" width="164" height="92" rx="16" fill="#DCE8DF" stroke="#BBD3C1" stroke-width="2" />
+              <rect x="48" y="256" width="158" height="106" rx="16" fill="#F2EFE8" stroke="#DDD6C9" stroke-width="2" />
+              <rect x="392" y="254" width="164" height="108" rx="16" fill="#F2EFE8" stroke="#DDD6C9" stroke-width="2" />
 
-              <!-- Delivery / Walking Radius Rings -->
-              <circle cx="295" cy="180" r="128" stroke="#1B2A4A" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="6 6" />
-              <circle cx="295" cy="180" r="76" fill="#F4C430" fill-opacity="0.12" stroke="#1B2A4A" stroke-opacity="0.24" stroke-width="1.5" />
+              <!-- Al-Hamidiyah Main Street (Horizontal Avenue) -->
+              <path d="M0 192 C180 188, 360 196, 600 184" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" />
+              <path d="M0 192 C180 188, 360 196, 600 184" stroke="#D6E4EC" stroke-width="2" stroke-dasharray="9 8" />
 
-              <!-- Neighborhood Labels -->
+              <!-- Connecting Street toward Umm al-Zinnar Church -->
+              <path d="M300 0 L300 410" stroke="#FFFFFF" stroke-width="18" />
+              <path d="M300 0 L300 410" stroke="#D6E4EC" stroke-width="2" stroke-dasharray="8 8" />
+
+              <!-- Secondary Historic Alleys -->
+              <path d="M135 0 L155 410" stroke="#FFFFFF" stroke-width="10" opacity="0.85" />
+              <path d="M465 0 L455 410" stroke="#FFFFFF" stroke-width="10" opacity="0.85" />
+
+              <!-- Proximity Highlight Rings around Homey Hon -->
+              <circle cx="300" cy="190" r="134" stroke="#1B2A4A" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="6 6" />
+              <circle cx="300" cy="190" r="78" fill="#F4C430" fill-opacity="0.14" stroke="#1B2A4A" stroke-opacity="0.22" stroke-width="1.5" />
+
+              <!-- Street & Landmark Labels -->
               <g font-family="Cairo, sans-serif" font-weight="700" text-anchor="middle">
-                <!-- Al-Baath University -->
-                <rect x="78" y="250" width="120" height="32" rx="16" fill="#1B2A4A" fill-opacity="0.9" />
-                <text x="138" y="271" fill="#F7F4EF" font-size="13">جامعة البعث</text>
+                <!-- Al-Hamidiyah Main Street Label -->
+                <rect x="58" y="168" width="164" height="30" rx="15" fill="#FFFFFF" stroke="#1B2A4A" stroke-opacity="0.22" />
+                <text x="140" y="188" fill="#1B2A4A" font-size="12.5">شارع الحميدية الرئيسي</text>
 
-                <!-- Al-Hadara -->
-                <rect x="392" y="84" width="116" height="30" rx="15" fill="#FFFFFF" stroke="#1B2A4A" stroke-opacity="0.2" />
-                <text x="450" y="104" fill="#1B2A4A" font-size="13">حي الحضارة</text>
+                <!-- Umm al-Zinnar Church Landmark -->
+                <rect x="406" y="72" width="136" height="34" rx="17" fill="#1B2A4A" fill-opacity="0.92" />
+                <text x="474" y="94" fill="#F7F4EF" font-size="13">كنيسة أم الزنار</text>
 
-                <!-- Al-Inshaat -->
-                <rect x="82" y="78" width="110" height="30" rx="15" fill="#FFFFFF" stroke="#1B2A4A" stroke-opacity="0.2" />
-                <text x="137" y="98" fill="#1B2A4A" font-size="13">الإنشاءات</text>
+                <!-- Al-Hamidiyah Quarter -->
+                <rect x="66" y="72" width="122" height="30" rx="15" fill="#FFFFFF" stroke="#1B2A4A" stroke-opacity="0.2" />
+                <text x="127" y="92" fill="#1B2A4A" font-size="13">حي الحميدية</text>
 
-                <!-- Al-Hamra -->
-                <rect x="412" y="278" width="106" height="30" rx="15" fill="#FFFFFF" stroke="#1B2A4A" stroke-opacity="0.2" />
-                <text x="465" y="298" fill="#1B2A4A" font-size="13">حي الحمرا</text>
+                <!-- Old Souq / City Center -->
+                <rect x="406" y="290" width="136" height="30" rx="15" fill="#FFFFFF" stroke="#1B2A4A" stroke-opacity="0.2" />
+                <text x="474" y="310" fill="#1B2A4A" font-size="12.5">مركز مدينة حمص</text>
+
+                <!-- Al-Hamidiyah / Surroundings -->
+                <rect x="64" y="290" width="126" height="30" rx="15" fill="#FFFFFF" stroke="#1B2A4A" stroke-opacity="0.2" />
+                <text x="127" y="310" fill="#1B2A4A" font-size="12.5">العيادات والمكاتب</text>
               </g>
 
-              <!-- Glowing Pin for Homey Hon -->
-              <circle class="map-pulse" cx="295" cy="180" r="24" fill="#D64045" fill-opacity="0.35" />
-              <circle cx="295" cy="180" r="18" fill="#1B2A4A" stroke="#F4C430" stroke-width="3.5" />
-              <circle cx="295" cy="180" r="6" fill="#F4C430" />
+              <!-- Direct Connection Line from Pin to Church & Main Street -->
+              <path d="M300 190 L440 106" stroke="#D64045" stroke-width="2" stroke-dasharray="4 4" opacity="0.7" />
+              <path d="M300 190 L222 183" stroke="#1B2A4A" stroke-width="2" stroke-dasharray="4 4" opacity="0.65" />
 
-              <!-- Pin Callout Label -->
+              <!-- Glowing Homey Hon Pin -->
+              <circle class="map-pulse" cx="300" cy="190" r="24" fill="#D64045" fill-opacity="0.35" />
+              <circle cx="300" cy="190" r="18" fill="#1B2A4A" stroke="#F4C430" stroke-width="3.5" />
+              <circle cx="300" cy="190" r="6" fill="#F4C430" />
+
+              <!-- Pin Callout -->
               <g>
-                <rect x="215" y="122" width="160" height="36" rx="18" fill="#1B2A4A" />
-                <text x="295" y="145" fill="#F4C430" font-family="Cairo, sans-serif" font-size="14" font-weight="800" text-anchor="middle">هومي هون • Homey Hon</text>
+                <rect x="218" y="130" width="164" height="36" rx="18" fill="#1B2A4A" />
+                <text x="300" y="153" fill="#F4C430" font-family="Cairo, sans-serif" font-size="14" font-weight="800" text-anchor="middle">هومي هون • Homey Hon</text>
               </g>
             </svg>
 
             <div class="map-overlay-badge">
               <span style="width: 9px; height: 9px; border-radius: 50%; background: #F4C430; display: inline-block;"></span>
-              <span>نطاق التوصيل السريع • قلب حمص</span>
+              <span>حي الحميدية • بين الشارع الرئيسي وأم الزنار</span>
             </div>
           </div>
         </div>
@@ -981,7 +699,7 @@
   </main>
 
   <!-- ====================================================================
-       Footer (Deep Navy #1B2A4A + Logo + Slogan + Social + Visual QR Code)
+       Footer (Deep Navy #1B2A4A)
        ==================================================================== -->
   <footer class="footer">
     <div class="container">
@@ -994,24 +712,24 @@
               <span class="brand-en">HOMEY HON</span>
             </span>
           </a>
-          <p class="footer-slogan">«طعام صحي، طاقة مستمرة، وتركيز بلا انقطاع»</p>
+          <p class="footer-slogan">«إحساس البيت، أكل المينسا، وهدوء المكتبة»</p>
           <p class="footer-desc">
-            مساحة هجينة في قلب حمص تجمع بين مطعم المينسا الاقتصادي في الطابق السفلي وكافيه الدراسة والعمل الهادئ في الطابق العلوي.
+            حمص — حي الحميدية (بين شارع الحميدية الرئيسي وكنيسة أم الزنار). طعام صحي، طاقة مستمرة، وتركيز بلا انقطاع.
           </p>
 
           <div class="social-row" aria-label="حسابات التواصل الاجتماعي">
+            <!-- WhatsApp -->
+            <a href="#location" class="social-btn" aria-label="واتساب هومي هون" data-social="واتساب هومي هون">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </a>
             <!-- Instagram -->
             <a href="#location" class="social-btn" aria-label="إنستغرام هومي هون" data-social="إنستغرام هومي هون">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-            </a>
-            <!-- WhatsApp -->
-            <a href="#location" class="social-btn" aria-label="واتساب هومي هون" data-social="واتساب هومي هون">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
               </svg>
             </a>
             <!-- Facebook -->
@@ -1026,12 +744,11 @@
         <div>
           <h4 class="footer-heading">أقسام الصفحة</h4>
           <nav class="footer-links" aria-label="روابط سريعة">
-            <a href="#why">الفكرة ولماذا هومي هون</a>
-            <a href="#floors">جولة الطابقين والخدمات</a>
-            <a href="#menu">المنيو الاقتصادي (19 طبقاً)</a>
-            <a href="#packages">باقات الاشتراك الشهرية والأسبوعية</a>
-            <a href="#delivery">التوصيل وطرق الدفع</a>
-            <a href="#location">الموقع وساعات العمل</a>
+            <a href="#rect-about">01 • لمحة عن «هومي هون» وشغلنا</a>
+            <a href="#rect-logistics">02 • طرق الدفع، الطلب، والتوصيل</a>
+            <a href="#rect-menu">03 • المنيو اليومي (دولار + ل.س)</a>
+            <a href="#rect-packages">04 • الباقات الشهرية وطرق الحجز</a>
+            <a href="#location">الموقع في حي الحميدية</a>
           </nav>
         </div>
 
@@ -1039,25 +756,19 @@
           <h4 class="footer-heading">المنيو وتصويت الخميس</h4>
           <div class="qr-card">
             <div class="qr-code-box" aria-hidden="true">
-              <!-- Clean Crisp Vector QR Code Graphic -->
               <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="72" height="72" fill="#FFFFFF" />
-                <!-- Top-Left Finder -->
                 <rect x="4" y="4" width="20" height="20" rx="2" fill="#1B2A4A" />
                 <rect x="8" y="8" width="12" height="12" rx="1" fill="#FFFFFF" />
                 <rect x="11" y="11" width="6" height="6" fill="#1B2A4A" />
-                <!-- Top-Right Finder -->
                 <rect x="48" y="4" width="20" height="20" rx="2" fill="#1B2A4A" />
                 <rect x="52" y="8" width="12" height="12" rx="1" fill="#FFFFFF" />
                 <rect x="55" y="11" width="6" height="6" fill="#1B2A4A" />
-                <!-- Bottom-Left Finder -->
                 <rect x="4" y="48" width="20" height="20" rx="2" fill="#1B2A4A" />
                 <rect x="8" y="52" width="12" height="12" rx="1" fill="#FFFFFF" />
                 <rect x="11" y="55" width="6" height="6" fill="#1B2A4A" />
-                <!-- Center Brand Accent -->
                 <rect x="30" y="30" width="12" height="12" rx="3" fill="#F4C430" />
                 <circle cx="36" cy="36" r="3" fill="#1B2A4A" />
-                <!-- Data Modules -->
                 <rect x="28" y="6" width="4" height="4" fill="#1B2A4A" />
                 <rect x="36" y="6" width="4" height="8" fill="#1B2A4A" />
                 <rect x="28" y="14" width="4" height="8" fill="#1B2A4A" />
@@ -1081,21 +792,59 @@
               </svg>
             </div>
             <div class="qr-card-text">
-              <strong>امسح الكود للمنيو وتصويت طبخة الخميس</strong>
-              <span>وصول فوري لجدول الأسبوعين والتصويت الأسبوعي من هاتفك.</span>
+              <strong>امسح الكود للمنيو وتصويت الخميس</strong>
+              <span>أو اضغط مباشرة على زر التصويت العائم للمشاركة الآن.</span>
             </div>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© <span class="ltr-num">2026</span> هومي هون (Homey Hon) — حمص، سوريا. جميع الحقوق محفوظة.</span>
-        <span>«إحساس البيت، أكل المينسا، وهدوء المكتبة»</span>
+        <span>© <span class="ltr-num">2026</span> هومي هون (Homey Hon) — حي الحميدية، حمص، سوريا.</span>
+        <span>يومياً <span class="ltr-num">8:00</span> ص – <span class="ltr-num">11:00</span> م</span>
       </div>
     </div>
   </footer>
 
-  <!-- Showcase Toast Notification -->
+  <!-- ====================================================================
+       Cute Floating Bottom-Left Trigger Button for Thursday Voting
+       ==================================================================== -->
+  <button type="button" class="floating-vote-btn" id="floatingVoteBtn" data-open-vote aria-label="افتح نافذة التصويت لطبخة الخميس">
+    <span class="floating-vote-icon" aria-hidden="true">🗳️</span>
+    <span>شو حابب ناكل الخميس؟ صوّت الآن!</span>
+  </button>
+
+  <!-- ====================================================================
+       Interactive Pop-up Modal: «تصويت طبخة الخميس»
+       ==================================================================== -->
+  <div class="modal-backdrop" id="voteModal" role="dialog" aria-modal="true" aria-labelledby="voteModalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+      <button type="button" class="modal-close" id="voteModalClose" aria-label="إغلاق نافذة التصويت">×</button>
+
+      <div class="modal-head">
+        <span class="modal-badge">تصويت أسبوعي تفاعلي • حي الحميدية</span>
+        <h3 class="modal-title" id="voteModalTitle">صوّت لطبخة يوم الخميس في هومي هون! 🍲</h3>
+        <p class="modal-subtitle">صوتك بيحدد شو رح نطبخ الخميس الجاي — اختار طبختك المفضلة:</p>
+      </div>
+
+      <div class="vote-dishes-grid" id="voteDishesGrid">
+        <!-- Populated & animated by script.js -->
+      </div>
+
+      <div class="modal-status" id="voteModalStatus" aria-live="polite"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-yellow modal-submit" id="confirmVoteBtn" disabled>
+          <span>تأكيد التصويت</span>
+        </button>
+        <button type="button" class="modal-reset-link" id="resetVoteBtn" hidden>تغيير صوتي (معاينة)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
