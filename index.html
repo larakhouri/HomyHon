@@ -612,9 +612,12 @@
           </div>
 
           <div class="packages-grid">
-            <!-- Package 1: Student 7-Visit Disposable Stamp Card ($10) -->
+            <!-- Package 1: Student 7-Visit Disposable Stamp Card ($10 + Free Mensa Meal Reward) -->
             <article class="pkg-card pkg-card--student">
-              <span class="pkg-badge pkg-badge--stamp">بديل أوفر من الشهري • مرنة بلا التزام</span>
+              <div class="pkg-badges-stack">
+                <span class="pkg-badge pkg-badge--stamp">بديل أوفر من الشهري • مرنة بلا التزام</span>
+                <span class="pkg-badge pkg-badge--reward">🎁 مكافأة الإكمال: وجبة مجانية من المينسا!</span>
+              </div>
               <h3 class="pkg-name">بطاقة الطالب (7 زيارات بالأختام)</h3>
               <div class="pkg-en">Student 7-Visit Stamp Card</div>
               <div class="pkg-price-block">
@@ -625,12 +628,13 @@
                 <div class="pkg-price-syp" data-syp-usd="10">≈ 150,000 ل.س</div>
               </div>
               <ul class="pkg-list">
-                <li><span class="pkg-check" aria-hidden="true">✓</span><span>بطاقة كرتونية لـ <strong>7 زيارات</strong> للطابق العلوي (تُختم عند كل دخول)</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>بطاقة كرتونية لـ <strong>7 زيارات مرنة</strong> للطابق العلوي (تُختم عند كل دخول)</span></li>
                 <li><span class="pkg-check" aria-hidden="true">✓</span><span><strong>لا يشترط أياماً متتالية:</strong> استخدمها بالوقت الذي يناسبك خلال الفصل</span></li>
                 <li><span class="pkg-check" aria-hidden="true">✓</span><span>أوفر بكثير من اليومي (<span class="ltr-num">~$1.43</span> للزيارة بدلاً من <span class="ltr-num">$2.00</span>)</span></li>
                 <li><span class="pkg-check" aria-hidden="true">✓</span><span><strong>خصم <span class="ltr-num">15%</span></strong> على وجبات المينسا ومشروبات الطابق العلوي</span></li>
+                <li class="pkg-perk-reward"><span class="pkg-check pkg-check--reward" aria-hidden="true">🎁</span><span><strong>عند إكمال الأختام الـ 7، سلّم البطاقة للكاشير واحصل على وجبة غداء مجانية من المينسا!</strong></span></li>
               </ul>
-              <button type="button" class="pkg-cta" data-book-pkg="بطاقة الطالب — 7 زيارات بالأختام ($10 / 150,000 ل.س)" data-book-note="تُستلم بطاقة الأختام الكرتونية من الكاشير عند أول زيارة في حي الحميدية.">احجز بطاقة الـ 7 زيارات (<span class="ltr-num">$10</span>) ←</button>
+              <button type="button" class="pkg-cta" data-book-pkg="بطاقة الطالب — 7 زيارات بالأختام + وجبة مجانية ($10 / 150,000 ل.س)" data-book-note="تُستلم بطاقة الأختام الكرتونية من الكاشير عند أول زيارة في حي الحميدية، وتشمل مكافأة وجبة مجانية من المينسا عند إكمال الأختام الـ 7.">احجز بطاقة الـ 7 زيارات (<span class="ltr-num">$10</span>) ←</button>
             </article>
 
             <!-- Package 2: Remote Pro (Highlighted Navy + Yellow) -->
@@ -702,15 +706,16 @@
             </article>
           </div>
 
-          <!-- Interactive Physical Stamp Card Mockup (7-Visit Student Stamp Card Demo) -->
-          <div class="stamp-demo-wrap" id="studentStampDemo" aria-label="معاينة تفاعلية لبطاقة الطالب الكرتونية بالأختام">
+          <!-- Interactive Physical Stamp Card Mockup (7 Visits + 8th Free Meal Reward Slot) -->
+          <div class="stamp-demo-wrap" id="studentStampDemo" aria-label="معاينة تفاعلية لبطاقة الطالب الكرتونية بالأختام ومكافأة الوجبة المجانية">
             <div class="stamp-card-physical">
+              <div class="confetti-layer" id="stampConfettiLayer" aria-hidden="true"></div>
               <div class="stamp-card-top">
                 <div class="stamp-card-brand">
                   <img src="assets/images/logo.svg" alt="شعار هومي هون" width="40" height="40" />
                   <div>
-                    <span class="stamp-card-eyebrow">بطاقة الطالب بالأختام • Student 7-Visit Stamp Card</span>
-                    <h3>بطاقة الطالب الكرتونية — 7 زيارات مرنة للطابق العلوي</h3>
+                    <span class="stamp-card-eyebrow">بطاقة الطالب بالأختام • 7 زيارات مرنة + وجبة مجانية من المينسا</span>
+                    <h3>بطاقة الطالب الكرتونية — 7 زيارات بالأختام + 🎁 وجبة مجانية</h3>
                   </div>
                 </div>
                 <div class="stamp-card-price-tag">
@@ -720,43 +725,57 @@
               </div>
 
               <p class="stamp-card-hint">
-                جرّب النقر على أي دائرة أدناه لمحاكاة ختم الدخول عند الكاشير (تُستلم البطاقة الكرتونية من الكاشير عند أول زيارة في حي الحميدية):
+                جرّب النقر على الدوائر من 1 إلى 7 لمحاكاة أختام الدخول عند الكاشير وفتح <strong>مكافأة الوجبة المجانية من المينسا</strong>:
               </p>
 
-              <div class="stamp-slots-row" id="stampSlots" role="group" aria-label="خانات الأختام السبعة">
-                <button type="button" class="stamp-slot is-stamped" data-stamp-slot="1" aria-pressed="true" aria-label="الزيارة 1">
-                  <span class="stamp-num ltr-num">1</span>
-                  <span class="stamp-ink">هومي هون<br/>✓</span>
-                </button>
-                <button type="button" class="stamp-slot is-stamped" data-stamp-slot="2" aria-pressed="true" aria-label="الزيارة 2">
-                  <span class="stamp-num ltr-num">2</span>
-                  <span class="stamp-ink">هومي هون<br/>✓</span>
-                </button>
-                <button type="button" class="stamp-slot" data-stamp-slot="3" aria-pressed="false" aria-label="الزيارة 3">
-                  <span class="stamp-num ltr-num">3</span>
-                  <span class="stamp-ink">هومي هون<br/>✓</span>
-                </button>
-                <button type="button" class="stamp-slot" data-stamp-slot="4" aria-pressed="false" aria-label="الزيارة 4">
-                  <span class="stamp-num ltr-num">4</span>
-                  <span class="stamp-ink">هومي هون<br/>✓</span>
-                </button>
-                <button type="button" class="stamp-slot" data-stamp-slot="5" aria-pressed="false" aria-label="الزيارة 5">
-                  <span class="stamp-num ltr-num">5</span>
-                  <span class="stamp-ink">هومي هون<br/>✓</span>
-                </button>
-                <button type="button" class="stamp-slot" data-stamp-slot="6" aria-pressed="false" aria-label="الزيارة 6">
-                  <span class="stamp-num ltr-num">6</span>
-                  <span class="stamp-ink">هومي هون<br/>✓</span>
-                </button>
-                <button type="button" class="stamp-slot" data-stamp-slot="7" aria-pressed="false" aria-label="الزيارة 7">
-                  <span class="stamp-num ltr-num">7</span>
-                  <span class="stamp-ink">هومي هون<br/>✓</span>
-                </button>
+              <div class="stamp-track-wrap">
+                <div class="stamp-slots-row" id="stampSlots" role="group" aria-label="خانات الأختام السبعة">
+                  <button type="button" class="stamp-slot is-stamped" data-stamp-slot="1" aria-pressed="true" aria-label="الزيارة 1">
+                    <span class="stamp-num ltr-num">1</span>
+                    <span class="stamp-ink">هومي هون<br/>✓</span>
+                  </button>
+                  <button type="button" class="stamp-slot is-stamped" data-stamp-slot="2" aria-pressed="true" aria-label="الزيارة 2">
+                    <span class="stamp-num ltr-num">2</span>
+                    <span class="stamp-ink">هومي هون<br/>✓</span>
+                  </button>
+                  <button type="button" class="stamp-slot" data-stamp-slot="3" aria-pressed="false" aria-label="الزيارة 3">
+                    <span class="stamp-num ltr-num">3</span>
+                    <span class="stamp-ink">هومي هون<br/>✓</span>
+                  </button>
+                  <button type="button" class="stamp-slot" data-stamp-slot="4" aria-pressed="false" aria-label="الزيارة 4">
+                    <span class="stamp-num ltr-num">4</span>
+                    <span class="stamp-ink">هومي هون<br/>✓</span>
+                  </button>
+                  <button type="button" class="stamp-slot" data-stamp-slot="5" aria-pressed="false" aria-label="الزيارة 5">
+                    <span class="stamp-num ltr-num">5</span>
+                    <span class="stamp-ink">هومي هون<br/>✓</span>
+                  </button>
+                  <button type="button" class="stamp-slot" data-stamp-slot="6" aria-pressed="false" aria-label="الزيارة 6">
+                    <span class="stamp-num ltr-num">6</span>
+                    <span class="stamp-ink">هومي هون<br/>✓</span>
+                  </button>
+                  <button type="button" class="stamp-slot" data-stamp-slot="7" aria-pressed="false" aria-label="الزيارة 7">
+                    <span class="stamp-num ltr-num">7</span>
+                    <span class="stamp-ink">هومي هون<br/>✓</span>
+                  </button>
+                </div>
+
+                <div class="stamp-reward-connector" aria-hidden="true">
+                  <span class="connector-line"></span>
+                  <span class="connector-arrow">←</span>
+                </div>
+
+                <!-- 8th Special Bonus Reward Slot -->
+                <div class="stamp-reward-slot" id="stampRewardSlot" aria-live="polite">
+                  <span class="reward-slot-icon" aria-hidden="true">🎁</span>
+                  <strong class="reward-slot-title">وجبة مجانية</strong>
+                  <span class="reward-slot-sub" id="stampRewardSub">عند إكمال 7 أختام</span>
+                </div>
               </div>
 
               <div class="stamp-card-footer">
                 <div class="stamp-status-pill" id="stampStatus" aria-live="polite">
-                  متبقي 5 زيارات من 7 • خصم 15% فعّال طوال صلاحية البطاقة
+                  متبقي 5 زيارات على الوجبة المجانية • خصم 15% فعّال طوال صلاحية البطاقة
                 </div>
                 <button type="button" class="stamp-reset-btn" id="resetStampsBtn">
                   ↺ إعادة تجربة الأختام
