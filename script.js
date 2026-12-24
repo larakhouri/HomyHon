@@ -52,7 +52,7 @@ const DAILY_MENU = {
     ]
   },
   thu: {
-    label: 'الخميس (يوم التصويت ⭐)',
+    label: 'الثلاثاء (يوم التصويت ⭐)',
     subtitle: 'طبخة يختارها زبائن ومشتركو هومي هون بالتصويت الأسبوعي',
     isThursday: true,
     dishes: [
@@ -202,7 +202,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Rectangle 03 — Render Daily Rotating Menu & Fixed Add-ons
+  // 5. Rectangle 03 — Dual-Floor Menu Switcher & Daily Rotating Menu + Add-ons
+  const menuModeBtns = document.querySelectorAll('#menuModeTabs [data-menu-mode]');
+  const menuModePanels = document.querySelectorAll('[data-menu-panel]');
+
+  menuModeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-menu-mode');
+      menuModeBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      menuModePanels.forEach((panel) => {
+        const panelKey = panel.getAttribute('data-menu-panel');
+        panel.classList.toggle('is-hidden', mode !== 'all' && panelKey !== mode);
+      });
+    });
+  });
+
   const dayTabs = document.querySelectorAll('#dayTabs [data-day]');
   const dayBoard = document.getElementById('dayBoard');
   const addonsGrid = document.getElementById('addonsGrid');
@@ -252,10 +270,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const thursdayCta = data.isThursday
       ? `
         <div class="thursday-cta-bar">
-          <p><strong>شارك باختيار طبخة الخميس القادم!</strong> صوتك بيحدد شو رح نطبخ الأسبوع الجاي.</p>
+          <p><strong>شارك باختيار طبخة الثلاثاء القادم!</strong> صوتك بيحدد شو رح نطبخ الأسبوع الجاي.</p>
           <button type="button" class="btn btn-yellow btn-sm" data-open-vote>
             <span aria-hidden="true">🗳️</span>
-            <span>صوّت لطبخة الخميس القادم</span>
+            <span>صوّت لطبخة الثلاثاء القادم</span>
           </button>
         </div>
       `
@@ -437,9 +455,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const saved = getSavedVote();
     if (!floatingVoteBtn) return;
     if (saved) {
-      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">✅</span><span>تم تصويتك للخميس • شاهد النتائج</span>`;
+      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">✅</span><span>تم تصويتك للثلاثاء شاهد النتائج</span>`;
     } else {
-      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">🗳️</span><span>شو حابب ناكل الخميس؟ صوّت الآن!</span>`;
+      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">🗳️</span><span>شو حابب ناكل الثلاثاء؟ صوّت الآن!</span>`;
     }
   };
 
@@ -486,17 +504,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${metaHtml}
               </span>
             </span>
-            ${
-              hasVoted
-                ? `<span class="vote-pct-badge ltr-num">${pct}%</span>`
-                : `<span class="vote-radio" aria-hidden="true">${isSelected ? '✓' : ''}</span>`
-            }
+            ${hasVoted
+          ? `<span class="vote-pct-badge ltr-num">${pct}%</span>`
+          : `<span class="vote-radio" aria-hidden="true">${isSelected ? '✓' : ''}</span>`
+        }
           </div>
-          ${
-            hasVoted
-              ? `<div class="vote-progress"><div class="vote-progress-fill" data-target-width="${pct}%" style="width: ${animateBars ? '0%' : `${pct}%`};"></div></div>`
-              : ''
-          }
+          ${hasVoted
+          ? `<div class="vote-progress"><div class="vote-progress-fill" data-target-width="${pct}%" style="width: ${animateBars ? '0%' : `${pct}%`};"></div></div>`
+          : ''
+        }
         </button>
       `;
     }).join('');
@@ -504,7 +520,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hasVoted) {
       const chosen = VOTE_DISHES.find((d) => d.id === savedVote);
       if (statusEl) {
-        statusEl.textContent = `يسلمو! تم تسجيل صوتك لـ «${chosen ? chosen.name : ''}» بنجاح 🎉 بنشوفك الخميس!`;
+        statusEl.textContent = `يسلمو! تم تسجيل صوتك لـ «${chosen ? chosen.name : ''}» بنجاح 🎉 بنشوفك الثلاثاء!`;
       }
       if (confirmBtnEl) confirmBtnEl.hidden = true;
       if (resetBtnEl) resetBtnEl.hidden = false;
@@ -603,7 +619,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setSavedVote(selectedDishId);
     renderAllVoteViews(true);
     launchConfetti(confettiTarget);
-    showToast('يسلمو! تم تسجيل صوتك بنجاح 🎉 بنشوفك الخميس!');
+    showToast('يسلمو! تم تسجيل صوتك بنجاح 🎉 بنشوفك الثلاثاء!');
   };
 
   const handleResetVote = () => {
