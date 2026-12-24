@@ -317,9 +317,131 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-book-pkg]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const pkg = btn.getAttribute('data-book-pkg');
-      showToast(`لحجز ${pkg}: تفضّل عند الكاشير في حي الحميدية أو أرسل لنا رسالة واتساب لاستلام بطاقة Homey Pass فوراً.`);
+      const note = btn.getAttribute('data-book-note');
+      try {
+        localStorage.setItem('homeyhon_selected_package_v1', pkg);
+      } catch {
+        // ignore storage errors
+      }
+      const message = note
+        ? `تم اختيار ${pkg} — ${note}`
+        : `لحجز ${pkg}: تفضّل عند الكاشير في حي الحميدية أو أرسل لنا رسالة واتساب لاستلام بطاقة Homey Pass فوراً.`;
+      showToast(message);
     });
   });
+
+  // 6a. Rebuilt 7-Visit Student Stamp Card (Single Delegated Click Listener — PC & Mobile)
+  const stampCardEl = document.getElementById('student-stamp-card');
+  if (stampCardEl) {
+    const STAMP_STORAGE_KEY = 'homeyhon_student_stamps_v3';
+    const rewardSlotEl = document.getElementById('stamp-reward-slot');
+    const rewardSubEl = document.getElementById('stamp-reward-sub');
+    const statusTextEl = document.getElementById('stamp-status-text');
+    const confettiEl = document.getElementById('stampConfettiLayer');
+
+    let stamps = [false, false, false, false, false, false, false];
+    let wasCompleted = false;
+
+    try {
+      const saved = localStorage.getItem(STAMP_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length === 7) {
+          stamps = parsed.map(Boolean);
+        }
+      }
+    } catch (e) {
+      // Safe fallback when localStorage is unavailable
+    }
+
+    const saveStamps = () => {
+      try {
+        localStorage.setItem(STAMP_STORAGE_KEY, JSON.stringify(stamps));
+      } catch (e) {
+        // Ignore storage errors in restricted browsers
+      }
+    };
+
+    const launchStampConfetti = () => {
+      if (!confettiEl) return;
+      confettiEl.innerHTML = '';
+      const colors = ['#F4C430', '#D64045', '#1B2A4A', '#6FA8DC', '#6BBF8A'];
+      for (let i = 0; i < 32; i += 1) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 94 + 3}%`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = `${(Math.random() * 0.3).toFixed(2)}s`;
+        confettiEl.appendChild(piece);
+      }
+      setTimeout(() => {
+        if (confettiEl) confettiEl.innerHTML = '';
+      }, 2000);
+    };
+
+    const renderStamps = (fromUserClick = false) => {
+      const buttons = stampCardEl.querySelectorAll('.stamp-slot[data-stamp-index]');
+      buttons.forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-stamp-index')) - 1;
+        const active = Boolean(stamps[idx]);
+        btn.classList.toggle('is-stamped', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      const stampedCount = stamps.filter(Boolean).length;
+      const remaining = 7 - stampedCount;
+      const isComplete = remaining === 0;
+
+      if (isComplete) {
+        const winMessage = '🎉 مبروك! أكملت 7 أختام — ربحت وجبة مجانية من المينسا! قدّم البطاقة للكاشير للاستبدال.';
+        if (statusTextEl) {
+          statusTextEl.textContent = winMessage;
+          statusTextEl.classList.add('is-complete');
+        }
+        if (rewardSlotEl) rewardSlotEl.classList.add('is-unlocked');
+        if (rewardSubEl) rewardSubEl.textContent = '🎉 مفتوحة! قدّمها للكاشير';
+
+        if (fromUserClick && !wasCompleted) {
+          launchStampConfetti();
+          showToast(winMessage);
+        }
+      } else {
+        const visitsLabel = remaining === 1 ? 'زيارة واحدة' : remaining === 2 ? 'زيارتان' : `${remaining} زيارات`;
+        if (statusTextEl) {
+          statusTextEl.textContent = `متبقي ${visitsLabel} على الوجبة المجانية`;
+          statusTextEl.classList.remove('is-complete');
+        }
+        if (rewardSlotEl) rewardSlotEl.classList.remove('is-unlocked');
+        if (rewardSubEl) rewardSubEl.textContent = remaining === 7 ? 'أكمل 7 أختام' : `متبقي ${visitsLabel}`;
+      }
+
+      wasCompleted = isComplete;
+    };
+
+    // Single delegated click listener (works natively on desktop mouse & mobile touch)
+    stampCardEl.addEventListener('click', (event) => {
+      const slotBtn = event.target.closest('.stamp-slot[data-stamp-index]');
+      if (slotBtn && stampCardEl.contains(slotBtn)) {
+        const idx = Number(slotBtn.getAttribute('data-stamp-index')) - 1;
+        if (idx >= 0 && idx < 7) {
+          stamps[idx] = !stamps[idx];
+          saveStamps();
+          renderStamps(true);
+        }
+        return;
+      }
+
+      const resetBtn = event.target.closest('#stamp-reset-btn');
+      if (resetBtn && stampCardEl.contains(resetBtn)) {
+        stamps = [false, false, false, false, false, false, false];
+        saveStamps();
+        renderStamps(false);
+        showToast('تمت إعادة تجربة الأختام — اضغط على الدوائر من 1 إلى 7!');
+      }
+    });
+
+    renderStamps(false);
+  }
 
   document.querySelectorAll('[data-social]').forEach((link) => {
     link.addEventListener('click', (e) => {
