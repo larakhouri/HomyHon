@@ -1494,6 +1494,293 @@ ul {
   color: var(--ink-subtle);
 }
 
+/* Dual-Floor Menu Mode Tabs (Mensa vs. Upper Floor Study Café) */
+.menu-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.45rem;
+}
+
+.menu-mode-btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--navy);
+  border: 1.5px solid var(--border);
+  transition: all 0.22s var(--ease);
+}
+
+.menu-mode-btn:hover {
+  border-color: var(--navy);
+  transform: translateY(-1px);
+}
+
+.menu-mode-btn.is-active {
+  background: var(--navy);
+  color: var(--yellow);
+  border-color: var(--navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.menu-mode-btn--cafe {
+  background: var(--sky-light);
+  border-color: rgba(27, 42, 74, 0.16);
+}
+
+.menu-mode-btn--cafe.is-active {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+.menu-mode-panel.is-hidden {
+  display: none;
+}
+
+/* Upper Floor (Study Café) Drinks & Daily Study Pass Panel */
+.cafe-menu-panel {
+  margin-top: 1.65rem;
+  background: linear-gradient(155deg, var(--sky) 0%, var(--cream) 58%, var(--sage-light) 100%);
+  border: 1.5px solid rgba(27, 42, 74, 0.14);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 2.6vw, 1.75rem);
+  animation: fadeSlideIn 0.3s var(--ease);
+}
+
+.cafe-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(27, 42, 74, 0.12);
+}
+
+.cafe-floor-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: var(--navy);
+  color: var(--cream);
+  padding: 0.24rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.35rem;
+}
+
+.cafe-panel-head h3 {
+  font-size: clamp(1.15rem, 2vw, 1.42rem);
+  color: var(--navy);
+}
+
+.cafe-price-range {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--navy);
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(27, 42, 74, 0.12);
+}
+
+.cafe-drinks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.cafe-drink-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 42, 74, 0.11);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: 0 3px 10px rgba(27, 42, 74, 0.04);
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+
+.cafe-drink-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--navy);
+}
+
+.cafe-drink-card--special {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #FFFFFF 0%, rgba(244, 196, 48, 0.12) 100%);
+  border-color: rgba(244, 196, 48, 0.5);
+}
+
+.cafe-drink-info {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cafe-drink-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.cafe-drink-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+
+.cafe-drink-prices {
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.cafe-usd {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.98rem;
+  color: var(--navy-deep);
+  background: var(--yellow);
+  padding: 0.16rem 0.62rem;
+  border-radius: 999px;
+  text-align: center;
+}
+
+.cafe-syp {
+  display: block;
+  margin-top: 0.22rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* Study Pass Sub-section */
+.study-pass-block {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(27, 42, 74, 0.12);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+}
+
+.study-pass-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.95rem;
+}
+
+.study-pass-head h4 {
+  font-size: 1.08rem;
+  color: var(--navy);
+}
+
+.study-pass-head span {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.study-pass-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.study-pass-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+}
+
+.study-pass-card--full {
+  background: var(--navy);
+  color: var(--cream);
+  border-color: var(--yellow);
+}
+
+.study-pass-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.study-pass-tier {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.2rem 0.68rem;
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.study-pass-tier--full {
+  background: var(--yellow);
+  color: var(--navy-deep);
+}
+
+.study-pass-card p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.study-pass-card--full p {
+  color: rgba(247, 244, 239, 0.9);
+}
+
+.study-pass-price {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.study-pass-syp {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-subtle);
+}
+
+.study-pass-card--full .study-pass-syp {
+  color: rgba(247, 244, 239, 0.8);
+}
+
+@media (max-width: 960px) {
+  .cafe-drinks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cafe-drink-card--special {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .cafe-drinks-grid,
+  .study-pass-grid {
+    grid-template-columns: 1fr;
+  }
+  .cafe-drink-card--special {
+    grid-column: span 1;
+  }
+}
+
 /* ==========================================================================
    Rectangle 04: Monthly Packages (USD + SYP) & 3-Step Booking Strip
    ========================================================================== */
