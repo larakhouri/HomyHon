@@ -72,10 +72,15 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content">
-            <div class="hero-badge">
+            <a href="https://www.google.com/maps/search/?api=1&query=34.7288,36.7195" target="_blank" rel="noopener noreferrer" class="hero-badge hero-badge--link" title="افتح الموقع المقترح على خرائط غوغل">
               <span class="hero-badge-dot" aria-hidden="true"></span>
+              <svg class="hero-pin-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
               <span>حمص • حي الحميدية — بين شارع الحميدية الرئيسي وكنيسة أم الزنار</span>
-            </div>
+              <span class="hero-badge-arrow" aria-hidden="true">↗</span>
+            </a>
 
             <h1 class="hero-title">
               هومي هون — <span class="hero-title-accent">حلّ صُمّم خصيصاً لك</span>
@@ -258,8 +263,11 @@
 
               <div class="log-items">
                 <div class="log-box">
-                  <strong>داخل الصالة / Takeaway فوري</strong>
-                  <p>مسار خطي سريع يختصر وقتك بالكامل:</p>
+                  <strong>استلام فوري من المحل (Takeaway — حي الحميدية)</strong>
+                  <p>
+                    داخل الصالة أو Takeaway بمسار خطي سريع يختصر وقتك بالكامل —
+                    <a href="https://www.google.com/maps/search/?api=1&query=34.7288,36.7195" target="_blank" rel="noopener noreferrer" class="inline-map-link">عرض الموقع على خرائط غوغل ↗</a>
+                  </p>
                   <div class="qsr-mini" aria-label="خطوات الطلب السريع">
                     <span>صينية</span>
                     <span class="arrow" aria-hidden="true">←</span>
@@ -582,8 +590,9 @@
                   </svg>
                 </div>
                 <div>
-                  <strong>العنوان الدقيق</strong>
-                  <span>حي الحميدية — بين شارع الحميدية الرئيسي وكنيسة أم الزنار</span>
+                  <strong>العنوان المقترح</strong>
+                  <span>حمص — حي الحميدية (بين شارع الحميدية الرئيسي وكنيسة أم الزنار) — موقع مقترح</span>
+                  <div class="approx-note">موقع تقريبي مقترح — سيتم تحديد العنوان الدقيق عند الافتتاح</div>
                 </div>
               </div>
 
@@ -613,6 +622,17 @@
               </div>
             </div>
 
+            <div class="location-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=34.7288,36.7195" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">
+                <span aria-hidden="true">📍</span>
+                <span>افتح الموقع على خرائط غوغل</span>
+              </a>
+              <button type="button" class="btn btn-outline-navy" id="copyAddressBtn" data-copy-address="حمص — حي الحميدية (بين شارع الحميدية الرئيسي وكنيسة أم الزنار) — موقع مقترح">
+                <span aria-hidden="true">📋</span>
+                <span>نسخ العنوان</span>
+              </button>
+            </div>
+
             <div class="nearby-pills">
               <span class="nearby-pill">شارع الحميدية الرئيسي</span>
               <span class="nearby-pill">كنيسة أم الزنار</span>
@@ -621,76 +641,21 @@
             </div>
           </div>
 
-          <!-- Stylized Map Graphic pinned on Al-Hamidiyah / Umm al-Zinnar Church, Homs -->
-          <div class="homs-map-wrap" aria-label="خريطة توضيحية لموقع هومي هون في حي الحميدية بين شارع الحميدية الرئيسي وكنيسة أم الزنار">
-            <svg class="homs-map-svg" viewBox="0 0 600 410" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="خريطة حي الحميدية في حمص بين شارع الحميدية الرئيسي وكنيسة أم الزنار">
-              <!-- Map Ground -->
-              <rect width="600" height="410" fill="#E8F0F4" />
-
-              <!-- Old Homs / Hamidiyah Urban Blocks -->
-              <rect x="44" y="42" width="165" height="94" rx="16" fill="#F2EFE8" stroke="#DDD6C9" stroke-width="2" />
-              <rect x="392" y="42" width="164" height="92" rx="16" fill="#DCE8DF" stroke="#BBD3C1" stroke-width="2" />
-              <rect x="48" y="256" width="158" height="106" rx="16" fill="#F2EFE8" stroke="#DDD6C9" stroke-width="2" />
-              <rect x="392" y="254" width="164" height="108" rx="16" fill="#F2EFE8" stroke="#DDD6C9" stroke-width="2" />
-
-              <!-- Al-Hamidiyah Main Street (Horizontal Avenue) -->
-              <path d="M0 192 C180 188, 360 196, 600 184" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" />
-              <path d="M0 192 C180 188, 360 196, 600 184" stroke="#D6E4EC" stroke-width="2" stroke-dasharray="9 8" />
-
-              <!-- Connecting Street toward Umm al-Zinnar Church -->
-              <path d="M300 0 L300 410" stroke="#FFFFFF" stroke-width="18" />
-              <path d="M300 0 L300 410" stroke="#D6E4EC" stroke-width="2" stroke-dasharray="8 8" />
-
-              <!-- Secondary Historic Alleys -->
-              <path d="M135 0 L155 410" stroke="#FFFFFF" stroke-width="10" opacity="0.85" />
-              <path d="M465 0 L455 410" stroke="#FFFFFF" stroke-width="10" opacity="0.85" />
-
-              <!-- Proximity Highlight Rings around Homey Hon -->
-              <circle cx="300" cy="190" r="134" stroke="#1B2A4A" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="6 6" />
-              <circle cx="300" cy="190" r="78" fill="#F4C430" fill-opacity="0.14" stroke="#1B2A4A" stroke-opacity="0.22" stroke-width="1.5" />
-
-              <!-- Street & Landmark Labels -->
-              <g font-family="Cairo, sans-serif" font-weight="700" text-anchor="middle">
-                <!-- Al-Hamidiyah Main Street Label -->
-                <rect x="58" y="168" width="164" height="30" rx="15" fill="#FFFFFF" stroke="#1B2A4A" stroke-opacity="0.22" />
-                <text x="140" y="188" fill="#1B2A4A" font-size="12.5">شارع الحميدية الرئيسي</text>
-
-                <!-- Umm al-Zinnar Church Landmark -->
-                <rect x="406" y="72" width="136" height="34" rx="17" fill="#1B2A4A" fill-opacity="0.92" />
-                <text x="474" y="94" fill="#F7F4EF" font-size="13">كنيسة أم الزنار</text>
-
-                <!-- Al-Hamidiyah Quarter -->
-                <rect x="66" y="72" width="122" height="30" rx="15" fill="#FFFFFF" stroke="#1B2A4A" stroke-opacity="0.2" />
-                <text x="127" y="92" fill="#1B2A4A" font-size="13">حي الحميدية</text>
-
-                <!-- Old Souq / City Center -->
-                <rect x="406" y="290" width="136" height="30" rx="15" fill="#FFFFFF" stroke="#1B2A4A" stroke-opacity="0.2" />
-                <text x="474" y="310" fill="#1B2A4A" font-size="12.5">مركز مدينة حمص</text>
-
-                <!-- Al-Hamidiyah / Surroundings -->
-                <rect x="64" y="290" width="126" height="30" rx="15" fill="#FFFFFF" stroke="#1B2A4A" stroke-opacity="0.2" />
-                <text x="127" y="310" fill="#1B2A4A" font-size="12.5">العيادات والمكاتب</text>
-              </g>
-
-              <!-- Direct Connection Line from Pin to Church & Main Street -->
-              <path d="M300 190 L440 106" stroke="#D64045" stroke-width="2" stroke-dasharray="4 4" opacity="0.7" />
-              <path d="M300 190 L222 183" stroke="#1B2A4A" stroke-width="2" stroke-dasharray="4 4" opacity="0.65" />
-
-              <!-- Glowing Homey Hon Pin -->
-              <circle class="map-pulse" cx="300" cy="190" r="24" fill="#D64045" fill-opacity="0.35" />
-              <circle cx="300" cy="190" r="18" fill="#1B2A4A" stroke="#F4C430" stroke-width="3.5" />
-              <circle cx="300" cy="190" r="6" fill="#F4C430" />
-
-              <!-- Pin Callout -->
-              <g>
-                <rect x="218" y="130" width="164" height="36" rx="18" fill="#1B2A4A" />
-                <text x="300" y="153" fill="#F4C430" font-family="Cairo, sans-serif" font-size="14" font-weight="800" text-anchor="middle">هومي هون • Homey Hon</text>
-              </g>
-            </svg>
-
+          <!-- Responsive Google Maps Embed (Placeholder Pin: 34.7288, 36.7195) -->
+          <div class="homs-map-wrap" aria-label="خريطة غوغل للموقع المقترح في حي الحميدية، حمص">
+            <div class="gmap-frame-box">
+              <iframe
+                class="gmap-iframe"
+                src="https://maps.google.com/maps?q=34.7288,36.7195&z=16&output=embed"
+                title="موقع هومي هون المقترح في حي الحميدية، حمص"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
             <div class="map-overlay-badge">
               <span style="width: 9px; height: 9px; border-radius: 50%; background: #F4C430; display: inline-block;"></span>
-              <span>حي الحميدية • بين الشارع الرئيسي وأم الزنار</span>
+              <span>إحداثيات مقترحة: <span class="ltr-num">34.7288, 36.7195</span> • حي الحميدية</span>
             </div>
           </div>
         </div>
@@ -714,7 +679,11 @@
           </a>
           <p class="footer-slogan">«إحساس البيت، أكل المينسا، وهدوء المكتبة»</p>
           <p class="footer-desc">
-            حمص — حي الحميدية (بين شارع الحميدية الرئيسي وكنيسة أم الزنار). طعام صحي، طاقة مستمرة، وتركيز بلا انقطاع.
+            <a href="https://www.google.com/maps/search/?api=1&query=34.7288,36.7195" target="_blank" rel="noopener noreferrer" class="footer-address-link">
+              <span aria-hidden="true">📍</span>
+              <span>حمص — حي الحميدية (بين شارع الحميدية الرئيسي وكنيسة أم الزنار) — موقع مقترح ↗</span>
+            </a>
+            <span class="footer-tagline">طعام صحي، طاقة مستمرة، وتركيز بلا انقطاع.</span>
           </p>
 
           <div class="social-row" aria-label="حسابات التواصل الاجتماعي">
@@ -754,9 +723,10 @@
 
         <div>
           <h4 class="footer-heading">المنيو وتصويت الخميس</h4>
-          <div class="qr-card">
-            <div class="qr-code-box" aria-hidden="true">
-              <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <a href="vote.html" class="qr-card qr-card--link" title="امسح الكود أو اضغط هنا للتصويت لطبخة الخميس">
+            <div class="qr-code-box">
+              <img class="qr-live-img" data-vote-qr alt="رمز QR لصفحة تصويت طبخة الخميس في هومي هون" width="84" height="84" />
+              <svg class="qr-fallback-svg" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <rect width="72" height="72" fill="#FFFFFF" />
                 <rect x="4" y="4" width="20" height="20" rx="2" fill="#1B2A4A" />
                 <rect x="8" y="8" width="12" height="12" rx="1" fill="#FFFFFF" />
@@ -792,10 +762,10 @@
               </svg>
             </div>
             <div class="qr-card-text">
-              <strong>امسح الكود للمنيو وتصويت الخميس</strong>
-              <span>أو اضغط مباشرة على زر التصويت العائم للمشاركة الآن.</span>
+              <strong>امسح الكود أو اضغط هنا للتصويت لطبخة الخميس ↗</strong>
+              <span>يمسح بكاميرا الهاتف أو يُضغط مباشرة لفتح صفحة التصويت.</span>
             </div>
-          </div>
+          </a>
         </div>
       </div>
 
@@ -839,7 +809,10 @@
         <button type="button" class="btn btn-yellow modal-submit" id="confirmVoteBtn" disabled>
           <span>تأكيد التصويت</span>
         </button>
-        <button type="button" class="modal-reset-link" id="resetVoteBtn" hidden>تغيير صوتي (معاينة)</button>
+        <div class="modal-footer-links">
+          <a href="vote.html" class="modal-fullpage-link">فتح صفحة التصويت الكاملة ←</a>
+          <button type="button" class="modal-reset-link" id="resetVoteBtn" hidden>إعادة التصويت (للعرض التجريبي)</button>
+        </div>
       </div>
     </div>
   </div>

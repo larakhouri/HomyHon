@@ -101,12 +101,12 @@ const DAILY_ADDONS = [
   { name: 'حصة دجاج إضافية', usd: 0.65 }
 ];
 
-/* Thursday Voting Dishes (Mock Baseline Votes) */
+/* Thursday Voting Dishes (Mock Baseline Votes + Prices) */
 const VOTE_DISHES = [
-  { id: 'shakriyeh', name: 'شاكرية بالدجاج مع رز', emoji: '🍗', votes: 46 },
-  { id: 'kabsa', name: 'كبسة دجاج', emoji: '🍛', votes: 29 },
-  { id: 'mulukhiyah', name: 'ملوخية ورز بالدجاج', emoji: '🌿', votes: 22 },
-  { id: 'fasolia', name: 'فاصولياء حب ورز', emoji: '🍲', votes: 14 }
+  { id: 'shakriyeh', name: 'شاكرية بالدجاج مع رز', emoji: '🍗', votes: 46, usd: 1.75 },
+  { id: 'kabsa', name: 'كبسة دجاج', emoji: '🍛', votes: 29, usd: 1.75 },
+  { id: 'mulukhiyah', name: 'ملوخية ورز بالدجاج', emoji: '🌿', votes: 22, usd: 1.65 },
+  { id: 'fasolia', name: 'فاصولياء حب ورز', emoji: '🍲', votes: 14, usd: 1.15 }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -311,7 +311,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. Interactive Fun Thursday Voting Pop-up Modal
+  // 6b. Copy Arabic Address Button (Location Section)
+  const copyAddressBtn = document.getElementById('copyAddressBtn');
+  if (copyAddressBtn) {
+    copyAddressBtn.addEventListener('click', async () => {
+      const address =
+        copyAddressBtn.getAttribute('data-copy-address') ||
+        'حمص — حي الحميدية (بين شارع الحميدية الرئيسي وكنيسة أم الزنار) — موقع مقترح';
+
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(address);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = address;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch {
+          copied = false;
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      showToast(copied ? 'تم نسخ العنوان بنجاح!' : `العنوان: ${address}`);
+    });
+  }
+
+  // 6c. Dynamic Real Scannable QR Code pointing to vote.html
+  const qrImages = document.querySelectorAll('[data-vote-qr]');
+  if (qrImages.length > 0) {
+    const voteUrl = new URL('vote.html', window.location.href).href;
+    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&color=1B2A4A&bgcolor=FFFFFF&data=${encodeURIComponent(voteUrl)}`;
+    qrImages.forEach((img) => {
+      const box = img.closest('.qr-code-box');
+      img.addEventListener('load', () => {
+        if (box) box.classList.add('has-live-qr');
+      });
+      img.addEventListener('error', () => {
+        if (box) box.classList.remove('has-live-qr');
+      });
+      img.src = qrApiUrl;
+    });
+  }
+
+  // 7. Interactive Thursday Voting (Shared State across Pop-up Modal & Dedicated vote.html)
   const voteModal = document.getElementById('voteModal');
   const voteModalClose = document.getElementById('voteModalClose');
   const voteDishesGrid = document.getElementById('voteDishesGrid');
@@ -320,6 +375,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const voteModalStatus = document.getElementById('voteModalStatus');
   const confettiLayer = document.getElementById('confettiLayer');
   const floatingVoteBtn = document.getElementById('floatingVoteBtn');
+
+  // Dedicated vote.html elements
+  const pageVoteGrid = document.getElementById('pageVoteGrid');
+  const pageConfirmVoteBtn = document.getElementById('pageConfirmVoteBtn');
+  const pageResetVoteBtn = document.getElementById('pageResetVoteBtn');
+  const pageVoteStatus = document.getElementById('pageVoteStatus');
+  const pageVoteTotal = document.getElementById('pageVoteTotal');
+  const pageConfettiLayer = document.getElementById('pageConfettiLayer');
 
   let selectedDishId = null;
 
@@ -343,9 +406,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const launchConfetti = () => {
-    if (!confettiLayer) return;
-    confettiLayer.innerHTML = '';
+  const launchConfetti = (targetLayer = confettiLayer) => {
+    if (!targetLayer) return;
+    targetLayer.innerHTML = '';
     const colors = ['#F4C430', '#D64045', '#1B2A4A', '#6FA8DC', '#6BBF8A'];
     for (let i = 0; i < 34; i += 1) {
       const piece = document.createElement('span');
@@ -354,11 +417,20 @@ document.addEventListener('DOMContentLoaded', () => {
       piece.style.backgroundColor = colors[i % colors.length];
       piece.style.animationDelay = `${(Math.random() * 0.35).toFixed(2)}s`;
       piece.style.transform = `rotate(${Math.floor(Math.random() * 360)}deg)`;
-      confettiLayer.appendChild(piece);
+      targetLayer.appendChild(piece);
     }
     setTimeout(() => {
-      if (confettiLayer) confettiLayer.innerHTML = '';
+      if (targetLayer) targetLayer.innerHTML = '';
     }, 2000);
+  };
+
+  const computeVoteStats = (savedVote) => {
+    const counts = VOTE_DISHES.map((d) => d.votes + (d.id === savedVote ? 6 : 0));
+    const total = counts.reduce((sum, n) => sum + n, 0);
+    const percents = counts.map((c) => Math.round((c / total) * 100));
+    const diff = 100 - percents.reduce((a, b) => a + b, 0);
+    percents[0] += diff;
+    return { total, percents, maxPct: Math.max(...percents) };
   };
 
   const updateFloatingBadge = () => {
@@ -371,34 +443,48 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const renderVoteModal = (animateBars = false) => {
+  const renderVoteUI = ({
+    gridEl,
+    statusEl,
+    confirmBtnEl,
+    resetBtnEl,
+    totalEl = null,
+    showPriceMeta = false,
+    animateBars = false
+  }) => {
+    if (!gridEl) return;
     const savedVote = getSavedVote();
     const hasVoted = Boolean(savedVote);
+    const { total, percents, maxPct } = computeVoteStats(savedVote);
 
-    // Compute counts & percentages when voted
-    const counts = VOTE_DISHES.map((d) => d.votes + (d.id === savedVote ? 6 : 0));
-    const total = counts.reduce((sum, n) => sum + n, 0);
-    const percents = counts.map((c) => Math.round((c / total) * 100));
-    const diff = 100 - percents.reduce((a, b) => a + b, 0);
-    percents[0] += diff;
-    const maxPct = Math.max(...percents);
+    if (totalEl) {
+      totalEl.textContent = `${total} صوتاً حتى الآن`;
+    }
 
-    voteDishesGrid.innerHTML = VOTE_DISHES.map((dish, idx) => {
+    gridEl.innerHTML = VOTE_DISHES.map((dish, idx) => {
       const isSelected = hasVoted ? dish.id === savedVote : dish.id === selectedDishId;
       const pct = percents[idx];
       const isWinner = hasVoted && pct === maxPct;
+      const metaHtml = showPriceMeta && dish.usd
+        ? `<span class="vote-dish-meta"><span class="ltr-num">${formatUSD(dish.usd)}</span> • ${formatSYP(dish.usd)}</span>`
+        : '';
 
       return `
         <button
           type="button"
           class="vote-dish-card ${isSelected ? 'is-selected' : ''} ${isWinner ? 'is-winner' : ''}"
           data-vote-dish="${dish.id}"
+          role="radio"
+          aria-checked="${isSelected ? 'true' : 'false'}"
           ${hasVoted ? 'disabled' : ''}
         >
           <div class="vote-dish-top">
             <span class="vote-dish-label">
               <span class="vote-emoji" aria-hidden="true">${dish.emoji}</span>
-              <span>${dish.name}</span>
+              <span>
+                <span>${dish.name}</span>
+                ${metaHtml}
+              </span>
             </span>
             ${
               hasVoted
@@ -417,29 +503,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (hasVoted) {
       const chosen = VOTE_DISHES.find((d) => d.id === savedVote);
-      voteModalStatus.textContent = `يسلمو! تم تسجيل صوتك لـ «${chosen ? chosen.name : ''}» بنجاح 🎉 بنشوفك الخميس!`;
-      confirmVoteBtn.hidden = true;
-      resetVoteBtn.hidden = false;
+      if (statusEl) {
+        statusEl.textContent = `يسلمو! تم تسجيل صوتك لـ «${chosen ? chosen.name : ''}» بنجاح 🎉 بنشوفك الخميس!`;
+      }
+      if (confirmBtnEl) confirmBtnEl.hidden = true;
+      if (resetBtnEl) resetBtnEl.hidden = false;
 
       if (animateBars) {
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
-            voteDishesGrid.querySelectorAll('.vote-progress-fill').forEach((bar) => {
+            gridEl.querySelectorAll('.vote-progress-fill').forEach((bar) => {
               bar.style.width = bar.getAttribute('data-target-width');
             });
           });
         });
       }
     } else {
-      voteModalStatus.textContent = '';
-      confirmVoteBtn.hidden = false;
-      confirmVoteBtn.disabled = !selectedDishId;
-      resetVoteBtn.hidden = true;
+      if (statusEl) statusEl.textContent = '';
+      if (confirmBtnEl) {
+        confirmBtnEl.hidden = false;
+        confirmBtnEl.disabled = !selectedDishId;
+      }
+      if (resetBtnEl) resetBtnEl.hidden = true;
 
-      voteDishesGrid.querySelectorAll('[data-vote-dish]').forEach((card) => {
+      gridEl.querySelectorAll('[data-vote-dish]').forEach((card) => {
         card.addEventListener('click', () => {
           selectedDishId = card.getAttribute('data-vote-dish');
-          renderVoteModal(false);
+          renderAllVoteViews(false);
         });
       });
     }
@@ -447,9 +537,30 @@ document.addEventListener('DOMContentLoaded', () => {
     updateFloatingBadge();
   };
 
+  const renderAllVoteViews = (animateBars = false) => {
+    renderVoteUI({
+      gridEl: voteDishesGrid,
+      statusEl: voteModalStatus,
+      confirmBtnEl: confirmVoteBtn,
+      resetBtnEl: resetVoteBtn,
+      showPriceMeta: false,
+      animateBars
+    });
+
+    renderVoteUI({
+      gridEl: pageVoteGrid,
+      statusEl: pageVoteStatus,
+      confirmBtnEl: pageConfirmVoteBtn,
+      resetBtnEl: pageResetVoteBtn,
+      totalEl: pageVoteTotal,
+      showPriceMeta: true,
+      animateBars
+    });
+  };
+
   const openVoteModal = () => {
     if (!voteModal) return;
-    renderVoteModal(false);
+    renderAllVoteViews(false);
     voteModal.classList.add('is-open');
     voteModal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
@@ -487,27 +598,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  const handleConfirmVote = (confettiTarget) => {
+    if (!selectedDishId) return;
+    setSavedVote(selectedDishId);
+    renderAllVoteViews(true);
+    launchConfetti(confettiTarget);
+    showToast('يسلمو! تم تسجيل صوتك بنجاح 🎉 بنشوفك الخميس!');
+  };
+
+  const handleResetVote = () => {
+    setSavedVote(null);
+    selectedDishId = null;
+    renderAllVoteViews(false);
+    showToast('تمت إعادة التصويت بنجاح — يمكنك الاختيار مجدداً.');
+  };
+
   if (confirmVoteBtn) {
-    confirmVoteBtn.addEventListener('click', () => {
-      if (!selectedDishId) return;
-      setSavedVote(selectedDishId);
-      renderVoteModal(true);
-      launchConfetti();
-      showToast('يسلمو! تم تسجيل صوتك بنجاح 🎉 بنشوفك الخميس!');
-    });
+    confirmVoteBtn.addEventListener('click', () => handleConfirmVote(confettiLayer));
   }
-
   if (resetVoteBtn) {
-    resetVoteBtn.addEventListener('click', () => {
-      setSavedVote(null);
-      selectedDishId = null;
-      renderVoteModal(false);
-    });
+    resetVoteBtn.addEventListener('click', handleResetVote);
   }
 
-  updateFloatingBadge();
+  if (pageConfirmVoteBtn) {
+    pageConfirmVoteBtn.addEventListener('click', () => handleConfirmVote(pageConfettiLayer));
+  }
+  if (pageResetVoteBtn) {
+    pageResetVoteBtn.addEventListener('click', handleResetVote);
+  }
 
-  // Gentle one-time auto-open 4 seconds after page load if user hasn't voted or dismissed it yet
+  // Keep open tabs synced automatically when vote changes in localStorage
+  window.addEventListener('storage', (e) => {
+    if (e.key === VOTE_STORAGE_KEY) {
+      renderAllVoteViews(false);
+    }
+  });
+
+  // Initial render for dedicated vote.html & floating badge
+  renderAllVoteViews(false);
+
+  // Gentle one-time auto-open 4 seconds after page load (only on pages with modal, never on vote.html)
   let autoAlreadyShown = false;
   try {
     autoAlreadyShown = Boolean(sessionStorage.getItem(AUTO_MODAL_SEEN_KEY));
@@ -515,7 +645,7 @@ document.addEventListener('DOMContentLoaded', () => {
     autoAlreadyShown = false;
   }
 
-  if (!getSavedVote() && !autoAlreadyShown) {
+  if (voteModal && !document.body.classList.contains('page-vote') && !getSavedVote() && !autoAlreadyShown) {
     setTimeout(() => {
       if (!voteModal.classList.contains('is-open')) {
         openVoteModal();
