@@ -393,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const isComplete = remaining === 0;
 
       if (isComplete) {
-        const winMessage = '🎉 مبروك! أكملت 7 أختام — ربحت وجبة مجانية من المينسا! قدّم البطاقة للكاشير للاستبدال.';
+        const winMessage = '🎉 مبروك! أكملت 7 أختام — ربحت وجبة مجانية من البوفيه! قدّم البطاقة للكاشير للاستبدال.';
         if (statusTextEl) {
           statusTextEl.textContent = winMessage;
           statusTextEl.classList.add('is-complete');
