@@ -636,6 +636,7 @@ ul {
   top: 0;
   inset-inline: 0;
   height: 6px;
+  pointer-events: none;
 }
 
 .rect-card--about::before {
@@ -1844,6 +1845,43 @@ ul {
   color: var(--navy);
 }
 
+.pkg-badges-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  margin-bottom: 0.85rem;
+}
+
+.pkg-badges-stack .pkg-badge {
+  margin-bottom: 0;
+}
+
+.pkg-badge--stamp {
+  background: #FFFFFF;
+  color: var(--navy);
+  border: 1.5px dashed rgba(27, 42, 74, 0.45);
+}
+
+.pkg-badge--reward {
+  background: linear-gradient(135deg, var(--yellow) 0%, #FFD65A 100%);
+  color: var(--navy-deep);
+  border: 1.5px solid var(--red);
+  box-shadow: 0 4px 12px rgba(214, 64, 69, 0.16);
+}
+
+.pkg-perk-reward {
+  background: rgba(244, 196, 48, 0.24);
+  border: 1px dashed rgba(214, 64, 69, 0.45);
+  border-radius: 12px;
+  padding: 0.55rem 0.65rem;
+}
+
+.pkg-check--reward {
+  background: var(--red) !important;
+  color: #FFFFFF !important;
+  font-size: 0.72rem;
+}
+
 .pkg-badge--yellow {
   background: var(--yellow);
   color: var(--navy-deep);
@@ -1970,6 +2008,299 @@ ul {
 
 .pkg-card--remote .pkg-cta:hover {
   background: var(--yellow-hover);
+}
+
+/* Interactive Physical 7-Visit Student Stamp Card Mockup (Rebuilt — Zero Blocking Overlays) */
+.stamp-demo-wrap {
+  margin-bottom: 1.75rem;
+}
+
+.stamp-card-physical {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 16%, rgba(214, 228, 236, 0.45), transparent 45%),
+    radial-gradient(circle at 88% 84%, rgba(244, 196, 48, 0.14), transparent 45%),
+    var(--cream);
+  border: 2.5px dashed var(--navy);
+  border-radius: 22px;
+  padding: clamp(1.25rem, 2.8vw, 2rem);
+  box-shadow: 0 12px 28px rgba(27, 42, 74, 0.08), inset 0 0 0 6px rgba(255, 255, 255, 0.65);
+}
+
+.stamp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px dashed rgba(27, 42, 74, 0.22);
+}
+
+.stamp-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.stamp-card-brand img {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  flex-shrink: 0;
+}
+
+.stamp-card-eyebrow {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--navy);
+  background: var(--sky);
+  padding: 0.18rem 0.68rem;
+  border-radius: 999px;
+  width: fit-content;
+  margin-bottom: 0.25rem;
+}
+
+.stamp-card-brand h3 {
+  font-size: clamp(1.06rem, 2vw, 1.32rem);
+  color: var(--navy);
+}
+
+.stamp-card-price-tag {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 0.5rem 1.05rem;
+  border-radius: 14px;
+  text-align: center;
+  border: 1.5px solid var(--yellow);
+  flex-shrink: 0;
+}
+
+.stamp-card-price-tag strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--yellow);
+  line-height: 1.1;
+}
+
+.stamp-card-price-tag span {
+  display: block;
+  font-size: 0.76rem;
+  opacity: 0.88;
+}
+
+.stamp-card-hint {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin-bottom: 1.15rem;
+}
+
+/* Responsive 4-Column Grid for 7 Stamps + 8th Free Mensa Meal Reward */
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+  justify-items: center;
+  max-width: 560px;
+  margin: 0 auto 1.25rem;
+  position: relative;
+  z-index: 5;
+}
+
+.stamp-slot {
+  position: relative;
+  z-index: 5;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  width: 100%;
+  max-width: 104px;
+  min-width: 54px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px dashed rgba(27, 42, 74, 0.38);
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  overflow: hidden;
+}
+
+.stamp-slot:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: var(--navy);
+  box-shadow: 0 8px 18px rgba(27, 42, 74, 0.12);
+}
+
+.stamp-slot:active {
+  transform: scale(0.96);
+}
+
+.stamp-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+  font-weight: 900;
+  color: rgba(27, 42, 74, 0.38);
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.stamp-ink {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 2.5px solid var(--red);
+  background: rgba(214, 64, 69, 0.1);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(0.62rem, 1.4vw, 0.78rem);
+  font-weight: 900;
+  line-height: 1.2;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  opacity: 0;
+  transform: scale(1.6) rotate(-14deg);
+  transition: opacity 0.24s var(--ease), transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  pointer-events: none;
+}
+
+.stamp-slot.is-stamped {
+  border-style: solid;
+  border-color: var(--navy);
+  background: rgba(214, 228, 236, 0.38);
+}
+
+.stamp-slot.is-stamped .stamp-num {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.stamp-slot.is-stamped .stamp-ink {
+  opacity: 1;
+  transform: scale(1) rotate(-7deg);
+}
+
+.stamp-slot:nth-child(even).is-stamped .stamp-ink {
+  border-color: var(--navy);
+  background: rgba(27, 42, 74, 0.08);
+  color: var(--red-dark);
+  transform: scale(1) rotate(5deg);
+}
+
+/* 8th Bonus Reward Slot */
+.stamp-reward-slot {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-width: 54px;
+  min-height: 64px;
+  border-radius: 16px;
+  padding: 0.55rem 0.35rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px dashed rgba(214, 64, 69, 0.48);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  transition: transform 0.32s cubic-bezier(0.18, 0.89, 0.32, 1.28), background-color 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+
+.reward-slot-icon {
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  line-height: 1;
+}
+
+.reward-slot-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 1.35vw, 0.82rem);
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.reward-slot-sub {
+  font-family: var(--font-display);
+  font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+  font-weight: 700;
+  color: var(--ink-subtle);
+}
+
+.stamp-reward-slot.is-unlocked {
+  background: linear-gradient(145deg, var(--yellow) 0%, #FFE07A 100%);
+  border: 2.5px solid var(--red);
+  box-shadow: 0 12px 28px rgba(244, 196, 48, 0.48);
+  transform: scale(1.04);
+}
+
+.stamp-reward-slot.is-unlocked .reward-slot-title {
+  color: var(--navy-deep);
+}
+
+.stamp-reward-slot.is-unlocked .reward-slot-sub {
+  color: var(--red-dark);
+  font-weight: 800;
+}
+
+.stamp-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-top: 0.95rem;
+  border-top: 1px dashed rgba(27, 42, 74, 0.2);
+  position: relative;
+  z-index: 5;
+}
+
+.stamp-status-pill {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--navy);
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+}
+
+.stamp-status-pill.is-complete {
+  background: var(--sage);
+  border-color: #2E7D52;
+  color: #164E30;
+}
+
+.stamp-reset-btn {
+  position: relative;
+  z-index: 5;
+  cursor: pointer;
+  touch-action: manipulation;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--sky);
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(27, 42, 74, 0.2);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.stamp-reset-btn:hover {
+  background: var(--navy);
+  color: var(--yellow);
 }
 
 /* How to Book 3-Step Strip */
