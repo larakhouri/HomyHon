@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التسجيل وبطاقة هومي هون | Homey Hon</title>
+  <meta name="description" content="سجّل في هومي هون (حي الحميدية، حمص) واحصل على بطاقة هومي هون الرقمية لتسهيل طلباتك وبطاقات الزيارات مسبقة الدفع." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261225" />
+</head>
+<body class="page-register">
+
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand" aria-label="هومي هون — الصفحة الرئيسية">
+        <img src="assets/images/logo.svg" alt="شعار هومي هون" class="brand-logo" width="44" height="44" />
+        <span class="brand-text">
+          <span class="brand-ar">هومي هون</span>
+          <span class="brand-en">HOMEY HON</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="menu.html" class="nav-link">المنيو اليومي</a>
+        <a href="packages.html" class="nav-link">بطاقات الزيارات</a>
+        <a href="payment.html" class="nav-link">الدفع والطلب</a>
+        <a href="register.html" class="nav-link is-active" aria-current="page" data-nav-register>التسجيل</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="register.html" class="nav-user-pill" data-user-greeting hidden></a>
+        <button type="button" class="nav-cart-btn" data-open-cart aria-label="افتح سلة الطلبات">
+          <span aria-hidden="true">🛒</span>
+          <span>السلة</span>
+          <span class="nav-cart-badge ltr-num" data-cart-count>0</span>
+        </button>
+        <button type="button" class="btn btn-yellow btn-sm" data-open-vote>
+          <span aria-hidden="true">🗳️</span>
+          <span>صوّت لطبخة الخميس</span>
+        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-label="قائمة الجوال">
+      <div class="mobile-menu-links">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="menu.html" class="nav-link">المنيو اليومي</a>
+        <a href="packages.html" class="nav-link">بطاقات الزيارات</a>
+        <a href="payment.html" class="nav-link">الدفع والطلب</a>
+        <a href="register.html" class="nav-link is-active">التسجيل</a>
+        <a href="vote.html" class="nav-link">تصويت طبخة الخميس</a>
+      </div>
+      <a href="packages.html" class="btn btn-yellow" style="width: 100%;">استعرض بطاقات الزيارات ←</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container subpage-hero-inner">
+        <span class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>انضم لعائلة هومي هون في حي الحميدية، حمص</span>
+        </span>
+        <h1 class="subpage-hero-title">سجّل واحصل على «بطاقة هومي هون»</h1>
+        <p class="subpage-hero-subtitle">
+          أنشئ بطاقتك الرقمية في ثوانٍ لتسريع طلباتك، حفظ بطاقة الزيارات المفضّلة لديك، والاستفادة من خصومات البوفيه والطابق العلوي.
+        </p>
+      </div>
+    </section>
+
+    <section class="section register-section">
+      <div class="container">
+        <div class="register-grid">
+
+          <!-- Registration Form -->
+          <form class="register-card" id="registerForm" novalidate>
+            <h2 class="checkout-block-title"><span class="step-circle">★</span> بيانات التسجيل</h2>
+
+            <div class="field">
+              <label for="regName">الاسم الكامل</label>
+              <input type="text" id="regName" name="regName" placeholder="مثال: كريم حنا" required />
+            </div>
+
+            <div class="field">
+              <label for="regPhone">رقم الهاتف (واتساب)</label>
+              <input type="tel" id="regPhone" name="regPhone" placeholder="مثال: 09XXXXXXXX" required />
+            </div>
+
+            <div class="field">
+              <label for="regRole">صفتك</label>
+              <select id="regRole" name="regRole">
+                <option value="طالب جامعي">طالب جامعي</option>
+                <option value="عامل عن بُعد (Freelancer)">عامل عن بُعد (Freelancer)</option>
+                <option value="موظف في المنطقة">موظف في المنطقة</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="regPreferredCard">البطاقة المفضلة (اختياري)</label>
+              <select id="regPreferredCard" name="regPreferredCard">
+                <option value="بدون بطاقة حالياً">بدون بطاقة حالياً</option>
+                <option value="بطاقة البوفيه — 5 وجبات (101,250 ل.س)">بطاقة البوفيه — 5 وجبات (101,250 ل.س)</option>
+                <option value="بطاقة البوفيه — 10 وجبات (195,000 ل.س)">بطاقة البوفيه — 10 وجبات (195,000 ل.س)</option>
+                <option value="بطاقة الدراسة — 5 زيارات (120,000 ل.س)">بطاقة الدراسة — 5 زيارات (120,000 ل.س)</option>
+                <option value="بطاقة الدراسة والعمل — 10 زيارات (225,000 ل.س)">بطاقة الدراسة والعمل — 10 زيارات (225,000 ل.س)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-yellow checkout-submit-btn">
+              <span>إصدار بطاقة هومي هون الآن ←</span>
+            </button>
+          </form>
+
+          <!-- Personalized Digital "بطاقة هومي هون" Welcome Card -->
+          <div class="welcome-card-column">
+            <div class="digital-member-card" id="digitalMemberCard">
+              <div class="digital-card-top">
+                <div class="brand">
+                  <img src="assets/images/logo.svg" alt="شعار هومي هون" class="brand-logo" width="40" height="40" />
+                  <span class="brand-text">
+                    <span class="brand-ar">بطاقة هومي هون</span>
+                    <span class="brand-en">HOMEY HON PASS</span>
+                  </span>
+                </div>
+                <span class="member-status-pill" id="memberStatusPill">معاينة البطاقة</span>
+              </div>
+
+              <div class="digital-card-mid">
+                <span class="member-field-label">اسم العضو</span>
+                <strong class="member-name-display" id="memberNameDisplay">اسمك سيظهر هنا</strong>
+                <span class="member-role-display" id="memberRoleDisplay">طالب جامعي • حي الحميدية، حمص</span>
+              </div>
+
+              <div class="digital-card-pref">
+                <span>البطاقة المفضلة:</span>
+                <strong id="memberCardPrefDisplay">بدون بطاقة حالياً</strong>
+              </div>
+
+              <div class="digital-card-bottom">
+                <span class="ltr-num" id="memberIdDisplay">HH-2026-0001</span>
+                <span>صالحة في البوفيه + Study Café</span>
+              </div>
+            </div>
+
+            <div class="welcome-post-actions" id="welcomePostActions" hidden>
+              <p class="welcome-greeting-msg" id="welcomeGreetingMsg"></p>
+              <div class="welcome-btns">
+                <a href="packages.html" class="btn btn-navy btn-sm">احجز بطاقة زيارات ←</a>
+                <a href="menu.html" class="btn btn-outline-navy btn-sm">تصفح المنيو اليومي</a>
+                <button type="button" class="modal-reset-link" id="logoutUserBtn">تعديل / تسجيل خروج</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="assets/images/logo.svg" alt="شعار هومي هون" class="brand-logo" width="44" height="44" />
+            <span class="brand-text">
+              <span class="brand-ar">هومي هون</span>
+              <span class="brand-en">HOMEY HON</span>
+            </span>
+          </a>
+          <p class="footer-slogan">«إحساس البيت، أكل البوفيه، وهدوء المكتبة»</p>
+          <p class="footer-desc">
+            <a href="https://www.google.com/maps/search/?api=1&query=34.7288,36.7195" target="_blank" rel="noopener noreferrer" class="footer-address-link">
+              <span aria-hidden="true">📍</span>
+              <span>حمص — حي الحميدية (بين شارع الحميدية الرئيسي وكنيسة أم الزنار) — موقع مقترح ↗</span>
+            </a>
+            <span class="footer-tagline">طعام صحي، طاقة مستمرة، وتركيز بلا انقطاع.</span>
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">صفحات الموقع</h4>
+          <nav class="footer-links" aria-label="روابط سريعة">
+            <a href="index.html">الرئيسية</a>
+            <a href="menu.html">المنيو اليومي (بالليرة السورية)</a>
+            <a href="packages.html">بطاقات الزيارات (5 و10 زيارات)</a>
+            <a href="payment.html">الدفع وإتمام الطلب</a>
+            <a href="register.html">التسجيل وبطاقة هومي هون</a>
+            <a href="vote.html">تصويت طبخة الخميس</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">تصويت طبخة الخميس</h4>
+          <a href="vote.html" class="qr-card qr-card--link" title="امسح الكود أو اضغط هنا للتصويت لطبخة الخميس">
+            <div class="qr-code-box">
+              <img class="qr-live-img" data-vote-qr alt="رمز QR لصفحة تصويت طبخة الخميس" width="84" height="84" />
+              <svg class="qr-fallback-svg" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="72" height="72" fill="#FFFFFF" />
+                <rect x="4" y="4" width="20" height="20" rx="2" fill="#1B2A4A" />
+                <rect x="8" y="8" width="12" height="12" rx="1" fill="#FFFFFF" />
+                <rect x="11" y="11" width="6" height="6" fill="#1B2A4A" />
+                <rect x="48" y="4" width="20" height="20" rx="2" fill="#1B2A4A" />
+                <rect x="52" y="8" width="12" height="12" rx="1" fill="#FFFFFF" />
+                <rect x="55" y="11" width="6" height="6" fill="#1B2A4A" />
+                <rect x="4" y="48" width="20" height="20" rx="2" fill="#1B2A4A" />
+                <rect x="8" y="52" width="12" height="12" rx="1" fill="#FFFFFF" />
+                <rect x="11" y="55" width="6" height="6" fill="#1B2A4A" />
+                <rect x="30" y="30" width="12" height="12" rx="3" fill="#F4C430" />
+                <circle cx="36" cy="36" r="3" fill="#1B2A4A" />
+              </svg>
+            </div>
+            <div class="qr-card-text">
+              <strong>امسح الكود أو اضغط هنا للتصويت لطبخة الخميس ↗</strong>
+              <span>يمسح بكاميرا الهاتف أو يُضغط مباشرة لفتح صفحة التصويت.</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span class="ltr-num">2026</span> هومي هون (Homey Hon) — حي الحميدية، حمص، سوريا.</span>
+        <span>يومياً <span class="ltr-num">8:00</span> ص – <span class="ltr-num">11:00</span> م</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 id="cartDrawerTitle">🛒 سلة الطلبات</h3>
+        <button type="button" class="drawer-close" id="cartDrawerClose" aria-label="إغلاق السلة">×</button>
+      </div>
+      <div class="drawer-body" id="cartDrawerItems"></div>
+      <div class="drawer-foot">
+        <div class="drawer-total-row">
+          <span>الإجمالي</span>
+          <strong id="cartDrawerTotal" class="ltr-num">0 ل.س</strong>
+        </div>
+        <a href="payment.html" class="btn btn-yellow" style="width: 100%;">إتمام الطلب والدفع ←</a>
+        <button type="button" class="modal-reset-link" id="cartDrawerClear" hidden>إفراغ السلة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thursday Vote Modal -->
+  <div class="modal-backdrop" id="voteModal" role="dialog" aria-modal="true" aria-labelledby="voteModalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+      <button type="button" class="modal-close" id="voteModalClose" aria-label="إغلاق نافذة التصويت">×</button>
+      <div class="modal-head">
+        <span class="modal-badge">تصويت أسبوعي تفاعلي • حي الحميدية</span>
+        <h3 class="modal-title" id="voteModalTitle">صوّت لطبخة يوم الخميس في هومي هون! 🍲</h3>
+        <p class="modal-subtitle">صوتك بيحدد شو رح نطبخ الخميس الجاي — اختار طبختك المفضلة:</p>
+      </div>
+      <div class="vote-dishes-grid" id="voteDishesGrid"></div>
+      <div class="modal-status" id="voteModalStatus" aria-live="polite"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-yellow modal-submit" id="confirmVoteBtn" disabled>
+          <span>تأكيد التصويت</span>
+        </button>
+        <div class="modal-footer-links">
+          <a href="vote.html" class="modal-fullpage-link">فتح صفحة التصويت الكاملة ←</a>
+          <button type="button" class="modal-reset-link" id="resetVoteBtn" hidden>إعادة التصويت (للعرض التجريبي)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js?v=20261225"></script>
+</body>
+</html>

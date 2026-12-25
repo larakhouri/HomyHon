@@ -1,129 +1,192 @@
 /* ==========================================================================
-   Homey Hon (هومي هون) — Interactive Presentation Script
-   - Configurable Exchange Rate (USD -> SYP)
-   - Daily Rotating Menu Tabs (Saturday to Friday + Daily Add-ons)
-   - Floor Switcher (Rectangle 01)
-   - Interactive Fun Voting Pop-up Modal with Live Bars, Confetti & localStorage
+   Homey Hon (هومي هون) — Unified Multi-Page Prototype Script (SYP Only)
+   - Strictly Syrian Pounds (ل.س) across all items, cards, cart & receipts
+   - Daily Rotating Buffet Menu (19 Dishes) + Add-ons + Study Café Drinks
+   - 4 Prepaid Stamp Cards (5 & 10 Visits) with Interactive Stamp Slots
+   - Persistent Cart Drawer & Checkout Flow (payment.html)
+   - Registration & Digital "بطاقة هومي هون" Welcome Card (register.html)
+   - Thursday Voting Pop-up Modal & Dedicated Page Sync (vote.html) + Live QR
    ========================================================================== */
 
-const EXCHANGE_RATE = 15000;
+const CART_STORAGE_KEY = 'homeyhon_cart_syp_v1';
+const USER_STORAGE_KEY = 'homeyhon_user_v1';
 const VOTE_STORAGE_KEY = 'homeyhon_thursday_vote_v1';
 const AUTO_MODAL_SEEN_KEY = 'homeyhon_vote_auto_shown_v1';
+const STAMP10_STORAGE_KEY = 'homeyhon_study10_stamps_v1';
+const DELIVERY_FEE_SYP = 5000;
 
-const formatUSD = (usd) => `$${Number(usd).toFixed(2)}`;
-const formatSYP = (usd) => `${Math.round(usd * EXCHANGE_RATE).toLocaleString('en-US')} ل.س`;
+const formatSYP = (amount) => `${Math.round(Number(amount) || 0).toLocaleString('en-US')} ل.س`;
 
-/* Daily Rotating Menu Data (7 Days from the 19-Dish Economic Menu) */
+const safeGetStorage = (key) => {
+  try {
+    return localStorage.getItem(key);
+  } catch (e) {
+    return null;
+  }
+};
+
+const safeSetStorage = (key, value) => {
+  try {
+    if (value === null || value === undefined) {
+      localStorage.removeItem(key);
+    } else {
+      localStorage.setItem(key, value);
+    }
+  } catch (e) {
+    // Ignore restricted storage errors
+  }
+};
+
+/* 19 Daily Rotating Buffet Dishes — SYP Only */
 const DAILY_MENU = {
+  sat: {
+    label: 'السبت',
+    subtitle: 'أطباق السبت الاقتصادية في البوفيه — طاقة مثالية لعطلة الدراسة والعمل',
+    dishes: [
+      { id: 'dish-sat-1', name: 'مجدرة برغل', syp: 12750, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-sat-2', name: 'سلطة فول مدمس', syp: 15000, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-sat-3', name: 'برغل بحمص مع دبوس فروج', syp: 22500, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+    ]
+  },
   sun: {
     label: 'الأحد',
-    subtitle: 'أطباق الأحد الساخنة — سكب مباشر بعلب كرتون فندقي',
+    subtitle: 'أطباق الأحد الساخنة في البوفيه — سكب مباشر بعلب كرتون فندقي',
     dishes: [
-      { name: 'برغل ببندورة', usd: 1.00, tier: 'طبق التوفير', tierClass: 'eco' },
-      { name: 'بطاطا بالصينية', usd: 1.25, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { name: 'رز ببازيلا مع دجاج مسحّب', usd: 1.60, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-sun-1', name: 'برغل ببندورة', syp: 15000, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-sun-2', name: 'بطاطا بالصينية', syp: 18750, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-sun-3', name: 'رز ببازيلا مع دجاج مسحّب', syp: 24000, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   mon: {
     label: 'الاثنين',
-    subtitle: 'أطباق الاثنين الطازجة — بداية أسبوع مشبعة واقتصادية',
+    subtitle: 'أطباق الاثنين الطازجة في البوفيه — بداية أسبوع مشبعة واقتصادية',
     dishes: [
-      { name: 'بطاطا مهروسة وخبز مقمّر', usd: 0.75, tier: 'طبق التوفير', tierClass: 'eco' },
-      { name: 'فاصوليا حب يخنة مع رز', usd: 1.15, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { name: 'رز وفروج', usd: 1.75, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-mon-1', name: 'بطاطا مهروسة مع ثوم وزيت وخبز مقمّر', syp: 11250, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-mon-2', name: 'فاصوليا حب يخنة مع رز', syp: 17250, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-mon-3', name: 'رز وفروج', syp: 26250, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   tue: {
     label: 'الثلاثاء',
-    subtitle: 'أطباق الثلاثاء البيتية — طبخات سورية دافئة ومغذّية',
+    subtitle: 'أطباق الثلاثاء البيتية في البوفيه — طبخات سورية دافئة ومغذّية',
     dishes: [
-      { name: 'شوربة عدس', usd: 0.75, tier: 'طبق التوفير', tierClass: 'eco' },
-      { name: 'سبانخ ورز', usd: 1.35, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { name: 'ملوخية ورز بالدجاج', usd: 1.65, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-tue-1', name: 'شوربة عدس', syp: 11250, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-tue-2', name: 'سبانخ ورز', syp: 20250, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-tue-3', name: 'ملوخية ورز بالدجاج', syp: 24750, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   wed: {
     label: 'الأربعاء',
-    subtitle: 'أطباق الأربعاء المتنوعة — توازن مثالي لمنتصف الأسبوع',
+    subtitle: 'أطباق الأربعاء المتنوعة في البوفيه — توازن مثالي لمنتصف الأسبوع',
     dishes: [
-      { name: 'فاصوليا خضرا بزيت', usd: 1.00, tier: 'طبق التوفير', tierClass: 'eco' },
-      { name: 'سلطة تونة مشبعة', usd: 1.35, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { name: 'رز بفول ودجاج مسحّب', usd: 1.50, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-wed-1', name: 'فاصوليا خضرا بزيت وبندورة', syp: 15000, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-wed-2', name: 'سلطة تونة مشبعة', syp: 20250, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-wed-3', name: 'رز بفول مع دجاج مسحّب', syp: 22500, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   thu: {
-    label: 'الثلاثاء (يوم التصويت ⭐)',
-    subtitle: 'طبخة يختارها زبائن ومشتركو هومي هون بالتصويت الأسبوعي',
+    label: 'الخميس (يوم التصويت ⭐)',
+    subtitle: 'طبخة يختارها زبائن ومشتركو هومي هون بالتصويت الأسبوعي في البوفيه',
     isThursday: true,
     dishes: [
-      {
-        name: 'طبق نباتي فائز بالتصويت',
-        usdRange: [0.85, 1.00],
-        tier: 'طبق التوفير • تصويت',
-        tierClass: 'eco'
-      },
-      {
-        name: 'شاكرية بالدجاج مع رز',
-        usd: 1.75,
-        tier: '★ طبق التصويت المميّز',
-        tierClass: 'vote',
-        featured: true
-      }
+      { id: 'dish-thu-1', name: 'طبق نباتي فائز بالتصويت', syp: 12750, tier: 'طبق التوفير • تصويت', tierClass: 'eco' },
+      { id: 'dish-thu-2', name: 'شاكرية بالدجاج مع رز', syp: 26250, tier: '★ طبق التصويت المميّز', tierClass: 'vote', featured: true }
     ]
   },
   fri: {
     label: 'الجمعة',
-    subtitle: 'أطباق الجمعة الهادئة — خيارات خفيفة ووجبة غداء كاملة',
+    subtitle: 'أطباق الجمعة الهادئة في البوفيه — خيارات خفيفة ووجبة غداء كاملة',
     dishes: [
-      { name: 'خيار بلبن صحن كبير', usd: 0.75, tier: 'طبق التوفير', tierClass: 'eco' },
-      { name: 'مسبحة', usd: 1.25, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { name: 'رز وفروج', usd: 1.75, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
-    ]
-  },
-  sat: {
-    label: 'السبت',
-    subtitle: 'أطباق السبت الاقتصادية — طاقة مثالية لعطلة الدراسة والعمل',
-    dishes: [
-      { name: 'مجدرة برغل', usd: 0.85, tier: 'طبق التوفير', tierClass: 'eco' },
-      { name: 'سلطة فول مدمس', usd: 1.00, tier: 'طبق التوفير', tierClass: 'eco' },
-      { name: 'برغل بحمص ودبوس فروج', usd: 1.50, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-fri-1', name: 'خيار بلبن - صحن كبير', syp: 11250, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-fri-2', name: 'سلطة خس وخيار - صحن كبير', syp: 11250, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-fri-3', name: 'مسبحة حمص ولبن بطحينة', syp: 18750, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-fri-4', name: 'رز وفروج', syp: 26250, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   }
 };
 
-/* Fixed Daily Side Add-ons */
+/* Fixed Daily Side Add-ons — SYP Only */
 const DAILY_ADDONS = [
-  { name: 'خبز إضافي / مقمّر', usd: 0.15 },
-  { name: 'مخلل وزيتون', usd: 0.20 },
-  { name: 'لبن / عيران', usd: 0.25 },
-  { name: 'سلطة جانبية', usd: 0.30 },
-  { name: 'خيار بلبن جانبي', usd: 0.35 },
-  { name: 'حصة دجاج إضافية', usd: 0.65 }
+  { id: 'addon-1', name: 'رغيف خبز إضافي أو مقمّر', syp: 2250 },
+  { id: 'addon-2', name: 'مخلل وزيتون وحامض', syp: 3000 },
+  { id: 'addon-3', name: 'صحن لبن أو عيران', syp: 3750 },
+  { id: 'addon-4', name: 'سلطة خس وخيار جانبية', syp: 4500 },
+  { id: 'addon-5', name: 'خيار بلبن جانبي', syp: 5250 },
+  { id: 'addon-6', name: 'حصة دجاج / دبوس فروج إضافي', syp: 9750 }
 ];
 
-/* Thursday Voting Dishes (Mock Baseline Votes + Prices) */
+/* Upper-Floor Study Café Drinks & Daily Study Passes — SYP Only */
+const CAFE_DRINKS = [
+  { id: 'drink-1', name: 'عبوة ماء (0.5 لتر)', icon: '💧', syp: 8000 },
+  { id: 'drink-2', name: 'كولا ومشروبات غازية', icon: '🥤', syp: 11000 },
+  { id: 'drink-3', name: 'شاي / متة', icon: '🍵', syp: 15000 },
+  { id: 'drink-4', name: 'قهوة تركية / نسكافيه', icon: '☕', syp: 15000 },
+  { id: 'drink-5', name: 'كابتشينو / مشروبات ساخنة خاصة', icon: '🥛', syp: 20000, special: true }
+];
+
+const STUDY_PASSES = [
+  {
+    id: 'pass-basic',
+    tier: 'الفئة الأساسية',
+    name: 'تذكرة الدراسة اليومية — الفئة الأساسية',
+    desc: 'دخول يومي + ماء أو كولا',
+    syp: 22500,
+    full: false
+  },
+  {
+    id: 'pass-full',
+    tier: 'الفئة الكاملة ★',
+    name: 'تذكرة الدراسة اليومية — الفئة الكاملة',
+    desc: 'دخول يومي + مشروب ساخن مجاني',
+    syp: 30000,
+    full: true
+  }
+];
+
+/* 4 Prepaid Stamp Cards — SYP Only */
+const PREPAID_CARDS = {
+  'card-buffet-5': {
+    id: 'card-buffet-5',
+    name: 'بطاقة البوفيه — 5 وجبات (صالحة 60 يوماً)',
+    syp: 101250,
+    category: 'stamp-card',
+    isStampCard: true
+  },
+  'card-buffet-10': {
+    id: 'card-buffet-10',
+    name: 'بطاقة البوفيه — 10 وجبات (صالحة 60 يوماً)',
+    syp: 195000,
+    category: 'stamp-card',
+    isStampCard: true
+  },
+  'card-study-5': {
+    id: 'card-study-5',
+    name: 'بطاقة الدراسة — 5 زيارات (صالحة 60 يوماً)',
+    syp: 120000,
+    category: 'stamp-card',
+    isStampCard: true
+  },
+  'card-study-10': {
+    id: 'card-study-10',
+    name: 'بطاقة الدراسة والعمل — 10 زيارات ★ + وجبة مجانية',
+    syp: 225000,
+    category: 'stamp-card',
+    isStampCard: true
+  }
+};
+
+/* Thursday Voting Dishes — SYP Only */
 const VOTE_DISHES = [
-  { id: 'shakriyeh', name: 'شاكرية بالدجاج مع رز', emoji: '🍗', votes: 46, usd: 1.75 },
-  { id: 'kabsa', name: 'كبسة دجاج', emoji: '🍛', votes: 29, usd: 1.75 },
-  { id: 'mulukhiyah', name: 'ملوخية ورز بالدجاج', emoji: '🌿', votes: 22, usd: 1.65 },
-  { id: 'fasolia', name: 'فاصولياء حب ورز', emoji: '🍲', votes: 14, usd: 1.15 }
+  { id: 'shakriyeh', name: 'شاكرية بالدجاج مع رز', emoji: '🍗', votes: 46, syp: 26250 },
+  { id: 'kabsa', name: 'كبسة دجاج', emoji: '🍛', votes: 29, syp: 26250 },
+  { id: 'mulukhiyah', name: 'ملوخية ورز بالدجاج', emoji: '🌿', votes: 22, syp: 24750 },
+  { id: 'fasolia', name: 'فاصولياء حب ورز', emoji: '🍲', votes: 14, syp: 17250 }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Update Exchange Rate Label & Package SYP Equivalents from EXCHANGE_RATE
-  const rateLabel = document.getElementById('exchangeRateLabel');
-  if (rateLabel) {
-    rateLabel.textContent = `1$ ≈ ${EXCHANGE_RATE.toLocaleString('en-US')} ل.س`;
-  }
-
-  document.querySelectorAll('[data-syp-usd]').forEach((el) => {
-    const usd = Number(el.getAttribute('data-syp-usd'));
-    if (!Number.isNaN(usd)) {
-      el.textContent = `≈ ${formatSYP(usd)}`;
-    }
-  });
-
-  // 2. Toast Helper
+  // --------------------------------------------------------------------------
+  // 1. Toast Notification Helper
+  // --------------------------------------------------------------------------
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
   const showToast = (message) => {
@@ -136,37 +199,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4200);
   };
 
-  // 3. Sticky Navbar & Mobile Menu
+  // --------------------------------------------------------------------------
+  // 2. Shared Sticky Navbar & Mobile Menu
+  // --------------------------------------------------------------------------
   const navbar = document.getElementById('navbar');
   const navToggle = document.getElementById('navToggle');
   const mobileMenu = document.getElementById('mobileMenu');
-  const navLinks = document.querySelectorAll('.nav-links .nav-link');
-  const trackedSections = document.querySelectorAll('main section[id]');
 
-  const onScroll = () => {
-    if (navbar) {
-      navbar.classList.toggle('is-scrolled', window.scrollY > 20);
-    }
-    let currentId = '';
-    const scrollPos = window.scrollY + 150;
-    trackedSections.forEach((sec) => {
-      if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
-        currentId = sec.getAttribute('id');
-      }
-    });
-    navLinks.forEach((link) => {
-      const target = (link.getAttribute('href') || '').replace('#', '');
-      link.classList.toggle('is-active', target === currentId);
-    });
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (navbar) navbar.classList.toggle('is-scrolled', window.scrollY > 20);
+    },
+    { passive: true }
+  );
 
   if (navToggle && mobileMenu) {
     navToggle.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(isOpen));
+      const open = mobileMenu.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(open));
     });
     mobileMenu.querySelectorAll('a, button').forEach((item) => {
       item.addEventListener('click', () => {
@@ -176,7 +227,244 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Rectangle 01 — Dual-Floor Toggle
+  // --------------------------------------------------------------------------
+  // 3. Shared User Greeting (Navbar + Registration Sync via localStorage)
+  // --------------------------------------------------------------------------
+  const getSavedUser = () => {
+    const raw = safeGetStorage(USER_STORAGE_KEY);
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+  };
+
+  const syncUserGreeting = () => {
+    const user = getSavedUser();
+    document.querySelectorAll('[data-user-greeting]').forEach((pill) => {
+      if (user && user.name) {
+        pill.textContent = `أهلاً، ${user.name}`;
+        pill.hidden = false;
+      } else {
+        pill.hidden = true;
+      }
+    });
+  };
+  syncUserGreeting();
+
+  // --------------------------------------------------------------------------
+  // 4. Shared Cart State (Strictly SYP — Persisted in localStorage)
+  // --------------------------------------------------------------------------
+  let cart = [];
+  const loadCart = () => {
+    const raw = safeGetStorage(CART_STORAGE_KEY);
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  };
+
+  const saveCart = () => {
+    safeSetStorage(CART_STORAGE_KEY, JSON.stringify(cart));
+  };
+
+  cart = loadCart();
+
+  const addToCart = (item) => {
+    const existing = cart.find((c) => c.id === item.id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({
+        id: item.id,
+        name: item.name,
+        syp: Number(item.syp) || 0,
+        qty: 1,
+        category: item.category || 'meal',
+        isStampCard: Boolean(item.isStampCard)
+      });
+    }
+    saveCart();
+    renderAllCartViews();
+    showToast(`تمت إضافة «${item.name}» (${formatSYP(item.syp)}) إلى السلة 🛒`);
+  };
+
+  const updateCartQty = (id, delta) => {
+    const idx = cart.findIndex((c) => c.id === id);
+    if (idx === -1) return;
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) {
+      cart.splice(idx, 1);
+    }
+    saveCart();
+    renderAllCartViews();
+  };
+
+  const clearCart = () => {
+    cart = [];
+    saveCart();
+    renderAllCartViews();
+  };
+
+  const getCartTotals = () => {
+    const itemCount = cart.reduce((sum, c) => sum + c.qty, 0);
+    const mealCount = cart.filter((c) => c.category === 'meal').reduce((sum, c) => sum + c.qty, 0);
+    const subtotal = cart.reduce((sum, c) => sum + c.syp * c.qty, 0);
+    const hasStampCard = cart.some((c) => c.isStampCard);
+    return { itemCount, mealCount, subtotal, hasStampCard };
+  };
+
+  // Cart Drawer Elements
+  const cartDrawer = document.getElementById('cartDrawer');
+  const cartDrawerClose = document.getElementById('cartDrawerClose');
+  const cartDrawerItems = document.getElementById('cartDrawerItems');
+  const cartDrawerTotal = document.getElementById('cartDrawerTotal');
+  const cartDrawerClear = document.getElementById('cartDrawerClear');
+
+  const openCartDrawer = () => {
+    if (!cartDrawer) return;
+    renderAllCartViews();
+    cartDrawer.classList.add('is-open');
+    cartDrawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+  };
+
+  const closeCartDrawer = () => {
+    if (!cartDrawer) return;
+    cartDrawer.classList.remove('is-open');
+    cartDrawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  };
+
+  document.querySelectorAll('[data-open-cart]').forEach((btn) => {
+    btn.addEventListener('click', openCartDrawer);
+  });
+  if (cartDrawerClose) cartDrawerClose.addEventListener('click', closeCartDrawer);
+  if (cartDrawer) {
+    cartDrawer.addEventListener('click', (e) => {
+      if (e.target === cartDrawer) closeCartDrawer();
+    });
+  }
+  if (cartDrawerClear) {
+    cartDrawerClear.addEventListener('click', () => {
+      clearCart();
+      showToast('تم إفراغ سلة الطلبات.');
+    });
+  }
+
+  // Checkout Summary Elements (payment.html)
+  const checkoutItemsList = document.getElementById('checkoutItemsList');
+  const checkoutQuickAdd = document.getElementById('checkoutQuickAdd');
+  const checkoutStampNote = document.getElementById('checkoutStampNote');
+  const checkoutSubtotal = document.getElementById('checkoutSubtotal');
+  const checkoutDeliveryFee = document.getElementById('checkoutDeliveryFee');
+  const checkoutGrandTotal = document.getElementById('checkoutGrandTotal');
+  const checkoutClearBtn = document.getElementById('checkoutClearBtn');
+  const deliveryOptionFee = document.getElementById('deliveryOptionFee');
+
+  const getSelectedFulfillment = () => {
+    const checked = document.querySelector('input[name="fulfillment"]:checked');
+    return checked ? checked.value : 'takeaway';
+  };
+
+  const computeDeliveryFee = () => {
+    const mode = getSelectedFulfillment();
+    const { itemCount, mealCount, subtotal } = getCartTotals();
+    if (mode !== 'delivery' || subtotal === 0) return 0;
+    if (mealCount >= 3 || itemCount >= 3) return 0;
+    return DELIVERY_FEE_SYP;
+  };
+
+  const renderCartRowsHtml = () => {
+    if (cart.length === 0) {
+      return `
+        <div class="cart-empty-state">
+          <span aria-hidden="true">🍽️</span>
+          <p>سلتك فارغة حالياً.</p>
+          <a href="menu.html" class="btn btn-navy btn-sm">تصفح المنيو اليومي</a>
+        </div>
+      `;
+    }
+    return cart
+      .map(
+        (item) => `
+          <div class="cart-row" data-cart-row="${item.id}">
+            <div class="cart-row-info">
+              <strong>${item.name}</strong>
+              <span class="ltr-num">${formatSYP(item.syp)} × ${item.qty} = <b>${formatSYP(item.syp * item.qty)}</b></span>
+            </div>
+            <div class="cart-qty-ctrl">
+              <button type="button" class="qty-btn" data-qty-delta="-1" data-qty-id="${item.id}" aria-label="إنقاص الكمية">−</button>
+              <span class="qty-val ltr-num">${item.qty}</span>
+              <button type="button" class="qty-btn" data-qty-delta="1" data-qty-id="${item.id}" aria-label="زيادة الكمية">+</button>
+            </div>
+          </div>
+        `
+      )
+      .join('');
+  };
+
+  const renderAllCartViews = () => {
+    const { itemCount, mealCount, subtotal, hasStampCard } = getCartTotals();
+
+    document.querySelectorAll('[data-cart-count]').forEach((badge) => {
+      badge.textContent = String(itemCount);
+    });
+
+    if (cartDrawerItems) {
+      cartDrawerItems.innerHTML = renderCartRowsHtml();
+    }
+    if (cartDrawerTotal) {
+      cartDrawerTotal.textContent = formatSYP(subtotal);
+    }
+    if (cartDrawerClear) {
+      cartDrawerClear.hidden = cart.length === 0;
+    }
+
+    // Checkout page sync
+    if (checkoutItemsList) {
+      checkoutItemsList.innerHTML = renderCartRowsHtml();
+      const fee = computeDeliveryFee();
+      const grand = subtotal + fee;
+
+      if (checkoutQuickAdd) checkoutQuickAdd.hidden = cart.length > 0;
+      if (checkoutClearBtn) checkoutClearBtn.hidden = cart.length === 0;
+      if (checkoutStampNote) checkoutStampNote.hidden = !hasStampCard;
+      if (checkoutSubtotal) checkoutSubtotal.textContent = formatSYP(subtotal);
+      if (checkoutDeliveryFee) {
+        checkoutDeliveryFee.textContent = fee === 0 ? 'مجاني (0 ل.س)' : formatSYP(fee);
+      }
+      if (checkoutGrandTotal) checkoutGrandTotal.textContent = formatSYP(grand);
+      if (deliveryOptionFee) {
+        deliveryOptionFee.textContent = mealCount >= 3 || itemCount >= 3 ? 'مجاني ★' : formatSYP(DELIVERY_FEE_SYP);
+      }
+    }
+  };
+
+  // Delegated +/- clicks for both Cart Drawer and Checkout Summary
+  document.addEventListener('click', (e) => {
+    const qtyBtn = e.target.closest('[data-qty-delta]');
+    if (qtyBtn) {
+      const id = qtyBtn.getAttribute('data-qty-id');
+      const delta = Number(qtyBtn.getAttribute('data-qty-delta'));
+      updateCartQty(id, delta);
+    }
+  });
+
+  if (checkoutClearBtn) {
+    checkoutClearBtn.addEventListener('click', () => {
+      clearCart();
+      showToast('تم إفراغ سلة الطلبات.');
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 5. Home Page — Rectangle 01 Dual-Floor Toggle & Today's Sample Dishes
+  // --------------------------------------------------------------------------
   const switchBtns = document.querySelectorAll('[data-floor-view]');
   const floorsGrid = document.getElementById('floorsGrid');
   const floorCards = document.querySelectorAll('[data-floor-card]');
@@ -190,19 +478,54 @@ document.addEventListener('DOMContentLoaded', () => {
         b.setAttribute('aria-selected', String(active));
       });
 
-      if (view === 'both') {
-        floorsGrid.classList.remove('is-single');
-        floorCards.forEach((c) => c.classList.remove('is-hidden'));
-      } else {
-        floorsGrid.classList.add('is-single');
-        floorCards.forEach((c) => {
-          c.classList.toggle('is-hidden', c.getAttribute('data-floor-card') !== view);
-        });
+      if (floorsGrid) {
+        if (view === 'both') {
+          floorsGrid.classList.remove('is-single');
+          floorCards.forEach((c) => c.classList.remove('is-hidden'));
+        } else {
+          floorsGrid.classList.add('is-single');
+          floorCards.forEach((c) => {
+            c.classList.toggle('is-hidden', c.getAttribute('data-floor-card') !== view);
+          });
+        }
       }
     });
   });
 
-  // 5. Rectangle 03 — Dual-Floor Menu Switcher & Daily Rotating Menu + Add-ons
+  // Home Page Sample Today's Dishes (Rectangle 03)
+  const homeTodayDishes = document.getElementById('homeTodayDishes');
+  const homeTodayHeading = document.getElementById('homeTodayHeading');
+  if (homeTodayDishes) {
+    const dayMap = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    const todayKey = dayMap[new Date().getDay()] || 'sun';
+    const todayData = DAILY_MENU[todayKey] || DAILY_MENU.sun;
+
+    if (homeTodayHeading) {
+      homeTodayHeading.textContent = `أطباق اليوم في البوفيه — ${todayData.label}`;
+    }
+
+    homeTodayDishes.innerHTML = todayData.dishes
+      .slice(0, 3)
+      .map(
+        (dish) => `
+          <article class="dish-card ${dish.featured ? 'dish-card--vote' : ''}">
+            <div>
+              <span class="dish-tier-pill dish-tier-pill--${dish.tierClass}">${dish.tier}</span>
+              <h4 class="dish-name">${dish.name}</h4>
+            </div>
+            <div class="dish-prices dish-prices--syp-only">
+              <span class="price-syp-pill ltr-num">${formatSYP(dish.syp)}</span>
+              <button type="button" class="add-cart-btn" data-add-item-id="${dish.id}" data-add-name="${dish.name}" data-add-syp="${dish.syp}" data-add-cat="meal">+ أضف للطلب</button>
+            </div>
+          </article>
+        `
+      )
+      .join('');
+  }
+
+  // --------------------------------------------------------------------------
+  // 6. Menu Page (menu.html) — Mode Switcher, 7-Day Tabs, Add-ons & Café
+  // --------------------------------------------------------------------------
   const menuModeBtns = document.querySelectorAll('#menuModeTabs [data-menu-mode]');
   const menuModePanels = document.querySelectorAll('[data-menu-panel]');
 
@@ -215,8 +538,8 @@ document.addEventListener('DOMContentLoaded', () => {
         b.setAttribute('aria-selected', String(active));
       });
       menuModePanels.forEach((panel) => {
-        const panelKey = panel.getAttribute('data-menu-panel');
-        panel.classList.toggle('is-hidden', mode !== 'all' && panelKey !== mode);
+        const key = panel.getAttribute('data-menu-panel');
+        panel.classList.toggle('is-hidden', mode !== 'all' && key !== mode);
       });
     });
   });
@@ -224,15 +547,55 @@ document.addEventListener('DOMContentLoaded', () => {
   const dayTabs = document.querySelectorAll('#dayTabs [data-day]');
   const dayBoard = document.getElementById('dayBoard');
   const addonsGrid = document.getElementById('addonsGrid');
+  const cafeDrinksGrid = document.getElementById('cafeDrinksGrid');
+  const studyPassGrid = document.getElementById('studyPassGrid');
 
   if (addonsGrid) {
     addonsGrid.innerHTML = DAILY_ADDONS.map(
       (item) => `
         <div class="addon-chip">
-          <span class="addon-name">${item.name}</span>
-          <div class="addon-prices">
-            <span class="addon-usd ltr-num">${formatUSD(item.usd)}</span>
-            <span class="addon-syp">${formatSYP(item.usd)}</span>
+          <div>
+            <span class="addon-name">${item.name}</span>
+            <span class="addon-syp-main ltr-num">${formatSYP(item.syp)}</span>
+          </div>
+          <button type="button" class="add-cart-btn add-cart-btn--sm" data-add-item-id="${item.id}" data-add-name="${item.name}" data-add-syp="${item.syp}" data-add-cat="addon">+ أضف</button>
+        </div>
+      `
+    ).join('');
+  }
+
+  if (cafeDrinksGrid) {
+    cafeDrinksGrid.innerHTML = CAFE_DRINKS.map(
+      (drink) => `
+        <div class="cafe-drink-card ${drink.special ? 'cafe-drink-card--special' : ''}">
+          <div class="cafe-drink-info">
+            <span class="cafe-drink-icon" aria-hidden="true">${drink.icon}</span>
+            <div>
+              <span class="cafe-drink-name">${drink.name}</span>
+              <span class="cafe-syp-main ltr-num">${formatSYP(drink.syp)}</span>
+            </div>
+          </div>
+          <button type="button" class="add-cart-btn add-cart-btn--sm" data-add-item-id="${drink.id}" data-add-name="${drink.name}" data-add-syp="${drink.syp}" data-add-cat="drink">+ أضف</button>
+        </div>
+      `
+    ).join('');
+  }
+
+  if (studyPassGrid) {
+    studyPassGrid.innerHTML = STUDY_PASSES.map(
+      (pass) => `
+        <div class="study-pass-card ${pass.full ? 'study-pass-card--full' : ''}">
+          <div class="study-pass-top">
+            <div>
+              <span class="study-pass-tier ${pass.full ? 'study-pass-tier--full' : ''}">${pass.tier}</span>
+              <p>${pass.desc}</p>
+            </div>
+            <div class="study-pass-price">
+              <span class="price-syp-pill ltr-num">${formatSYP(pass.syp)}</span>
+            </div>
+          </div>
+          <div style="margin-top: 0.85rem;">
+            <button type="button" class="add-cart-btn ${pass.full ? 'add-cart-btn--yellow' : ''}" style="width: 100%;" data-add-item-id="${pass.id}" data-add-name="${pass.name}" data-add-syp="${pass.syp}" data-add-cat="pass">+ أضف للطلب</button>
           </div>
         </div>
       `
@@ -243,37 +606,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const data = DAILY_MENU[dayKey] || DAILY_MENU.sun;
     if (!dayBoard) return;
 
+    const gridClass = data.dishes.length === 2 ? 'is-two' : data.dishes.length === 4 ? 'is-four' : '';
     const dishesMarkup = data.dishes
-      .map((dish) => {
-        const usdText = dish.usdRange
-          ? `${formatUSD(dish.usdRange[0])}–${formatUSD(dish.usdRange[1])}`
-          : formatUSD(dish.usd);
-        const sypText = dish.usdRange
-          ? `${Math.round(dish.usdRange[0] * EXCHANGE_RATE).toLocaleString('en-US')} – ${formatSYP(dish.usdRange[1])}`
-          : formatSYP(dish.usd);
-
-        return `
+      .map(
+        (dish) => `
           <article class="dish-card ${dish.featured ? 'dish-card--vote' : ''}">
             <div>
               <span class="dish-tier-pill dish-tier-pill--${dish.tierClass}">${dish.tier}</span>
               <h4 class="dish-name">${dish.name}</h4>
             </div>
-            <div class="dish-prices">
-              <span class="price-usd ltr-num">${usdText}</span>
-              <span class="price-syp">${sypText}</span>
+            <div class="dish-prices dish-prices--syp-only">
+              <span class="price-syp-pill ltr-num">${formatSYP(dish.syp)}</span>
+              <button type="button" class="add-cart-btn" data-add-item-id="${dish.id}" data-add-name="${dish.name}" data-add-syp="${dish.syp}" data-add-cat="meal">+ أضف للطلب</button>
             </div>
           </article>
-        `;
-      })
+        `
+      )
       .join('');
 
     const thursdayCta = data.isThursday
       ? `
         <div class="thursday-cta-bar">
-          <p><strong>شارك باختيار طبخة الثلاثاء القادم!</strong> صوتك بيحدد شو رح نطبخ الأسبوع الجاي.</p>
+          <p><strong>شارك باختيار طبخة الخميس القادم!</strong> صوتك بيحدد شو رح نطبخ الأسبوع الجاي في البوفيه.</p>
           <button type="button" class="btn btn-yellow btn-sm" data-open-vote>
             <span aria-hidden="true">🗳️</span>
-            <span>صوّت لطبخة الثلاثاء القادم</span>
+            <span>صوّت لطبخة الخميس القادم</span>
           </button>
         </div>
       `
@@ -282,176 +639,387 @@ document.addEventListener('DOMContentLoaded', () => {
     dayBoard.innerHTML = `
       <div class="day-board-head">
         <div>
-          <h3 class="day-board-title">منيو يوم ${data.label}</h3>
+          <h3 class="day-board-title">منيو البوفيه — يوم ${data.label}</h3>
           <p class="day-board-sub">${data.subtitle}</p>
         </div>
       </div>
-      <div class="day-dishes-grid ${data.dishes.length === 2 ? 'is-two' : ''}">
+      <div class="day-dishes-grid ${gridClass}">
         ${dishesMarkup}
       </div>
       ${thursdayCta}
     `;
 
-    // Re-bind modal trigger inside Thursday tab
     dayBoard.querySelectorAll('[data-open-vote]').forEach((btn) => {
       btn.addEventListener('click', () => openVoteModal());
     });
   };
 
-  dayTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const dayKey = tab.getAttribute('data-day');
-      dayTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
+  if (dayTabs.length > 0 && dayBoard) {
+    dayTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const dayKey = tab.getAttribute('data-day');
+        dayTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        renderDayMenu(dayKey);
       });
-      renderDayMenu(dayKey);
+    });
+    renderDayMenu('sun');
+  }
+
+  // Global Delegated Add-to-Cart Handler (Works across index.html & menu.html)
+  document.addEventListener('click', (e) => {
+    const addBtn = e.target.closest('[data-add-item-id]');
+    if (!addBtn) return;
+    addToCart({
+      id: addBtn.getAttribute('data-add-item-id'),
+      name: addBtn.getAttribute('data-add-name'),
+      syp: Number(addBtn.getAttribute('data-add-syp')),
+      category: addBtn.getAttribute('data-add-cat') || 'meal',
+      isStampCard: false
     });
   });
 
-  // Initial day render (Sunday by default to showcase full 3-tier spread clearly)
-  renderDayMenu('sun');
+  // --------------------------------------------------------------------------
+  // 7. Prepaid Stamp Cards Page (packages.html) — Delegated Clicks & Checkout
+  // --------------------------------------------------------------------------
+  const prepaidRoot = document.getElementById('prepaid-cards-root');
+  if (prepaidRoot) {
+    const study10Card = document.getElementById('student-stamp-card');
+    const study10Status = document.getElementById('stamp-status-text');
+    const study10RewardSlot = document.getElementById('stamp-reward-slot');
+    const study10Confetti = document.getElementById('stampConfettiLayer');
 
-  // 6. Package Booking & Social Preview Toast Handlers
-  document.querySelectorAll('[data-book-pkg]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const pkg = btn.getAttribute('data-book-pkg');
-      const note = btn.getAttribute('data-book-note');
-      try {
-        localStorage.setItem('homeyhon_selected_package_v1', pkg);
-      } catch {
-        // ignore storage errors
-      }
-      const message = note
-        ? `تم اختيار ${pkg} — ${note}`
-        : `لحجز ${pkg}: تفضّل عند الكاشير في حي الحميدية أو أرسل لنا رسالة واتساب لاستلام بطاقة Homey Pass فوراً.`;
-      showToast(message);
-    });
-  });
-
-  // 6a. Rebuilt 7-Visit Student Stamp Card (Single Delegated Click Listener — PC & Mobile)
-  const stampCardEl = document.getElementById('student-stamp-card');
-  if (stampCardEl) {
-    const STAMP_STORAGE_KEY = 'homeyhon_student_stamps_v3';
-    const rewardSlotEl = document.getElementById('stamp-reward-slot');
-    const rewardSubEl = document.getElementById('stamp-reward-sub');
-    const statusTextEl = document.getElementById('stamp-status-text');
-    const confettiEl = document.getElementById('stampConfettiLayer');
-
-    let stamps = [false, false, false, false, false, false, false];
-    let wasCompleted = false;
+    let study10Stamps = Array(10).fill(false);
+    let study10WasComplete = false;
 
     try {
-      const saved = localStorage.getItem(STAMP_STORAGE_KEY);
+      const saved = safeGetStorage(STAMP10_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length === 7) {
-          stamps = parsed.map(Boolean);
+        if (Array.isArray(parsed) && parsed.length === 10) {
+          study10Stamps = parsed.map(Boolean);
         }
       }
     } catch (e) {
-      // Safe fallback when localStorage is unavailable
+      // ignore
     }
 
-    const saveStamps = () => {
-      try {
-        localStorage.setItem(STAMP_STORAGE_KEY, JSON.stringify(stamps));
-      } catch (e) {
-        // Ignore storage errors in restricted browsers
-      }
-    };
-
-    const launchStampConfetti = () => {
-      if (!confettiEl) return;
-      confettiEl.innerHTML = '';
-      const colors = ['#F4C430', '#D64045', '#1B2A4A', '#6FA8DC', '#6BBF8A'];
-      for (let i = 0; i < 32; i += 1) {
+    const triggerMiniConfetti = (layer) => {
+      if (!layer) return;
+      layer.innerHTML = '';
+      const colors = ['#F4C430', '#D64045', '#D6E4EC', '#6BBF8A', '#FFFFFF'];
+      for (let i = 0; i < 28; i += 1) {
         const piece = document.createElement('span');
         piece.className = 'confetti-piece';
         piece.style.left = `${Math.random() * 94 + 3}%`;
         piece.style.backgroundColor = colors[i % colors.length];
         piece.style.animationDelay = `${(Math.random() * 0.3).toFixed(2)}s`;
-        confettiEl.appendChild(piece);
+        layer.appendChild(piece);
       }
       setTimeout(() => {
-        if (confettiEl) confettiEl.innerHTML = '';
+        if (layer) layer.innerHTML = '';
       }, 2000);
     };
 
-    const renderStamps = (fromUserClick = false) => {
-      const buttons = stampCardEl.querySelectorAll('.stamp-slot[data-stamp-index]');
-      buttons.forEach((btn) => {
+    const renderStudy10 = (fromUser = false) => {
+      if (!study10Card) return;
+      study10Card.querySelectorAll('.stamp-slot[data-stamp-index]').forEach((btn) => {
         const idx = Number(btn.getAttribute('data-stamp-index')) - 1;
-        const active = Boolean(stamps[idx]);
+        const active = Boolean(study10Stamps[idx]);
         btn.classList.toggle('is-stamped', active);
         btn.setAttribute('aria-pressed', String(active));
       });
 
-      const stampedCount = stamps.filter(Boolean).length;
-      const remaining = 7 - stampedCount;
+      const count = study10Stamps.filter(Boolean).length;
+      const remaining = 10 - count;
       const isComplete = remaining === 0;
 
       if (isComplete) {
-        const winMessage = '🎉 مبروك! أكملت 7 أختام — ربحت وجبة مجانية من البوفيه! قدّم البطاقة للكاشير للاستبدال.';
-        if (statusTextEl) {
-          statusTextEl.textContent = winMessage;
-          statusTextEl.classList.add('is-complete');
+        const msg = '🎉 مبروك! أكملت 10 أختام — ربحت وجبة بوفيه مجانية! قدّم البطاقة للكاشير للاستبدال.';
+        if (study10Status) {
+          study10Status.textContent = msg;
+          study10Status.classList.add('is-complete');
         }
-        if (rewardSlotEl) rewardSlotEl.classList.add('is-unlocked');
-        if (rewardSubEl) rewardSubEl.textContent = '🎉 مفتوحة! قدّمها للكاشير';
-
-        if (fromUserClick && !wasCompleted) {
-          launchStampConfetti();
-          showToast(winMessage);
+        if (study10RewardSlot) study10RewardSlot.classList.add('is-unlocked');
+        if (fromUser && !study10WasComplete) {
+          triggerMiniConfetti(study10Confetti);
+          showToast(msg);
         }
       } else {
-        const visitsLabel = remaining === 1 ? 'زيارة واحدة' : remaining === 2 ? 'زيارتان' : `${remaining} زيارات`;
-        if (statusTextEl) {
-          statusTextEl.textContent = `متبقي ${visitsLabel} على الوجبة المجانية`;
-          statusTextEl.classList.remove('is-complete');
+        const word = remaining === 1 ? 'زيارة واحدة' : remaining === 2 ? 'زيارتان' : `${remaining} زيارات`;
+        if (study10Status) {
+          study10Status.textContent = `متبقي ${word} على الوجبة المجانية من البوفيه`;
+          study10Status.classList.remove('is-complete');
         }
-        if (rewardSlotEl) rewardSlotEl.classList.remove('is-unlocked');
-        if (rewardSubEl) rewardSubEl.textContent = remaining === 7 ? 'أكمل 7 أختام' : `متبقي ${visitsLabel}`;
+        if (study10RewardSlot) study10RewardSlot.classList.remove('is-unlocked');
       }
-
-      wasCompleted = isComplete;
+      study10WasComplete = isComplete;
     };
 
-    // Single delegated click listener (works natively on desktop mouse & mobile touch)
-    stampCardEl.addEventListener('click', (event) => {
-      const slotBtn = event.target.closest('.stamp-slot[data-stamp-index]');
-      if (slotBtn && stampCardEl.contains(slotBtn)) {
-        const idx = Number(slotBtn.getAttribute('data-stamp-index')) - 1;
-        if (idx >= 0 && idx < 7) {
-          stamps[idx] = !stamps[idx];
-          saveStamps();
-          renderStamps(true);
+    prepaidRoot.addEventListener('click', (event) => {
+      // A. Select Prepaid Card -> Save to Cart & Navigate to payment.html
+      const selectBtn = event.target.closest('[data-select-card]');
+      if (selectBtn) {
+        const cardKey = selectBtn.getAttribute('data-select-card');
+        const cardData = PREPAID_CARDS[cardKey];
+        if (cardData) {
+          addToCart(cardData);
+          window.location.href = 'payment.html';
         }
         return;
       }
 
-      const resetBtn = event.target.closest('#stamp-reset-btn');
-      if (resetBtn && stampCardEl.contains(resetBtn)) {
-        stamps = [false, false, false, false, false, false, false];
-        saveStamps();
-        renderStamps(false);
-        showToast('تمت إعادة تجربة الأختام — اضغط على الدوائر من 1 إلى 7!');
+      // B. Study 10-Visit Interactive Stamp Card
+      const study10Btn = event.target.closest('#student-stamp-card .stamp-slot[data-stamp-index]');
+      if (study10Btn) {
+        const idx = Number(study10Btn.getAttribute('data-stamp-index')) - 1;
+        if (idx >= 0 && idx < 10) {
+          study10Stamps[idx] = !study10Stamps[idx];
+          safeSetStorage(STAMP10_STORAGE_KEY, JSON.stringify(study10Stamps));
+          renderStudy10(true);
+        }
+        return;
+      }
+
+      // C. Study 10-Visit Reset Button
+      const reset10 = event.target.closest('#stamp-reset-btn');
+      if (reset10) {
+        study10Stamps = Array(10).fill(false);
+        safeSetStorage(STAMP10_STORAGE_KEY, JSON.stringify(study10Stamps));
+        renderStudy10(false);
+        showToast('تمت إعادة ضبط أختام بطاقة الـ 10 زيارات للتجربة!');
+        return;
+      }
+
+      // D. Mini Interactive Stamp Previews on the other 3 Cards
+      const miniSlot = event.target.closest('.stamp-slot[data-stamp-idx]');
+      if (miniSlot) {
+        const stamped = miniSlot.classList.toggle('is-stamped');
+        miniSlot.setAttribute('aria-pressed', String(stamped));
       }
     });
 
-    renderStamps(false);
+    renderStudy10(false);
   }
 
-  document.querySelectorAll('[data-social]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const name = link.getAttribute('data-social');
-      showToast(`${name} — تواصل معنا للطلب المسبق أو حجز باقتك في حي الحميدية، حمص.`);
-    });
-  });
+  // --------------------------------------------------------------------------
+  // 8. Checkout & Payment Page (payment.html) — SYP Only + Receipt Modal
+  // --------------------------------------------------------------------------
+  const checkoutForm = document.getElementById('checkoutForm');
+  const deliveryAddressWrap = document.getElementById('deliveryAddressWrap');
+  const receiptModal = document.getElementById('receiptModal');
+  const receiptModalClose = document.getElementById('receiptModalClose');
+  const receiptOrderId = document.getElementById('receiptOrderId');
+  const receiptBody = document.getElementById('receiptBody');
+  const receiptStampBanner = document.getElementById('receiptStampBanner');
 
-  // 6b. Copy Arabic Address Button (Location Section)
+  if (checkoutForm) {
+    // Pre-fill registered user info if available
+    const savedUser = getSavedUser();
+    const nameInput = document.getElementById('customerName');
+    const phoneInput = document.getElementById('customerPhone');
+    if (savedUser) {
+      if (nameInput && !nameInput.value) nameInput.value = savedUser.name || '';
+      if (phoneInput && !phoneInput.value) phoneInput.value = savedUser.phone || '';
+    }
+
+    // Highlight selected radio cards
+    const syncRadioCards = (groupName) => {
+      document.querySelectorAll(`input[name="${groupName}"]`).forEach((radio) => {
+        const card = radio.closest('.choice-card');
+        if (card) card.classList.toggle('is-selected', radio.checked);
+      });
+    };
+
+    document.querySelectorAll('input[name="fulfillment"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        syncRadioCards('fulfillment');
+        if (deliveryAddressWrap) {
+          deliveryAddressWrap.hidden = radio.value !== 'delivery';
+        }
+        renderAllCartViews();
+      });
+    });
+
+    document.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+      radio.addEventListener('change', () => syncRadioCards('paymentMethod'));
+    });
+
+    checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast('سلتك فارغة! أضف وجبة من المنيو أو اختر بطاقة زيارات أولاً.');
+        return;
+      }
+
+      const custName = (nameInput?.value || '').trim() || 'ضيف هومي هون';
+      const custPhone = (phoneInput?.value || '').trim() || 'غير محدد';
+      const fulfillmentKey = getSelectedFulfillment();
+      const fulfillmentLabels = {
+        takeaway: 'استلام فوري من المحل (Takeaway — حي الحميدية)',
+        dinein: 'أكل في الصالة (الطابق السفلي — البوفيه)',
+        delivery: 'توصيل في حي الحميدية ومحيطها'
+      };
+      const addressVal = (document.getElementById('deliveryAddress')?.value || '').trim();
+      const paymentVal = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'نقدي (Cash)';
+
+      const { subtotal, hasStampCard } = getCartTotals();
+      const fee = computeDeliveryFee();
+      const grand = subtotal + fee;
+      const orderNo = `HH-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      if (receiptOrderId) receiptOrderId.textContent = `رقم الطلب: #${orderNo}`;
+      if (receiptBody) {
+        const rows = cart
+          .map(
+            (c) =>
+              `<div class="receipt-line"><span>${c.name} × <span class="ltr-num">${c.qty}</span></span><strong class="ltr-num">${formatSYP(c.syp * c.qty)}</strong></div>`
+          )
+          .join('');
+        receiptBody.innerHTML = `
+          <div class="receipt-meta">
+            <div><strong>الاسم:</strong> ${custName}</div>
+            <div><strong>الهاتف:</strong> <span class="ltr-num">${custPhone}</span></div>
+            <div><strong>الاستلام:</strong> ${fulfillmentLabels[fulfillmentKey]}${fulfillmentKey === 'delivery' && addressVal ? ` — ${addressVal}` : ''}</div>
+            <div><strong>طريقة الدفع:</strong> ${paymentVal}</div>
+          </div>
+          <div class="receipt-items">${rows}</div>
+          <div class="receipt-totals">
+            <div class="receipt-line"><span>المجموع الفرعي</span><span class="ltr-num">${formatSYP(subtotal)}</span></div>
+            <div class="receipt-line"><span>التوصيل</span><span class="ltr-num">${fee === 0 ? 'مجاني (0 ل.س)' : formatSYP(fee)}</span></div>
+            <div class="receipt-line receipt-line--grand"><span>الإجمالي النهائي</span><strong class="ltr-num">${formatSYP(grand)}</strong></div>
+          </div>
+        `;
+      }
+
+      if (receiptStampBanner) {
+        receiptStampBanner.hidden = !hasStampCard;
+      }
+
+      if (receiptModal) {
+        receiptModal.classList.add('is-open');
+        receiptModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+      }
+
+      clearCart();
+    });
+
+    const closeReceipt = () => {
+      if (!receiptModal) return;
+      receiptModal.classList.remove('is-open');
+      receiptModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+    };
+    if (receiptModalClose) receiptModalClose.addEventListener('click', closeReceipt);
+    if (receiptModal) {
+      receiptModal.addEventListener('click', (e) => {
+        if (e.target === receiptModal) closeReceipt();
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 9. Registration Page (register.html) — Digital "بطاقة هومي هون"
+  // --------------------------------------------------------------------------
+  const registerForm = document.getElementById('registerForm');
+  if (registerForm) {
+    const regName = document.getElementById('regName');
+    const regPhone = document.getElementById('regPhone');
+    const regRole = document.getElementById('regRole');
+    const regPreferredCard = document.getElementById('regPreferredCard');
+
+    const memberNameDisplay = document.getElementById('memberNameDisplay');
+    const memberRoleDisplay = document.getElementById('memberRoleDisplay');
+    const memberCardPrefDisplay = document.getElementById('memberCardPrefDisplay');
+    const memberIdDisplay = document.getElementById('memberIdDisplay');
+    const memberStatusPill = document.getElementById('memberStatusPill');
+    const welcomePostActions = document.getElementById('welcomePostActions');
+    const welcomeGreetingMsg = document.getElementById('welcomeGreetingMsg');
+    const logoutUserBtn = document.getElementById('logoutUserBtn');
+
+    const renderMemberCard = (user, isRegistered) => {
+      if (memberNameDisplay) memberNameDisplay.textContent = user?.name || 'اسمك سيظهر هنا';
+      if (memberRoleDisplay) memberRoleDisplay.textContent = `${user?.role || 'طالب جامعي'} • حي الحميدية، حمص`;
+      if (memberCardPrefDisplay) memberCardPrefDisplay.textContent = user?.preferredCard || 'بدون بطاقة حالياً';
+      if (memberIdDisplay) memberIdDisplay.textContent = user?.memberId || 'HH-2026-0001';
+      if (memberStatusPill) {
+        memberStatusPill.textContent = isRegistered ? 'بطاقة فعّالة ✓' : 'معاينة البطاقة';
+        memberStatusPill.classList.toggle('is-active', isRegistered);
+      }
+      if (welcomePostActions) welcomePostActions.hidden = !isRegistered;
+      if (welcomeGreetingMsg && isRegistered && user?.name) {
+        welcomeGreetingMsg.textContent = `أهلاً بك يا ${user.name} في هومي هون! تم حفظ بطاقتك الرقمية بنجاح.`;
+      }
+    };
+
+    const existingUser = getSavedUser();
+    if (existingUser) {
+      if (regName) regName.value = existingUser.name || '';
+      if (regPhone) regPhone.value = existingUser.phone || '';
+      if (regRole && existingUser.role) regRole.value = existingUser.role;
+      if (regPreferredCard && existingUser.preferredCard) regPreferredCard.value = existingUser.preferredCard;
+      renderMemberCard(existingUser, true);
+    }
+
+    // Live preview while typing
+    [regName, regRole, regPreferredCard].forEach((input) => {
+      if (!input) return;
+      input.addEventListener('input', () => {
+        renderMemberCard(
+          {
+            name: regName.value.trim(),
+            role: regRole.value,
+            preferredCard: regPreferredCard.value,
+            memberId: existingUser?.memberId || 'HH-2026-0001'
+          },
+          Boolean(getSavedUser())
+        );
+      });
+    });
+
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (regName?.value || '').trim();
+      const phone = (regPhone?.value || '').trim();
+      if (!name) {
+        showToast('يرجى إدخال الاسم الكامل لإصدار بطاقة هومي هون.');
+        regName?.focus();
+        return;
+      }
+
+      const memberId = existingUser?.memberId || `HH-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const userObj = {
+        name,
+        phone,
+        role: regRole?.value || 'طالب جامعي',
+        preferredCard: regPreferredCard?.value || 'بدون بطاقة حالياً',
+        memberId
+      };
+
+      safeSetStorage(USER_STORAGE_KEY, JSON.stringify(userObj));
+      syncUserGreeting();
+      renderMemberCard(userObj, true);
+      showToast(`أهلاً، ${name}! تم إصدار بطاقة هومي هون الرقمية بنجاح 🎉`);
+    });
+
+    if (logoutUserBtn) {
+      logoutUserBtn.addEventListener('click', () => {
+        safeSetStorage(USER_STORAGE_KEY, null);
+        registerForm.reset();
+        syncUserGreeting();
+        renderMemberCard(null, false);
+        showToast('تم تسجيل الخروج — يمكنك تعديل البيانات أو إنشاء بطاقة جديدة.');
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 10. Copy Arabic Address Button & Social Preview Links
+  // --------------------------------------------------------------------------
   const copyAddressBtn = document.getElementById('copyAddressBtn');
   if (copyAddressBtn) {
     copyAddressBtn.addEventListener('click', async () => {
@@ -464,7 +1032,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
           await navigator.clipboard.writeText(address);
           copied = true;
-        } catch {
+        } catch (e) {
           copied = false;
         }
       }
@@ -479,7 +1047,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tempInput.select();
         try {
           copied = document.execCommand('copy');
-        } catch {
+        } catch (e) {
           copied = false;
         }
         document.body.removeChild(tempInput);
@@ -489,7 +1057,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6c. Dynamic Real Scannable QR Code pointing to vote.html
+  document.querySelectorAll('[data-social]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const name = link.getAttribute('data-social');
+      showToast(`${name} — تواصل معنا للطلب المسبق أو حجز بطاقات الزيارات في حي الحميدية، حمص.`);
+    });
+  });
+
+  // --------------------------------------------------------------------------
+  // 11. Dynamic Real Scannable QR Code Pointing to vote.html
+  // --------------------------------------------------------------------------
   const qrImages = document.querySelectorAll('[data-vote-qr]');
   if (qrImages.length > 0) {
     const voteUrl = new URL('vote.html', window.location.href).href;
@@ -506,7 +1084,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 7. Interactive Thursday Voting (Shared State across Pop-up Modal & Dedicated vote.html)
+  // --------------------------------------------------------------------------
+  // 12. Thursday Dish Voting (Shared State Across Pop-up Modal & vote.html)
+  // --------------------------------------------------------------------------
   const voteModal = document.getElementById('voteModal');
   const voteModalClose = document.getElementById('voteModalClose');
   const voteDishesGrid = document.getElementById('voteDishesGrid');
@@ -516,7 +1096,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const confettiLayer = document.getElementById('confettiLayer');
   const floatingVoteBtn = document.getElementById('floatingVoteBtn');
 
-  // Dedicated vote.html elements
   const pageVoteGrid = document.getElementById('pageVoteGrid');
   const pageConfirmVoteBtn = document.getElementById('pageConfirmVoteBtn');
   const pageResetVoteBtn = document.getElementById('pageResetVoteBtn');
@@ -526,37 +1105,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let selectedDishId = null;
 
-  const getSavedVote = () => {
-    try {
-      return localStorage.getItem(VOTE_STORAGE_KEY);
-    } catch {
-      return null;
-    }
-  };
-
-  const setSavedVote = (dishId) => {
-    try {
-      if (dishId) {
-        localStorage.setItem(VOTE_STORAGE_KEY, dishId);
-      } else {
-        localStorage.removeItem(VOTE_STORAGE_KEY);
-      }
-    } catch {
-      // ignore storage errors in private browsing
-    }
-  };
+  const getSavedVote = () => safeGetStorage(VOTE_STORAGE_KEY);
+  const setSavedVote = (dishId) => safeSetStorage(VOTE_STORAGE_KEY, dishId || null);
 
   const launchConfetti = (targetLayer = confettiLayer) => {
     if (!targetLayer) return;
     targetLayer.innerHTML = '';
     const colors = ['#F4C430', '#D64045', '#1B2A4A', '#6FA8DC', '#6BBF8A'];
-    for (let i = 0; i < 34; i += 1) {
+    for (let i = 0; i < 32; i += 1) {
       const piece = document.createElement('span');
       piece.className = 'confetti-piece';
       piece.style.left = `${Math.random() * 96 + 2}%`;
       piece.style.backgroundColor = colors[i % colors.length];
       piece.style.animationDelay = `${(Math.random() * 0.35).toFixed(2)}s`;
-      piece.style.transform = `rotate(${Math.floor(Math.random() * 360)}deg)`;
       targetLayer.appendChild(piece);
     }
     setTimeout(() => {
@@ -577,37 +1138,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const saved = getSavedVote();
     if (!floatingVoteBtn) return;
     if (saved) {
-      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">✅</span><span>تم تصويتك للثلاثاء شاهد النتائج</span>`;
+      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">✅</span><span>تم تصويتك للخميس • شاهد النتائج</span>`;
     } else {
-      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">🗳️</span><span>شو حابب ناكل الثلاثاء؟ صوّت الآن!</span>`;
+      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">🗳️</span><span>شو حابب ناكل الخميس؟ صوّت الآن!</span>`;
     }
   };
 
-  const renderVoteUI = ({
-    gridEl,
-    statusEl,
-    confirmBtnEl,
-    resetBtnEl,
-    totalEl = null,
-    showPriceMeta = false,
-    animateBars = false
-  }) => {
+  const renderVoteUI = ({ gridEl, statusEl, confirmBtnEl, resetBtnEl, totalEl = null, showPriceMeta = false, animateBars = false }) => {
     if (!gridEl) return;
     const savedVote = getSavedVote();
     const hasVoted = Boolean(savedVote);
     const { total, percents, maxPct } = computeVoteStats(savedVote);
 
-    if (totalEl) {
-      totalEl.textContent = `${total} صوتاً حتى الآن`;
-    }
+    if (totalEl) totalEl.textContent = `${total} صوتاً حتى الآن`;
 
     gridEl.innerHTML = VOTE_DISHES.map((dish, idx) => {
       const isSelected = hasVoted ? dish.id === savedVote : dish.id === selectedDishId;
       const pct = percents[idx];
       const isWinner = hasVoted && pct === maxPct;
-      const metaHtml = showPriceMeta && dish.usd
-        ? `<span class="vote-dish-meta"><span class="ltr-num">${formatUSD(dish.usd)}</span> • ${formatSYP(dish.usd)}</span>`
-        : '';
+      const metaHtml = showPriceMeta ? `<span class="vote-dish-meta ltr-num">${formatSYP(dish.syp)}</span>` : '';
 
       return `
         <button
@@ -626,24 +1175,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${metaHtml}
               </span>
             </span>
-            ${hasVoted
-          ? `<span class="vote-pct-badge ltr-num">${pct}%</span>`
-          : `<span class="vote-radio" aria-hidden="true">${isSelected ? '✓' : ''}</span>`
-        }
+            ${
+              hasVoted
+                ? `<span class="vote-pct-badge ltr-num">${pct}%</span>`
+                : `<span class="vote-radio" aria-hidden="true">${isSelected ? '✓' : ''}</span>`
+            }
           </div>
-          ${hasVoted
-          ? `<div class="vote-progress"><div class="vote-progress-fill" data-target-width="${pct}%" style="width: ${animateBars ? '0%' : `${pct}%`};"></div></div>`
-          : ''
-        }
+          ${
+            hasVoted
+              ? `<div class="vote-progress"><div class="vote-progress-fill" data-target-width="${pct}%" style="width: ${animateBars ? '0%' : `${pct}%`};"></div></div>`
+              : ''
+          }
         </button>
       `;
     }).join('');
 
     if (hasVoted) {
       const chosen = VOTE_DISHES.find((d) => d.id === savedVote);
-      if (statusEl) {
-        statusEl.textContent = `يسلمو! تم تسجيل صوتك لـ «${chosen ? chosen.name : ''}» بنجاح 🎉 بنشوفك الثلاثاء!`;
-      }
+      if (statusEl) statusEl.textContent = `يسلمو! تم تسجيل صوتك لـ «${chosen ? chosen.name : ''}» بنجاح 🎉 بنشوفك الخميس!`;
       if (confirmBtnEl) confirmBtnEl.hidden = true;
       if (resetBtnEl) resetBtnEl.hidden = false;
 
@@ -704,7 +1253,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('modal-open');
     try {
       sessionStorage.setItem(AUTO_MODAL_SEEN_KEY, '1');
-    } catch {
+    } catch (e) {
       // ignore
     }
   };
@@ -719,11 +1268,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-open-vote]').forEach((btn) => {
     btn.addEventListener('click', openVoteModal);
   });
-
-  if (voteModalClose) {
-    voteModalClose.addEventListener('click', closeVoteModal);
-  }
-
+  if (voteModalClose) voteModalClose.addEventListener('click', closeVoteModal);
   if (voteModal) {
     voteModal.addEventListener('click', (e) => {
       if (e.target === voteModal) closeVoteModal();
@@ -731,17 +1276,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && voteModal && voteModal.classList.contains('is-open')) {
-      closeVoteModal();
+    if (e.key === 'Escape') {
+      if (voteModal && voteModal.classList.contains('is-open')) closeVoteModal();
+      if (cartDrawer && cartDrawer.classList.contains('is-open')) closeCartDrawer();
     }
   });
 
-  const handleConfirmVote = (confettiTarget) => {
+  const handleConfirmVote = (layer) => {
     if (!selectedDishId) return;
     setSavedVote(selectedDishId);
     renderAllVoteViews(true);
-    launchConfetti(confettiTarget);
-    showToast('يسلمو! تم تسجيل صوتك بنجاح 🎉 بنشوفك الثلاثاء!');
+    launchConfetti(layer);
+    showToast('يسلمو! تم تسجيل صوتك بنجاح 🎉 بنشوفك الخميس!');
   };
 
   const handleResetVote = () => {
@@ -751,47 +1297,37 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast('تمت إعادة التصويت بنجاح — يمكنك الاختيار مجدداً.');
   };
 
-  if (confirmVoteBtn) {
-    confirmVoteBtn.addEventListener('click', () => handleConfirmVote(confettiLayer));
-  }
-  if (resetVoteBtn) {
-    resetVoteBtn.addEventListener('click', handleResetVote);
-  }
+  if (confirmVoteBtn) confirmVoteBtn.addEventListener('click', () => handleConfirmVote(confettiLayer));
+  if (resetVoteBtn) resetVoteBtn.addEventListener('click', handleResetVote);
+  if (pageConfirmVoteBtn) pageConfirmVoteBtn.addEventListener('click', () => handleConfirmVote(pageConfettiLayer));
+  if (pageResetVoteBtn) pageResetVoteBtn.addEventListener('click', handleResetVote);
 
-  if (pageConfirmVoteBtn) {
-    pageConfirmVoteBtn.addEventListener('click', () => handleConfirmVote(pageConfettiLayer));
-  }
-  if (pageResetVoteBtn) {
-    pageResetVoteBtn.addEventListener('click', handleResetVote);
-  }
-
-  // Keep open tabs synced automatically when vote changes in localStorage
   window.addEventListener('storage', (e) => {
-    if (e.key === VOTE_STORAGE_KEY) {
-      renderAllVoteViews(false);
+    if (e.key === VOTE_STORAGE_KEY) renderAllVoteViews(false);
+    if (e.key === CART_STORAGE_KEY) {
+      cart = loadCart();
+      renderAllCartViews();
     }
+    if (e.key === USER_STORAGE_KEY) syncUserGreeting();
   });
 
-  // Initial render for dedicated vote.html & floating badge
+  renderAllCartViews();
   renderAllVoteViews(false);
 
-  // Gentle one-time auto-open 4 seconds after page load (only on pages with modal, never on vote.html)
-  let autoAlreadyShown = false;
+  // Gentle auto-open once on Home page after 4s if not yet voted/dismissed
+  let autoShown = false;
   try {
-    autoAlreadyShown = Boolean(sessionStorage.getItem(AUTO_MODAL_SEEN_KEY));
-  } catch {
-    autoAlreadyShown = false;
+    autoShown = Boolean(sessionStorage.getItem(AUTO_MODAL_SEEN_KEY));
+  } catch (e) {
+    autoShown = false;
   }
-
-  if (voteModal && !document.body.classList.contains('page-vote') && !getSavedVote() && !autoAlreadyShown) {
+  if (document.body.classList.contains('page-home') && voteModal && !getSavedVote() && !autoShown) {
     setTimeout(() => {
-      if (!voteModal.classList.contains('is-open')) {
-        openVoteModal();
-      }
+      if (!voteModal.classList.contains('is-open')) openVoteModal();
     }, 4000);
   }
 
-  // 8. Progressive Scroll Reveal (visible by default for anything already in view)
+  // Progressive Scroll Reveal
   const revealItems = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(

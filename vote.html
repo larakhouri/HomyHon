@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صوّت لطبخة الثلاثاء | هومي هون — Homey Hon</title>
-  <meta name="description"
-    content="شارك بالتصويت الأسبوعي لاختيار طبخة يوم الثلاثاء القادم في مطعم البوفيه هومي هون — حي الحميدية، حمص." />
+  <title>صوّت لطبخة الخميس | هومي هون — Homey Hon</title>
+  <meta name="description" content="شارك بالتصويت الأسبوعي لاختيار طبخة يوم الخميس القادم في البوفيه اليومي هومي هون — حي الحميدية، حمص." />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261225" />
 </head>
-
 <body class="page-vote">
 
-  <!-- ====================================================================
-       Shared Sticky Arabic RTL Navigation Bar
-       ==================================================================== -->
   <header class="navbar" id="navbar">
     <div class="container navbar-inner">
-      <a href="index.html#hero" class="brand" aria-label="هومي هون — الصفحة الرئيسية">
+      <a href="index.html" class="brand" aria-label="هومي هون — الصفحة الرئيسية">
         <img src="assets/images/logo.svg" alt="شعار هومي هون" class="brand-logo" width="44" height="44" />
         <span class="brand-text">
           <span class="brand-ar">هومي هون</span>
@@ -32,22 +24,26 @@
       </a>
 
       <nav class="nav-links" aria-label="التنقل الرئيسي">
-        <a href="index.html#rect-about" class="nav-link"><span class="nav-num">01</span> لمحة عنّا</a>
-        <a href="index.html#rect-logistics" class="nav-link"><span class="nav-num">02</span> الدفع والتوصيل</a>
-        <a href="index.html#rect-menu" class="nav-link"><span class="nav-num">03</span> المنيو اليومي</a>
-        <a href="index.html#rect-packages" class="nav-link"><span class="nav-num">04</span> الباقات والحجز</a>
-        <a href="index.html#location" class="nav-link">الموقع</a>
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="menu.html" class="nav-link">المنيو اليومي</a>
+        <a href="packages.html" class="nav-link">بطاقات الزيارات</a>
+        <a href="payment.html" class="nav-link">الدفع والطلب</a>
+        <a href="register.html" class="nav-link" data-nav-register>التسجيل</a>
       </nav>
 
       <div class="nav-actions">
+        <a href="register.html" class="nav-user-pill" data-user-greeting hidden></a>
+        <button type="button" class="nav-cart-btn" data-open-cart aria-label="افتح سلة الطلبات">
+          <span aria-hidden="true">🛒</span>
+          <span>السلة</span>
+          <span class="nav-cart-badge ltr-num" data-cart-count>0</span>
+        </button>
         <a href="vote.html" class="btn btn-yellow btn-sm" aria-current="page">
           <span aria-hidden="true">🗳️</span>
-          <span>تصويت الثلاثاء</span>
+          <span>تصويت الخميس</span>
         </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="فتح القائمة" aria-expanded="false"
-          aria-controls="mobileMenu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round">
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7" />
             <line x1="4" y1="12" x2="20" y2="12" />
             <line x1="4" y1="17" x2="20" y2="17" />
@@ -58,36 +54,30 @@
 
     <div class="mobile-menu" id="mobileMenu" aria-label="قائمة الجوال">
       <div class="mobile-menu-links">
-        <a href="index.html#rect-about" class="nav-link">01 • لمحة عن «هومي هون» وشغلنا</a>
-        <a href="index.html#rect-logistics" class="nav-link">02 • طرق الدفع، الطلب، والتوصيل</a>
-        <a href="index.html#rect-menu" class="nav-link">03 • المنيو اليومي بالدولار والليرة</a>
-        <a href="index.html#rect-packages" class="nav-link">04 • الباقات الشهرية وطرق الحجز</a>
-        <a href="index.html#location" class="nav-link">الموقع في حي الحميدية</a>
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="menu.html" class="nav-link">المنيو اليومي</a>
+        <a href="packages.html" class="nav-link">بطاقات الزيارات</a>
+        <a href="payment.html" class="nav-link">الدفع والطلب</a>
+        <a href="register.html" class="nav-link">التسجيل</a>
       </div>
-      <a href="index.html#rect-menu" class="btn btn-yellow" style="width: 100%;">تصفح المنيو اليومي ←</a>
+      <a href="menu.html" class="btn btn-yellow" style="width: 100%;">تصفح المنيو اليومي ←</a>
     </div>
   </header>
 
   <main>
-    <!-- ====================================================================
-         Vote Page Hero Header (Navy #1B2A4A)
-         ==================================================================== -->
     <section class="vote-hero">
       <div class="container vote-hero-inner">
         <span class="hero-badge">
           <span class="hero-badge-dot" aria-hidden="true"></span>
-          <span>تصويت طبخة الثلاثاء الأسبوعي • هومي هون</span>
+          <span>تصويت طبخة الخميس الأسبوعي • هومي هون</span>
         </span>
-        <h1 class="vote-hero-title">صوّت لطبخة يوم الثلاثاء القادم! 🍲</h1>
+        <h1 class="vote-hero-title">صوّت لطبخة يوم الخميس القادم! 🍲</h1>
         <p class="vote-hero-subtitle">
-          صوتك بيحدد شو رح نطبخ يوم الثلاثاء — اختار طبختك المفضلة وساعدنا نمنع هدر الطعام.
+          صوتك بيحدد شو رح نطبخ يوم الخميس في البوفيه — اختار طبختك المفضلة وساعدنا نمنع هدر الطعام.
         </p>
       </div>
     </section>
 
-    <!-- ====================================================================
-         Mobile-First Dedicated Voting Card (Synced with localStorage)
-         ==================================================================== -->
     <section class="vote-page-section">
       <div class="container">
         <div class="vote-page-card" id="pageVoteCard">
@@ -96,14 +86,12 @@
           <div class="vote-page-card-head">
             <div>
               <span class="rect-kicker">اختر طبختك المفضّلة من القائمة التالية</span>
-              <h2 class="vote-page-card-title">الأطباق المرشّحة ليوم الثلاثاء</h2>
+              <h2 class="vote-page-card-title">الأطباق المرشّحة ليوم الخميس</h2>
             </div>
             <span class="vote-total-pill" id="pageVoteTotal">111 صوتاً حتى الآن</span>
           </div>
 
-          <div class="vote-page-grid" id="pageVoteGrid" role="radiogroup" aria-label="خيارات طبخة الثلاثاء">
-            <!-- Populated & synced dynamically via script.js -->
-          </div>
+          <div class="vote-page-grid" id="pageVoteGrid" role="radiogroup" aria-label="خيارات طبخة الخميس"></div>
 
           <div class="vote-page-status" id="pageVoteStatus" aria-live="polite"></div>
 
@@ -113,7 +101,7 @@
             </button>
 
             <div class="vote-page-nav-row">
-              <a href="index.html#rect-menu" class="btn btn-navy">
+              <a href="menu.html" class="btn btn-navy">
                 <span>تصفح المنيو اليومي ←</span>
               </a>
               <a href="index.html" class="btn btn-outline-navy">
@@ -127,7 +115,6 @@
           </div>
         </div>
 
-        <!-- Zero-Waste Mission Mini Note -->
         <div class="vote-info-strip">
           <div class="vote-info-item">
             <span class="vote-info-emoji" aria-hidden="true">🌱</span>
@@ -140,7 +127,7 @@
             <span class="vote-info-emoji" aria-hidden="true">⏰</span>
             <div>
               <strong>إغلاق التصويت الأسبوعي</strong>
-              <p>يُعتمد الطبق الفائز مساء كل أربعاء ويُقدّم ساخناً طوال يوم الثلاثاء في البوفيه.</p>
+              <p>يُعتمد الطبق الفائز مساء كل أربعاء ويُقدّم ساخناً طوال يوم الخميس في البوفيه.</p>
             </div>
           </div>
           <div class="vote-info-item">
@@ -155,14 +142,11 @@
     </section>
   </main>
 
-  <!-- ====================================================================
-       Shared Footer (Deep Navy #1B2A4A)
-       ==================================================================== -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="index.html#hero" class="brand">
+          <a href="index.html" class="brand">
             <img src="assets/images/logo.svg" alt="شعار هومي هون" class="brand-logo" width="44" height="44" />
             <span class="brand-text">
               <span class="brand-ar">هومي هون</span>
@@ -171,59 +155,31 @@
           </a>
           <p class="footer-slogan">«إحساس البيت، أكل البوفيه، وهدوء المكتبة»</p>
           <p class="footer-desc">
-            <a href="https://www.google.com/maps/search/?api=1&query=34.7288,36.7195" target="_blank"
-              rel="noopener noreferrer" class="footer-address-link">
+            <a href="https://www.google.com/maps/search/?api=1&query=34.7288,36.7195" target="_blank" rel="noopener noreferrer" class="footer-address-link">
               <span aria-hidden="true">📍</span>
               <span>حمص — حي الحميدية (بين شارع الحميدية الرئيسي وكنيسة أم الزنار) — موقع مقترح ↗</span>
             </a>
             <span class="footer-tagline">طعام صحي، طاقة مستمرة، وتركيز بلا انقطاع.</span>
           </p>
-
-          <div class="social-row" aria-label="حسابات التواصل الاجتماعي">
-            <a href="index.html#location" class="social-btn" aria-label="واتساب هومي هون" data-social="واتساب هومي هون">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path
-                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-              </svg>
-            </a>
-            <a href="index.html#location" class="social-btn" aria-label="إنستغرام هومي هون"
-              data-social="إنستغرام هومي هون">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-            </a>
-            <a href="index.html#location" class="social-btn" aria-label="فيسبوك هومي هون" data-social="فيسبوك هومي هون">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-              </svg>
-            </a>
-          </div>
         </div>
 
         <div>
-          <h4 class="footer-heading">أقسام الموقع</h4>
+          <h4 class="footer-heading">صفحات الموقع</h4>
           <nav class="footer-links" aria-label="روابط سريعة">
-            <a href="index.html#rect-about">01 • لمحة عن «هومي هون» وشغلنا</a>
-            <a href="index.html#rect-logistics">02 • طرق الدفع، الطلب، والتوصيل</a>
-            <a href="index.html#rect-menu">03 • المنيو اليومي (دولار + ل.س)</a>
-            <a href="index.html#rect-packages">04 • الباقات الشهرية وطرق الحجز</a>
-            <a href="index.html#location">الموقع في حي الحميدية</a>
+            <a href="index.html">الرئيسية</a>
+            <a href="menu.html">المنيو اليومي (بالليرة السورية)</a>
+            <a href="packages.html">بطاقات الزيارات (5 و10 زيارات)</a>
+            <a href="payment.html">الدفع وإتمام الطلب</a>
+            <a href="register.html">التسجيل وبطاقة هومي هون</a>
           </nav>
         </div>
 
         <div>
           <h4 class="footer-heading">شارك رابط التصويت</h4>
-          <a href="vote.html" class="qr-card qr-card--link" title="امسح الكود أو اضغط هنا للتصويت لطبخة الثلاثاء">
+          <a href="vote.html" class="qr-card qr-card--link" title="امسح الكود أو اضغط هنا للتصويت لطبخة الخميس">
             <div class="qr-code-box">
-              <img class="qr-live-img" data-vote-qr alt="رمز QR لصفحة تصويت طبخة الثلاثاء في هومي هون" width="84"
-                height="84" />
-              <svg class="qr-fallback-svg" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true">
+              <img class="qr-live-img" data-vote-qr alt="رمز QR لصفحة تصويت طبخة الخميس في هومي هون" width="84" height="84" />
+              <svg class="qr-fallback-svg" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <rect width="72" height="72" fill="#FFFFFF" />
                 <rect x="4" y="4" width="20" height="20" rx="2" fill="#1B2A4A" />
                 <rect x="8" y="8" width="12" height="12" rx="1" fill="#FFFFFF" />
@@ -259,7 +215,7 @@
               </svg>
             </div>
             <div class="qr-card-text">
-              <strong>امسح الكود أو اضغط هنا للتصويت لطبخة الثلاثاء ↗</strong>
+              <strong>امسح الكود أو اضغط هنا للتصويت لطبخة الخميس ↗</strong>
               <span>يمكّنك من فتح هذه الصفحة مباشرة من كاميرا أي هاتف.</span>
             </div>
           </a>
@@ -273,10 +229,27 @@
     </div>
   </footer>
 
-  <!-- Toast Notification -->
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 id="cartDrawerTitle">🛒 سلة الطلبات</h3>
+        <button type="button" class="drawer-close" id="cartDrawerClose" aria-label="إغلاق السلة">×</button>
+      </div>
+      <div class="drawer-body" id="cartDrawerItems"></div>
+      <div class="drawer-foot">
+        <div class="drawer-total-row">
+          <span>الإجمالي</span>
+          <strong id="cartDrawerTotal" class="ltr-num">0 ل.س</strong>
+        </div>
+        <a href="payment.html" class="btn btn-yellow" style="width: 100%;">إتمام الطلب والدفع ←</a>
+        <button type="button" class="modal-reset-link" id="cartDrawerClear" hidden>إفراغ السلة</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261225"></script>
 </body>
-
 </html>

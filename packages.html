@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بطاقات الزيارات (5 و10 زيارات) | هومي هون — Homey Hon</title>
+  <meta name="description" content="بطاقات الأختام مسبقة الدفع في هومي هون بالليرة السورية — 5 و10 زيارات للبوفيه اليومي والطابق العلوي للدراسة والعمل، صالحة لمدة 60 يوماً دون التزام شهري." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261225" />
+</head>
+<body class="page-packages">
+
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand" aria-label="هومي هون — الصفحة الرئيسية">
+        <img src="assets/images/logo.svg" alt="شعار هومي هون" class="brand-logo" width="44" height="44" />
+        <span class="brand-text">
+          <span class="brand-ar">هومي هون</span>
+          <span class="brand-en">HOMEY HON</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="menu.html" class="nav-link">المنيو اليومي</a>
+        <a href="packages.html" class="nav-link is-active" aria-current="page">بطاقات الزيارات</a>
+        <a href="payment.html" class="nav-link">الدفع والطلب</a>
+        <a href="register.html" class="nav-link" data-nav-register>التسجيل</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="register.html" class="nav-user-pill" data-user-greeting hidden></a>
+        <button type="button" class="nav-cart-btn" data-open-cart aria-label="افتح سلة الطلبات">
+          <span aria-hidden="true">🛒</span>
+          <span>السلة</span>
+          <span class="nav-cart-badge ltr-num" data-cart-count>0</span>
+        </button>
+        <button type="button" class="btn btn-yellow btn-sm" data-open-vote>
+          <span aria-hidden="true">🗳️</span>
+          <span>صوّت لطبخة الخميس</span>
+        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-label="قائمة الجوال">
+      <div class="mobile-menu-links">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="menu.html" class="nav-link">المنيو اليومي</a>
+        <a href="packages.html" class="nav-link is-active">بطاقات الزيارات</a>
+        <a href="payment.html" class="nav-link">الدفع والطلب</a>
+        <a href="register.html" class="nav-link">التسجيل</a>
+        <a href="vote.html" class="nav-link">تصويت طبخة الخميس</a>
+      </div>
+      <button type="button" class="btn btn-yellow" style="width: 100%;" data-open-vote>
+        <span aria-hidden="true">🗳️</span>
+        <span>صوّت لطبخة الخميس</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="subpage-hero">
+      <div class="container subpage-hero-inner">
+        <span class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>بدون التزام شهري! بطاقات أختام مرنة صالحة لمدة 60 يوماً دون اشتراط أيام متتالية</span>
+        </span>
+        <h1 class="subpage-hero-title">بطاقات الزيارات مسبقة الدفع</h1>
+        <p class="subpage-hero-subtitle">
+          ادفع فقط مقابل الأيام التي تأتي فيها فعلياً — اختر بطاقة 5 أو 10 زيارات للطابق السفلي (البوفيه) أو الطابق العلوي (الدراسة والعمل)، واستلم بطاقة الأختام الورقية من الكاشير في حي الحميدية.
+        </p>
+      </div>
+    </section>
+
+    <section class="section packages-page-section">
+      <div class="container" id="prepaid-cards-root">
+
+        <!-- ================================================================
+             GROUP 1: بطاقات الطابق السفلي — البوفيه (5 و10 وجبات)
+             ================================================================ -->
+        <div class="card-group-block">
+          <div class="card-group-head card-group-head--buffet">
+            <div>
+              <span class="group-floor-pill group-floor-pill--buffet">الطابق السفلي • البوفيه اليومي</span>
+              <h2>بطاقات الطابق السفلي — البوفيه</h2>
+            </div>
+            <p>وجبات منزلية ساخنة مع إضافة جانبية واستلام فوري بلا انتظار — صالحة لمدة 60 يوماً.</p>
+          </div>
+
+          <div class="prepaid-grid">
+            <!-- Card 1: Buffet 5 Meals -->
+            <article class="prepaid-card prepaid-card--buffet" data-stamp-demo-card="buffet-5" data-stamp-total="5">
+              <div class="prepaid-top">
+                <span class="pkg-badge pkg-badge--stamp">وفر 12% • مرنة لـ 60 يوماً</span>
+                <h3>بطاقة البوفيه — 5 وجبات</h3>
+                <div class="prepaid-price">
+                  <strong class="ltr-num">101,250 ل.س</strong>
+                  <span>20,250 ل.س / وجبة — وفر 12%</span>
+                </div>
+              </div>
+
+              <!-- Visual Interactive Stamp Preview (5 Slots) -->
+              <div class="mini-stamp-box">
+                <div class="mini-stamp-label">
+                  <span>معاينة الأختام (اضغط للتجربة):</span>
+                  <span class="mini-stamp-split">3 توفير/وسط + 2 بروتين</span>
+                </div>
+                <div class="mini-stamp-grid mini-stamp-grid--5">
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="1" aria-pressed="false">
+                    <span class="stamp-num">توفير</span>
+                    <span class="stamp-ink">✓</span>
+                  </button>
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="2" aria-pressed="false">
+                    <span class="stamp-num">توفير</span>
+                    <span class="stamp-ink">✓</span>
+                  </button>
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="3" aria-pressed="false">
+                    <span class="stamp-num">وسط</span>
+                    <span class="stamp-ink">✓</span>
+                  </button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--protein" data-stamp-idx="4" aria-pressed="false">
+                    <span class="stamp-num">بروتين</span>
+                    <span class="stamp-ink">✓</span>
+                  </button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--protein" data-stamp-idx="5" aria-pressed="false">
+                    <span class="stamp-num">بروتين</span>
+                    <span class="stamp-ink">✓</span>
+                  </button>
+                </div>
+              </div>
+
+              <ul class="pkg-list">
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span><strong>5 وجبات كاملة</strong> (3 توفير/وسط + 2 بروتين) مع إضافة جانبية</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>استلام فوري (Takeaway) أو أكل في الصالة دون انتظار</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>صلاحية مرنة لمدة <strong>60 يوماً</strong> دون اشتراط أيام متتالية</span></li>
+              </ul>
+
+              <button type="button" class="btn btn-navy prepaid-cta" data-select-card="card-buffet-5">
+                اختر البطاقة وانتقل للدفع ←
+              </button>
+            </article>
+
+            <!-- Card 2: Buffet 10 Meals -->
+            <article class="prepaid-card prepaid-card--buffet-best" data-stamp-demo-card="buffet-10" data-stamp-total="10">
+              <div class="prepaid-top">
+                <span class="pkg-badge pkg-badge--red">الأوفر للوجبات • وفر 16%</span>
+                <h3>بطاقة البوفيه — 10 وجبات</h3>
+                <div class="prepaid-price">
+                  <strong class="ltr-num">195,000 ل.س</strong>
+                  <span>19,500 ل.س / وجبة — وفر 16%</span>
+                </div>
+              </div>
+
+              <!-- Visual Interactive Stamp Preview (10 Slots) -->
+              <div class="mini-stamp-box">
+                <div class="mini-stamp-label">
+                  <span>معاينة الأختام (اضغط للتجربة):</span>
+                  <span class="mini-stamp-split">5 توفير/وسط + 5 بروتين</span>
+                </div>
+                <div class="mini-stamp-grid mini-stamp-grid--10">
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="1" aria-pressed="false"><span class="stamp-num">توفير</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="2" aria-pressed="false"><span class="stamp-num">توفير</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="3" aria-pressed="false"><span class="stamp-num">توفير</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="4" aria-pressed="false"><span class="stamp-num">وسط</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="5" aria-pressed="false"><span class="stamp-num">وسط</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--protein" data-stamp-idx="6" aria-pressed="false"><span class="stamp-num">بروتين</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--protein" data-stamp-idx="7" aria-pressed="false"><span class="stamp-num">بروتين</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--protein" data-stamp-idx="8" aria-pressed="false"><span class="stamp-num">بروتين</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--protein" data-stamp-idx="9" aria-pressed="false"><span class="stamp-num">بروتين</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--protein" data-stamp-idx="10" aria-pressed="false"><span class="stamp-num">بروتين</span><span class="stamp-ink">✓</span></button>
+                </div>
+              </div>
+
+              <ul class="pkg-list">
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span><strong>10 وجبات كاملة</strong> (5 توفير/وسط + 5 بروتين) مع إضافة جانبية</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>استلام فوري دون انتظار وبأوفر سعر للوجبة (<span class="ltr-num">19,500 ل.س</span>)</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>صلاحية مرنة لمدة <strong>60 يوماً</strong> دون اشتراط أيام متتالية</span></li>
+              </ul>
+
+              <button type="button" class="btn btn-navy prepaid-cta" data-select-card="card-buffet-10">
+                اختر البطاقة وانتقل للدفع ←
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             GROUP 2: بطاقات الطابق العلوي — الدراسة والعمل (5 و10 زيارات)
+             ================================================================ -->
+        <div class="card-group-block">
+          <div class="card-group-head card-group-head--study">
+            <div>
+              <span class="group-floor-pill group-floor-pill--study">الطابق العلوي • Study Café والعمل عن بُعد</span>
+              <h2>بطاقات الطابق العلوي — الدراسة والعمل</h2>
+            </div>
+            <p>زيارات مرنة غير متتالية ليوم كامل مع كهرباء وإنترنت 24/7 ومشروب ساخن مجاني في كل زيارة.</p>
+          </div>
+
+          <div class="prepaid-grid">
+            <!-- Card 3: Study 5 Visits -->
+            <article class="prepaid-card prepaid-card--study" data-stamp-demo-card="study-5" data-stamp-total="5">
+              <div class="prepaid-top">
+                <span class="pkg-badge pkg-badge--sky">وفر 20% عن التذكرة اليومية</span>
+                <h3>بطاقة الدراسة — 5 زيارات</h3>
+                <div class="prepaid-price">
+                  <strong class="ltr-num">120,000 ل.س</strong>
+                  <span>24,000 ل.س / زيارة — وفر 20%</span>
+                </div>
+              </div>
+
+              <!-- Visual Interactive Stamp Preview (5 Circles) -->
+              <div class="mini-stamp-box">
+                <div class="mini-stamp-label">
+                  <span>معاينة الأختام (اضغط للتجربة):</span>
+                  <span class="mini-stamp-split">5 زيارات يوم كامل</span>
+                </div>
+                <div class="mini-stamp-grid mini-stamp-grid--5">
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="1" aria-pressed="false"><span class="stamp-num ltr-num">1</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="2" aria-pressed="false"><span class="stamp-num ltr-num">2</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="3" aria-pressed="false"><span class="stamp-num ltr-num">3</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="4" aria-pressed="false"><span class="stamp-num ltr-num">4</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini" data-stamp-idx="5" aria-pressed="false"><span class="stamp-num ltr-num">5</span><span class="stamp-ink">✓</span></button>
+                </div>
+              </div>
+
+              <ul class="pkg-list">
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span><strong>5 زيارات غير متتالية</strong> ليوم كامل في الطابق العلوي الهادئ</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span><strong>مشروب ساخن مجاني</strong> في كل زيارة</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>خصم <span class="ltr-num">10%</span> على وجبات البوفيه + صلاحية <strong>60 يوماً</strong></span></li>
+              </ul>
+
+              <button type="button" class="btn btn-navy prepaid-cta" data-select-card="card-study-5">
+                اختر البطاقة وانتقل للدفع ←
+              </button>
+            </article>
+
+            <!-- Card 4: Study & Work 10 Visits (Highlighted Navy + Yellow + Free Meal at Stamp 10) -->
+            <article class="prepaid-card prepaid-card--study-pro" id="student-stamp-card" data-stamp-demo-card="study-10" data-stamp-total="10">
+              <div class="confetti-layer" id="stampConfettiLayer" aria-hidden="true"></div>
+              <div class="prepaid-top">
+                <span class="pkg-badge pkg-badge--yellow">★ الأكثر توفيراً • وجبة مجانية</span>
+                <h3>بطاقة الدراسة والعمل — 10 زيارات ★</h3>
+                <div class="prepaid-price">
+                  <strong class="ltr-num">225,000 ل.س</strong>
+                  <span>22,500 ل.س / زيارة — وفر 29%</span>
+                </div>
+              </div>
+
+              <!-- Interactive 10 Stamp Circles with Circle #10 Highlighted as Free Meal -->
+              <div class="mini-stamp-box mini-stamp-box--dark">
+                <div class="mini-stamp-label">
+                  <span>جرّب ختم الـ 10 زيارات (الختم 10 = وجبة مجانية):</span>
+                  <button type="button" id="stamp-reset-btn" class="stamp-mini-reset">إعادة الأختام</button>
+                </div>
+                <div class="mini-stamp-grid mini-stamp-grid--10">
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--dark" data-stamp-index="1" aria-pressed="false"><span class="stamp-num ltr-num">1</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--dark" data-stamp-index="2" aria-pressed="false"><span class="stamp-num ltr-num">2</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--dark" data-stamp-index="3" aria-pressed="false"><span class="stamp-num ltr-num">3</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--dark" data-stamp-index="4" aria-pressed="false"><span class="stamp-num ltr-num">4</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--dark" data-stamp-index="5" aria-pressed="false"><span class="stamp-num ltr-num">5</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--dark" data-stamp-index="6" aria-pressed="false"><span class="stamp-num ltr-num">6</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--dark" data-stamp-index="7" aria-pressed="false"><span class="stamp-num ltr-num">7</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--dark" data-stamp-index="8" aria-pressed="false"><span class="stamp-num ltr-num">8</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--dark" data-stamp-index="9" aria-pressed="false"><span class="stamp-num ltr-num">9</span><span class="stamp-ink">✓</span></button>
+                  <button type="button" class="stamp-slot stamp-slot--mini stamp-slot--reward10" id="stamp-reward-slot" data-stamp-index="10" aria-pressed="false" title="الختم العاشر: وجبة بوفيه مجانية">
+                    <span class="stamp-num">🎁<br/>وجبة</span>
+                    <span class="stamp-ink">🎁✓</span>
+                  </button>
+                </div>
+                <p id="stamp-status-text" class="stamp-dark-status" aria-live="polite">متبقي 10 زيارات على الوجبة المجانية من البوفيه</p>
+              </div>
+
+              <ul class="pkg-list">
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span><strong>10 زيارات غير متتالية</strong> + مشروب ساخن مجاني في كل زيارة</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span>أولوية إنترنت <strong>(VLAN)</strong> + خزانة شخصية <strong>(Locker)</strong> + خصم <span class="ltr-num">15%</span> على البوفيه</span></li>
+                <li><span class="pkg-check" aria-hidden="true">✓</span><span><strong>🎁 وجبة بوفيه مجانية عند الختم العاشر</strong> + صلاحية <strong>60 يوماً</strong></span></li>
+              </ul>
+
+              <button type="button" class="btn btn-yellow prepaid-cta" data-select-card="card-study-10">
+                اختر البطاقة وانتقل للدفع ←
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <!-- How to Get Your Stamp Card -->
+        <div class="booking-strip">
+          <div class="booking-strip-head">
+            <h3>كيف تحصل على بطاقة الأختام الخاصة بك؟</h3>
+            <span>3 خطوات بسيطة وتبدأ فوراً</span>
+          </div>
+          <div class="booking-steps">
+            <div class="book-step">
+              <span class="book-step-num">1</span>
+              <div>
+                <strong>اختر البطاقة المناسبة</strong>
+                <p>بطاقة البوفيه (5 أو 10 وجبات) أو بطاقة الدراسة والعمل (5 أو 10 زيارات).</p>
+              </div>
+            </div>
+            <div class="book-step">
+              <span class="book-step-num">2</span>
+              <div>
+                <strong>أكّد طلبك بالليرة السورية</strong>
+                <p>اختر الدفع <strong>نقداً، سيريتل كاش، MTN كاش، أو QR Code</strong> في صفحة الدفع.</p>
+              </div>
+            </div>
+            <div class="book-step">
+              <span class="book-step-num">3</span>
+              <div>
+                <strong>استلم بطاقتك من الكاشير</strong>
+                <p>استلم <strong>بطاقة الأختام الورقية</strong> من الكاشير في حي الحميدية (صالحة لمدة 60 يوماً).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="assets/images/logo.svg" alt="شعار هومي هون" class="brand-logo" width="44" height="44" />
+            <span class="brand-text">
+              <span class="brand-ar">هومي هون</span>
+              <span class="brand-en">HOMEY HON</span>
+            </span>
+          </a>
+          <p class="footer-slogan">«إحساس البيت، أكل البوفيه، وهدوء المكتبة»</p>
+          <p class="footer-desc">
+            <a href="https://www.google.com/maps/search/?api=1&query=34.7288,36.7195" target="_blank" rel="noopener noreferrer" class="footer-address-link">
+              <span aria-hidden="true">📍</span>
+              <span>حمص — حي الحميدية (بين شارع الحميدية الرئيسي وكنيسة أم الزنار) — موقع مقترح ↗</span>
+            </a>
+            <span class="footer-tagline">طعام صحي، طاقة مستمرة، وتركيز بلا انقطاع.</span>
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">صفحات الموقع</h4>
+          <nav class="footer-links" aria-label="روابط سريعة">
+            <a href="index.html">الرئيسية</a>
+            <a href="menu.html">المنيو اليومي (بالليرة السورية)</a>
+            <a href="packages.html">بطاقات الزيارات (5 و10 زيارات)</a>
+            <a href="payment.html">الدفع وإتمام الطلب</a>
+            <a href="register.html">التسجيل وبطاقة هومي هون</a>
+            <a href="vote.html">تصويت طبخة الخميس</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">تصويت طبخة الخميس</h4>
+          <a href="vote.html" class="qr-card qr-card--link" title="امسح الكود أو اضغط هنا للتصويت لطبخة الخميس">
+            <div class="qr-code-box">
+              <img class="qr-live-img" data-vote-qr alt="رمز QR لصفحة تصويت طبخة الخميس" width="84" height="84" />
+              <svg class="qr-fallback-svg" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="72" height="72" fill="#FFFFFF" />
+                <rect x="4" y="4" width="20" height="20" rx="2" fill="#1B2A4A" />
+                <rect x="8" y="8" width="12" height="12" rx="1" fill="#FFFFFF" />
+                <rect x="11" y="11" width="6" height="6" fill="#1B2A4A" />
+                <rect x="48" y="4" width="20" height="20" rx="2" fill="#1B2A4A" />
+                <rect x="52" y="8" width="12" height="12" rx="1" fill="#FFFFFF" />
+                <rect x="55" y="11" width="6" height="6" fill="#1B2A4A" />
+                <rect x="4" y="48" width="20" height="20" rx="2" fill="#1B2A4A" />
+                <rect x="8" y="52" width="12" height="12" rx="1" fill="#FFFFFF" />
+                <rect x="11" y="55" width="6" height="6" fill="#1B2A4A" />
+                <rect x="30" y="30" width="12" height="12" rx="3" fill="#F4C430" />
+                <circle cx="36" cy="36" r="3" fill="#1B2A4A" />
+              </svg>
+            </div>
+            <div class="qr-card-text">
+              <strong>امسح الكود أو اضغط هنا للتصويت لطبخة الخميس ↗</strong>
+              <span>يمسح بكاميرا الهاتف أو يُضغط مباشرة لفتح صفحة التصويت.</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span class="ltr-num">2026</span> هومي هون (Homey Hon) — حي الحميدية، حمص، سوريا.</span>
+        <span>يومياً <span class="ltr-num">8:00</span> ص – <span class="ltr-num">11:00</span> م</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Vote Button + Modal + Cart Drawer -->
+  <button type="button" class="floating-vote-btn" id="floatingVoteBtn" data-open-vote aria-label="افتح نافذة التصويت لطبخة الخميس">
+    <span class="floating-vote-icon" aria-hidden="true">🗳️</span>
+    <span>شو حابب ناكل الخميس؟ صوّت الآن!</span>
+  </button>
+
+  <div class="modal-backdrop" id="voteModal" role="dialog" aria-modal="true" aria-labelledby="voteModalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+      <button type="button" class="modal-close" id="voteModalClose" aria-label="إغلاق نافذة التصويت">×</button>
+      <div class="modal-head">
+        <span class="modal-badge">تصويت أسبوعي تفاعلي • حي الحميدية</span>
+        <h3 class="modal-title" id="voteModalTitle">صوّت لطبخة يوم الخميس في هومي هون! 🍲</h3>
+        <p class="modal-subtitle">صوتك بيحدد شو رح نطبخ الخميس الجاي — اختار طبختك المفضلة:</p>
+      </div>
+      <div class="vote-dishes-grid" id="voteDishesGrid"></div>
+      <div class="modal-status" id="voteModalStatus" aria-live="polite"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-yellow modal-submit" id="confirmVoteBtn" disabled>
+          <span>تأكيد التصويت</span>
+        </button>
+        <div class="modal-footer-links">
+          <a href="vote.html" class="modal-fullpage-link">فتح صفحة التصويت الكاملة ←</a>
+          <button type="button" class="modal-reset-link" id="resetVoteBtn" hidden>إعادة التصويت (للعرض التجريبي)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 id="cartDrawerTitle">🛒 سلة الطلبات</h3>
+        <button type="button" class="drawer-close" id="cartDrawerClose" aria-label="إغلاق السلة">×</button>
+      </div>
+      <div class="drawer-body" id="cartDrawerItems"></div>
+      <div class="drawer-foot">
+        <div class="drawer-total-row">
+          <span>الإجمالي</span>
+          <strong id="cartDrawerTotal" class="ltr-num">0 ل.س</strong>
+        </div>
+        <a href="payment.html" class="btn btn-yellow" style="width: 100%;">إتمام الطلب والدفع ←</a>
+        <button type="button" class="modal-reset-link" id="cartDrawerClear" hidden>إفراغ السلة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js?v=20261225"></script>
+</body>
+</html>
