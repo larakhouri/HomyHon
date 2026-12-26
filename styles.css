@@ -1267,13 +1267,13 @@ ul {
   box-shadow: var(--shadow-sm);
 }
 
-.day-tab--thursday {
+.day-tab--vote {
   background: rgba(214, 64, 69, 0.08);
   border-color: rgba(214, 64, 69, 0.3);
   color: var(--red-dark);
 }
 
-.day-tab--thursday.is-active {
+.day-tab--vote.is-active {
   background: linear-gradient(135deg, var(--red), #B83136);
   color: #FFFFFF;
   border-color: var(--red);
@@ -1406,7 +1406,7 @@ ul {
   color: var(--navy);
 }
 
-.thursday-cta-bar {
+.vote-day-cta-bar {
   margin-top: 1.15rem;
   background: var(--navy);
   color: var(--cream);
@@ -1419,7 +1419,7 @@ ul {
   gap: 1rem;
 }
 
-.thursday-cta-bar p {
+.vote-day-cta-bar p {
   font-size: 0.94rem;
   color: rgba(247, 244, 239, 0.9);
 }
@@ -1695,7 +1695,7 @@ ul {
 
 .study-pass-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.9rem;
 }
 
@@ -1769,6 +1769,9 @@ ul {
   }
   .cafe-drink-card--special {
     grid-column: span 2;
+  }
+  .study-pass-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
