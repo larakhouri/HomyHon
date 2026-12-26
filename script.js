@@ -1,21 +1,21 @@
 /* ==========================================================================
    Homey Hon (هومي هون) — Unified Multi-Page Prototype Script (SYP Only)
-   - Strictly Syrian Pounds (ل.س) across all items, cards, cart & receipts
+   - Strictly new Syrian Pounds (ل.س, redenominated — two zeros removed) across all items, cards, cart & receipts
    - Daily Rotating Buffet Menu (19 Dishes) + Add-ons + Study Café Drinks
    - 4 Prepaid Stamp Cards (5 & 10 Visits) with Interactive Stamp Slots
    - Persistent Cart Drawer & Checkout Flow (payment.html)
    - Registration & Digital "بطاقة هومي هون" Welcome Card (register.html)
-   - Thursday Voting Pop-up Modal & Dedicated Page Sync (vote.html) + Live QR
+   - Tuesday Voting Pop-up Modal & Dedicated Page Sync (vote.html) + Live QR
    ========================================================================== */
 
-const CART_STORAGE_KEY = 'homeyhon_cart_syp_v1';
+const CART_STORAGE_KEY = 'homeyhon_cart_syp_v2';
 const USER_STORAGE_KEY = 'homeyhon_user_v1';
 const VOTE_STORAGE_KEY = 'homeyhon_thursday_vote_v1';
 const AUTO_MODAL_SEEN_KEY = 'homeyhon_vote_auto_shown_v1';
 const STAMP10_STORAGE_KEY = 'homeyhon_study10_stamps_v1';
-const DELIVERY_FEE_SYP = 5000;
+const DELIVERY_FEE_SYP = 50;
 
-const formatSYP = (amount) => `${Math.round(Number(amount) || 0).toLocaleString('en-US')} ل.س`;
+const formatSYP = (amount) => `${(Math.round((Number(amount) || 0) * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 })} ل.س`;
 
 const safeGetStorage = (key) => {
   try {
@@ -43,94 +43,102 @@ const DAILY_MENU = {
     label: 'السبت',
     subtitle: 'أطباق السبت الاقتصادية في البوفيه — طاقة مثالية لعطلة الدراسة والعمل',
     dishes: [
-      { id: 'dish-sat-1', name: 'مجدرة برغل', syp: 12750, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-sat-2', name: 'سلطة فول مدمس', syp: 15000, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-sat-3', name: 'برغل بحمص مع دبوس فروج', syp: 22500, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-sat-1', name: 'مجدرة برغل', syp: 127.5, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-sat-2', name: 'سلطة فول مدمس', syp: 150, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-sat-3', name: 'برغل بحمص مع دبوس فروج', syp: 225, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   sun: {
     label: 'الأحد',
     subtitle: 'أطباق الأحد الساخنة في البوفيه — سكب مباشر بعلب كرتون فندقي',
     dishes: [
-      { id: 'dish-sun-1', name: 'برغل ببندورة', syp: 15000, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-sun-2', name: 'بطاطا بالصينية', syp: 18750, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { id: 'dish-sun-3', name: 'رز ببازيلا مع دجاج مسحّب', syp: 24000, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-sun-1', name: 'برغل ببندورة', syp: 150, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-sun-2', name: 'بطاطا بالصينية', syp: 187.5, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-sun-3', name: 'رز ببازيلا مع دجاج مسحّب', syp: 240, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   mon: {
     label: 'الاثنين',
     subtitle: 'أطباق الاثنين الطازجة في البوفيه — بداية أسبوع مشبعة واقتصادية',
     dishes: [
-      { id: 'dish-mon-1', name: 'بطاطا مهروسة مع ثوم وزيت وخبز مقمّر', syp: 11250, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-mon-2', name: 'فاصوليا حب يخنة مع رز', syp: 17250, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { id: 'dish-mon-3', name: 'رز وفروج', syp: 26250, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-mon-1', name: 'بطاطا مهروسة مع ثوم وزيت وخبز مقمّر', syp: 112.5, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-mon-2', name: 'فاصوليا حب يخنة مع رز', syp: 172.5, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-mon-3', name: 'رز وفروج', syp: 262.5, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   tue: {
-    label: 'الثلاثاء',
-    subtitle: 'أطباق الثلاثاء البيتية في البوفيه — طبخات سورية دافئة ومغذّية',
+    label: 'الثلاثاء (يوم التصويت ⭐)',
+    subtitle: 'طبخة يختارها زبائن ومشتركو هومي هون بالتصويت الأسبوعي في البوفيه',
+    isVoteDay: true,
     dishes: [
-      { id: 'dish-tue-1', name: 'شوربة عدس', syp: 11250, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-tue-2', name: 'سبانخ ورز', syp: 20250, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { id: 'dish-tue-3', name: 'ملوخية ورز بالدجاج', syp: 24750, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-tue-1', name: 'طبق نباتي فائز بالتصويت', syp: 127.5, tier: 'طبق التوفير • تصويت', tierClass: 'eco' },
+      { id: 'dish-tue-2', name: 'شاكرية بالدجاج مع رز', syp: 262.5, tier: '★ طبق التصويت المميّز', tierClass: 'vote', featured: true }
     ]
   },
   wed: {
     label: 'الأربعاء',
     subtitle: 'أطباق الأربعاء المتنوعة في البوفيه — توازن مثالي لمنتصف الأسبوع',
     dishes: [
-      { id: 'dish-wed-1', name: 'فاصوليا خضرا بزيت وبندورة', syp: 15000, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-wed-2', name: 'سلطة تونة مشبعة', syp: 20250, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { id: 'dish-wed-3', name: 'رز بفول مع دجاج مسحّب', syp: 22500, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-wed-1', name: 'فاصوليا خضرا بزيت وبندورة', syp: 150, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-wed-2', name: 'سلطة تونة مشبعة', syp: 202.5, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-wed-3', name: 'رز بفول مع دجاج مسحّب', syp: 225, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   thu: {
-    label: 'الخميس (يوم التصويت ⭐)',
-    subtitle: 'طبخة يختارها زبائن ومشتركو هومي هون بالتصويت الأسبوعي في البوفيه',
-    isThursday: true,
+    label: 'الخميس',
+    subtitle: 'أطباق الخميس البيتية في البوفيه — طبخات سورية دافئة ومغذّية',
     dishes: [
-      { id: 'dish-thu-1', name: 'طبق نباتي فائز بالتصويت', syp: 12750, tier: 'طبق التوفير • تصويت', tierClass: 'eco' },
-      { id: 'dish-thu-2', name: 'شاكرية بالدجاج مع رز', syp: 26250, tier: '★ طبق التصويت المميّز', tierClass: 'vote', featured: true }
+      { id: 'dish-thu-1', name: 'شوربة عدس', syp: 112.5, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-thu-2', name: 'سبانخ ورز', syp: 202.5, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-thu-3', name: 'ملوخية ورز بالدجاج', syp: 247.5, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   fri: {
     label: 'الجمعة',
     subtitle: 'أطباق الجمعة الهادئة في البوفيه — خيارات خفيفة ووجبة غداء كاملة',
     dishes: [
-      { id: 'dish-fri-1', name: 'خيار بلبن - صحن كبير', syp: 11250, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-fri-2', name: 'سلطة خس وخيار - صحن كبير', syp: 11250, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-fri-3', name: 'مسبحة حمص ولبن بطحينة', syp: 18750, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { id: 'dish-fri-4', name: 'رز وفروج', syp: 26250, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-fri-1', name: 'خيار بلبن - صحن كبير', syp: 112.5, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-fri-2', name: 'سلطة خس وخيار - صحن كبير', syp: 112.5, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-fri-3', name: 'مسبحة حمص ولبن بطحينة', syp: 187.5, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-fri-4', name: 'رز وفروج', syp: 262.5, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   }
 };
 
 /* Fixed Daily Side Add-ons — SYP Only */
 const DAILY_ADDONS = [
-  { id: 'addon-1', name: 'رغيف خبز إضافي أو مقمّر', syp: 2250 },
-  { id: 'addon-2', name: 'مخلل وزيتون وحامض', syp: 3000 },
-  { id: 'addon-3', name: 'صحن لبن أو عيران', syp: 3750 },
-  { id: 'addon-4', name: 'سلطة خس وخيار جانبية', syp: 4500 },
-  { id: 'addon-5', name: 'خيار بلبن جانبي', syp: 5250 },
-  { id: 'addon-6', name: 'حصة دجاج / دبوس فروج إضافي', syp: 9750 }
+  { id: 'addon-1', name: 'رغيف خبز إضافي أو مقمّر', syp: 22.5 },
+  { id: 'addon-2', name: 'مخلل وزيتون وحامض', syp: 30 },
+  { id: 'addon-3', name: 'صحن لبن أو عيران', syp: 37.5 },
+  { id: 'addon-4', name: 'سلطة خس وخيار جانبية', syp: 45 },
+  { id: 'addon-5', name: 'خيار بلبن جانبي', syp: 52.5 },
+  { id: 'addon-6', name: 'حصة دجاج / دبوس فروج إضافي', syp: 97.5 }
 ];
 
 /* Upper-Floor Study Café Drinks & Daily Study Passes — SYP Only */
 const CAFE_DRINKS = [
-  { id: 'drink-1', name: 'عبوة ماء (0.5 لتر)', icon: '💧', syp: 8000 },
-  { id: 'drink-2', name: 'كولا ومشروبات غازية', icon: '🥤', syp: 11000 },
-  { id: 'drink-3', name: 'شاي / متة', icon: '🍵', syp: 15000 },
-  { id: 'drink-4', name: 'قهوة تركية / نسكافيه', icon: '☕', syp: 15000 },
-  { id: 'drink-5', name: 'كابتشينو / مشروبات ساخنة خاصة', icon: '🥛', syp: 20000, special: true }
+  { id: 'drink-1', name: 'عبوة ماء (0.5 لتر)', icon: '💧', syp: 80 },
+  { id: 'drink-2', name: 'كولا ومشروبات غازية', icon: '🥤', syp: 110 },
+  { id: 'drink-3', name: 'شاي / متة', icon: '🍵', syp: 150 },
+  { id: 'drink-4', name: 'قهوة تركية / نسكافيه', icon: '☕', syp: 150 },
+  { id: 'drink-5', name: 'كابتشينو / مشروبات ساخنة خاصة', icon: '🥛', syp: 200, special: true }
 ];
 
 const STUDY_PASSES = [
+  {
+    id: 'pass-student',
+    tier: 'تذكرة الطالب 🎓',
+    name: 'تذكرة الطالب اليومية — بدون مشروب',
+    desc: 'دخول يومي للطلاب بدون مشروب — المشروبات تُدفع بشكل منفصل حسب الرغبة',
+    syp: 100,
+    full: false
+  },
   {
     id: 'pass-basic',
     tier: 'الفئة الأساسية',
     name: 'تذكرة الدراسة اليومية — الفئة الأساسية',
     desc: 'دخول يومي + ماء أو كولا',
-    syp: 22500,
+    syp: 225,
     full: false
   },
   {
@@ -138,7 +146,7 @@ const STUDY_PASSES = [
     tier: 'الفئة الكاملة ★',
     name: 'تذكرة الدراسة اليومية — الفئة الكاملة',
     desc: 'دخول يومي + مشروب ساخن مجاني',
-    syp: 30000,
+    syp: 300,
     full: true
   }
 ];
@@ -148,39 +156,39 @@ const PREPAID_CARDS = {
   'card-buffet-5': {
     id: 'card-buffet-5',
     name: 'بطاقة البوفيه — 5 وجبات (صالحة 60 يوماً)',
-    syp: 101250,
+    syp: 1012.5,
     category: 'stamp-card',
     isStampCard: true
   },
   'card-buffet-10': {
     id: 'card-buffet-10',
     name: 'بطاقة البوفيه — 10 وجبات (صالحة 60 يوماً)',
-    syp: 195000,
+    syp: 1950,
     category: 'stamp-card',
     isStampCard: true
   },
   'card-study-5': {
     id: 'card-study-5',
     name: 'بطاقة الدراسة — 5 زيارات (صالحة 60 يوماً)',
-    syp: 120000,
+    syp: 1200,
     category: 'stamp-card',
     isStampCard: true
   },
   'card-study-10': {
     id: 'card-study-10',
     name: 'بطاقة الدراسة والعمل — 10 زيارات ★ + وجبة مجانية',
-    syp: 225000,
+    syp: 2250,
     category: 'stamp-card',
     isStampCard: true
   }
 };
 
-/* Thursday Voting Dishes — SYP Only */
+/* Tuesday Voting Dishes — SYP Only */
 const VOTE_DISHES = [
-  { id: 'shakriyeh', name: 'شاكرية بالدجاج مع رز', emoji: '🍗', votes: 46, syp: 26250 },
-  { id: 'kabsa', name: 'كبسة دجاج', emoji: '🍛', votes: 29, syp: 26250 },
-  { id: 'mulukhiyah', name: 'ملوخية ورز بالدجاج', emoji: '🌿', votes: 22, syp: 24750 },
-  { id: 'fasolia', name: 'فاصولياء حب ورز', emoji: '🍲', votes: 14, syp: 17250 }
+  { id: 'shakriyeh', name: 'شاكرية بالدجاج مع رز', emoji: '🍗', votes: 46, syp: 262.5 },
+  { id: 'kabsa', name: 'كبسة دجاج', emoji: '🍛', votes: 29, syp: 262.5 },
+  { id: 'mulukhiyah', name: 'ملوخية ورز بالدجاج', emoji: '🌿', votes: 22, syp: 247.5 },
+  { id: 'fasolia', name: 'فاصولياء حب ورز', emoji: '🍲', votes: 14, syp: 172.5 }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -624,13 +632,13 @@ document.addEventListener('DOMContentLoaded', () => {
       )
       .join('');
 
-    const thursdayCta = data.isThursday
+    const voteDayCta = data.isVoteDay
       ? `
-        <div class="thursday-cta-bar">
-          <p><strong>شارك باختيار طبخة الخميس القادم!</strong> صوتك بيحدد شو رح نطبخ الأسبوع الجاي في البوفيه.</p>
+        <div class="vote-day-cta-bar">
+          <p><strong>شارك باختيار طبخة الثلاثاء القادم!</strong> صوتك بيحدد شو رح نطبخ الأسبوع الجاي في البوفيه.</p>
           <button type="button" class="btn btn-yellow btn-sm" data-open-vote>
             <span aria-hidden="true">🗳️</span>
-            <span>صوّت لطبخة الخميس القادم</span>
+            <span>صوّت لطبخة الثلاثاء القادم</span>
           </button>
         </div>
       `
@@ -646,7 +654,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="day-dishes-grid ${gridClass}">
         ${dishesMarkup}
       </div>
-      ${thursdayCta}
+      ${voteDayCta}
     `;
 
     dayBoard.querySelectorAll('[data-open-vote]').forEach((btn) => {
@@ -1085,7 +1093,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------------------------
-  // 12. Thursday Dish Voting (Shared State Across Pop-up Modal & vote.html)
+  // 12. Tuesday Dish Voting (Shared State Across Pop-up Modal & vote.html)
   // --------------------------------------------------------------------------
   const voteModal = document.getElementById('voteModal');
   const voteModalClose = document.getElementById('voteModalClose');
@@ -1138,9 +1146,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const saved = getSavedVote();
     if (!floatingVoteBtn) return;
     if (saved) {
-      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">✅</span><span>تم تصويتك للخميس • شاهد النتائج</span>`;
+      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">✅</span><span>تم تصويتك للثلاثاء • شاهد النتائج</span>`;
     } else {
-      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">🗳️</span><span>شو حابب ناكل الخميس؟ صوّت الآن!</span>`;
+      floatingVoteBtn.innerHTML = `<span class="floating-vote-icon" aria-hidden="true">🗳️</span><span>شو حابب ناكل الثلاثاء؟ صوّت الآن!</span>`;
     }
   };
 
@@ -1192,7 +1200,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (hasVoted) {
       const chosen = VOTE_DISHES.find((d) => d.id === savedVote);
-      if (statusEl) statusEl.textContent = `يسلمو! تم تسجيل صوتك لـ «${chosen ? chosen.name : ''}» بنجاح 🎉 بنشوفك الخميس!`;
+      if (statusEl) statusEl.textContent = `يسلمو! تم تسجيل صوتك لـ «${chosen ? chosen.name : ''}» بنجاح 🎉 بنشوفك الثلاثاء!`;
       if (confirmBtnEl) confirmBtnEl.hidden = true;
       if (resetBtnEl) resetBtnEl.hidden = false;
 
@@ -1287,7 +1295,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setSavedVote(selectedDishId);
     renderAllVoteViews(true);
     launchConfetti(layer);
-    showToast('يسلمو! تم تسجيل صوتك بنجاح 🎉 بنشوفك الخميس!');
+    showToast('يسلمو! تم تسجيل صوتك بنجاح 🎉 بنشوفك الثلاثاء!');
   };
 
   const handleResetVote = () => {
