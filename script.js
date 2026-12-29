@@ -98,8 +98,6 @@ const DAILY_MENU = {
     label: 'الجمعة',
     subtitle: 'أطباق الجمعة الهادئة في البوفيه — خيارات خفيفة ووجبة غداء كاملة',
     dishes: [
-      { id: 'dish-fri-1', name: 'خيار بلبن - صحن كبير', syp: 120, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-fri-2', name: 'سلطة خس وخيار - صحن كبير', syp: 120, tier: 'طبق التوفير', tierClass: 'eco' },
       { id: 'dish-fri-3', name: 'مسبحة حمص ولبن بطحينة', syp: 190, tier: 'الفئة الوسطى', tierClass: 'mid' },
       { id: 'dish-fri-4', name: 'رز وفروج', syp: 270, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
@@ -108,8 +106,6 @@ const DAILY_MENU = {
 
 /* Fixed Daily Side Add-ons — SYP Only */
 const DAILY_ADDONS = [
-  { id: 'addon-1', name: 'رغيف خبز إضافي أو مقمّر', syp: 30 },
-  { id: 'addon-2', name: 'مخلل وزيتون وحامض', syp: 30 },
   { id: 'addon-3', name: 'صحن لبن أو عيران', syp: 40 },
   { id: 'addon-4', name: 'سلطة خس وخيار جانبية', syp: 50 },
   { id: 'addon-5', name: 'خيار بلبن جانبي', syp: 60 },
@@ -133,22 +129,6 @@ const STUDY_PASSES = [
     desc: 'دخول يومي للطلاب بدون مشروب — المشروبات تُدفع بشكل منفصل حسب الرغبة',
     syp: 100,
     full: false
-  },
-  {
-    id: 'pass-basic',
-    tier: 'الفئة الأساسية',
-    name: 'تذكرة الدراسة اليومية — الفئة الأساسية',
-    desc: 'دخول يومي + ماء أو كولا',
-    syp: 230,
-    full: false
-  },
-  {
-    id: 'pass-full',
-    tier: 'الفئة الكاملة ★',
-    name: 'تذكرة الدراسة اليومية — الفئة الكاملة',
-    desc: 'دخول يومي + مشروب ساخن مجاني',
-    syp: 300,
-    full: true
   }
 ];
 
@@ -157,14 +137,14 @@ const PREPAID_CARDS = {
   'card-buffet-5': {
     id: 'card-buffet-5',
     name: 'بطاقة البوفيه — 5 وجبات (صالحة 60 يوماً)',
-    syp: 1050,
+    syp: 900,
     category: 'stamp-card',
     isStampCard: true
   },
   'card-buffet-10': {
     id: 'card-buffet-10',
     name: 'بطاقة البوفيه — 10 وجبات (صالحة 60 يوماً)',
-    syp: 2000,
+    syp: 1700,
     category: 'stamp-card',
     isStampCard: true
   },
