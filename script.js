@@ -13,9 +13,10 @@ const USER_STORAGE_KEY = 'homeyhon_user_v1';
 const VOTE_STORAGE_KEY = 'homeyhon_thursday_vote_v1';
 const AUTO_MODAL_SEEN_KEY = 'homeyhon_vote_auto_shown_v1';
 const STAMP10_STORAGE_KEY = 'homeyhon_study10_stamps_v1';
+const FEEDBACK_STORAGE_KEY = 'homeyhon_feedback_v1';
 const DELIVERY_FEE_SYP = 50;
 
-const formatSYP = (amount) => `${(Math.round((Number(amount) || 0) * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 })} ل.س`;
+const formatSYP = (amount) => `${Math.round(Number(amount) || 0)} ل.س`;
 
 const safeGetStorage = (key) => {
   try {
@@ -43,9 +44,9 @@ const DAILY_MENU = {
     label: 'السبت',
     subtitle: 'أطباق السبت الاقتصادية في البوفيه — طاقة مثالية لعطلة الدراسة والعمل',
     dishes: [
-      { id: 'dish-sat-1', name: 'مجدرة برغل', syp: 127.5, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-sat-1', name: 'مجدرة برغل', syp: 130, tier: 'طبق التوفير', tierClass: 'eco' },
       { id: 'dish-sat-2', name: 'سلطة فول مدمس', syp: 150, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-sat-3', name: 'برغل بحمص مع دبوس فروج', syp: 225, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-sat-3', name: 'برغل بحمص مع دبوس فروج', syp: 230, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   sun: {
@@ -53,7 +54,7 @@ const DAILY_MENU = {
     subtitle: 'أطباق الأحد الساخنة في البوفيه — سكب مباشر بعلب كرتون فندقي',
     dishes: [
       { id: 'dish-sun-1', name: 'برغل ببندورة', syp: 150, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-sun-2', name: 'بطاطا بالصينية', syp: 187.5, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-sun-2', name: 'بطاطا بالصينية', syp: 190, tier: 'الفئة الوسطى', tierClass: 'mid' },
       { id: 'dish-sun-3', name: 'رز ببازيلا مع دجاج مسحّب', syp: 240, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
@@ -61,9 +62,9 @@ const DAILY_MENU = {
     label: 'الاثنين',
     subtitle: 'أطباق الاثنين الطازجة في البوفيه — بداية أسبوع مشبعة واقتصادية',
     dishes: [
-      { id: 'dish-mon-1', name: 'بطاطا مهروسة مع ثوم وزيت وخبز مقمّر', syp: 112.5, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-mon-2', name: 'فاصوليا حب يخنة مع رز', syp: 172.5, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { id: 'dish-mon-3', name: 'رز وفروج', syp: 262.5, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-mon-1', name: 'بطاطا مهروسة مع ثوم وزيت وخبز مقمّر', syp: 120, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-mon-2', name: 'فاصوليا حب يخنة مع رز', syp: 180, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-mon-3', name: 'رز وفروج', syp: 270, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   tue: {
@@ -71,8 +72,8 @@ const DAILY_MENU = {
     subtitle: 'طبخة يختارها زبائن ومشتركو هومي هون بالتصويت الأسبوعي في البوفيه',
     isVoteDay: true,
     dishes: [
-      { id: 'dish-tue-1', name: 'طبق نباتي فائز بالتصويت', syp: 127.5, tier: 'طبق التوفير • تصويت', tierClass: 'eco' },
-      { id: 'dish-tue-2', name: 'شاكرية بالدجاج مع رز', syp: 262.5, tier: '★ طبق التصويت المميّز', tierClass: 'vote', featured: true }
+      { id: 'dish-tue-1', name: 'طبق نباتي فائز بالتصويت', syp: 130, tier: 'طبق التوفير • تصويت', tierClass: 'eco' },
+      { id: 'dish-tue-2', name: 'شاكرية بالدجاج مع رز', syp: 270, tier: '★ طبق التصويت المميّز', tierClass: 'vote', featured: true }
     ]
   },
   wed: {
@@ -80,39 +81,39 @@ const DAILY_MENU = {
     subtitle: 'أطباق الأربعاء المتنوعة في البوفيه — توازن مثالي لمنتصف الأسبوع',
     dishes: [
       { id: 'dish-wed-1', name: 'فاصوليا خضرا بزيت وبندورة', syp: 150, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-wed-2', name: 'سلطة تونة مشبعة', syp: 202.5, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { id: 'dish-wed-3', name: 'رز بفول مع دجاج مسحّب', syp: 225, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-wed-2', name: 'سلطة تونة مشبعة', syp: 210, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-wed-3', name: 'رز بفول مع دجاج مسحّب', syp: 230, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   thu: {
     label: 'الخميس',
     subtitle: 'أطباق الخميس البيتية في البوفيه — طبخات سورية دافئة ومغذّية',
     dishes: [
-      { id: 'dish-thu-1', name: 'شوربة عدس', syp: 112.5, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-thu-2', name: 'سبانخ ورز', syp: 202.5, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { id: 'dish-thu-3', name: 'ملوخية ورز بالدجاج', syp: 247.5, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-thu-1', name: 'شوربة عدس', syp: 120, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-thu-2', name: 'سبانخ ورز', syp: 210, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-thu-3', name: 'ملوخية ورز بالدجاج', syp: 250, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   },
   fri: {
     label: 'الجمعة',
     subtitle: 'أطباق الجمعة الهادئة في البوفيه — خيارات خفيفة ووجبة غداء كاملة',
     dishes: [
-      { id: 'dish-fri-1', name: 'خيار بلبن - صحن كبير', syp: 112.5, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-fri-2', name: 'سلطة خس وخيار - صحن كبير', syp: 112.5, tier: 'طبق التوفير', tierClass: 'eco' },
-      { id: 'dish-fri-3', name: 'مسبحة حمص ولبن بطحينة', syp: 187.5, tier: 'الفئة الوسطى', tierClass: 'mid' },
-      { id: 'dish-fri-4', name: 'رز وفروج', syp: 262.5, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
+      { id: 'dish-fri-1', name: 'خيار بلبن - صحن كبير', syp: 120, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-fri-2', name: 'سلطة خس وخيار - صحن كبير', syp: 120, tier: 'طبق التوفير', tierClass: 'eco' },
+      { id: 'dish-fri-3', name: 'مسبحة حمص ولبن بطحينة', syp: 190, tier: 'الفئة الوسطى', tierClass: 'mid' },
+      { id: 'dish-fri-4', name: 'رز وفروج', syp: 270, tier: 'بروتين ووجبة كاملة', tierClass: 'pro' }
     ]
   }
 };
 
 /* Fixed Daily Side Add-ons — SYP Only */
 const DAILY_ADDONS = [
-  { id: 'addon-1', name: 'رغيف خبز إضافي أو مقمّر', syp: 22.5 },
+  { id: 'addon-1', name: 'رغيف خبز إضافي أو مقمّر', syp: 30 },
   { id: 'addon-2', name: 'مخلل وزيتون وحامض', syp: 30 },
-  { id: 'addon-3', name: 'صحن لبن أو عيران', syp: 37.5 },
-  { id: 'addon-4', name: 'سلطة خس وخيار جانبية', syp: 45 },
-  { id: 'addon-5', name: 'خيار بلبن جانبي', syp: 52.5 },
-  { id: 'addon-6', name: 'حصة دجاج / دبوس فروج إضافي', syp: 97.5 }
+  { id: 'addon-3', name: 'صحن لبن أو عيران', syp: 40 },
+  { id: 'addon-4', name: 'سلطة خس وخيار جانبية', syp: 50 },
+  { id: 'addon-5', name: 'خيار بلبن جانبي', syp: 60 },
+  { id: 'addon-6', name: 'حصة دجاج / دبوس فروج إضافي', syp: 100 }
 ];
 
 /* Upper-Floor Study Café Drinks & Daily Study Passes — SYP Only */
@@ -138,7 +139,7 @@ const STUDY_PASSES = [
     tier: 'الفئة الأساسية',
     name: 'تذكرة الدراسة اليومية — الفئة الأساسية',
     desc: 'دخول يومي + ماء أو كولا',
-    syp: 225,
+    syp: 230,
     full: false
   },
   {
@@ -156,14 +157,14 @@ const PREPAID_CARDS = {
   'card-buffet-5': {
     id: 'card-buffet-5',
     name: 'بطاقة البوفيه — 5 وجبات (صالحة 60 يوماً)',
-    syp: 1012.5,
+    syp: 1050,
     category: 'stamp-card',
     isStampCard: true
   },
   'card-buffet-10': {
     id: 'card-buffet-10',
     name: 'بطاقة البوفيه — 10 وجبات (صالحة 60 يوماً)',
-    syp: 1950,
+    syp: 2000,
     category: 'stamp-card',
     isStampCard: true
   },
@@ -177,7 +178,7 @@ const PREPAID_CARDS = {
   'card-study-10': {
     id: 'card-study-10',
     name: 'بطاقة الدراسة والعمل — 10 زيارات ★ + وجبة مجانية',
-    syp: 2250,
+    syp: 2300,
     category: 'stamp-card',
     isStampCard: true
   }
@@ -185,10 +186,10 @@ const PREPAID_CARDS = {
 
 /* Tuesday Voting Dishes — SYP Only */
 const VOTE_DISHES = [
-  { id: 'shakriyeh', name: 'شاكرية بالدجاج مع رز', emoji: '🍗', votes: 46, syp: 262.5 },
-  { id: 'kabsa', name: 'كبسة دجاج', emoji: '🍛', votes: 29, syp: 262.5 },
-  { id: 'mulukhiyah', name: 'ملوخية ورز بالدجاج', emoji: '🌿', votes: 22, syp: 247.5 },
-  { id: 'fasolia', name: 'فاصولياء حب ورز', emoji: '🍲', votes: 14, syp: 172.5 }
+  { id: 'shakriyeh', name: 'شاكرية بالدجاج مع رز', emoji: '🍗', votes: 46, syp: 270 },
+  { id: 'kabsa', name: 'كبسة دجاج', emoji: '🍛', votes: 29, syp: 270 },
+  { id: 'mulukhiyah', name: 'ملوخية ورز بالدجاج', emoji: '🌿', votes: 22, syp: 250 },
+  { id: 'fasolia', name: 'فاصولياء حب ورز', emoji: '🍲', votes: 14, syp: 180 }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1317,7 +1318,224 @@ document.addEventListener('DOMContentLoaded', () => {
       renderAllCartViews();
     }
     if (e.key === USER_STORAGE_KEY) syncUserGreeting();
+    if (e.key === FEEDBACK_STORAGE_KEY && typeof renderFeedbackList === 'function') {
+      renderFeedbackList();
+    }
   });
+
+  // --------------------------------------------------------------------------
+  // 13. Contact, Feedback & Recommendations Form (index.html#contact)
+  // --------------------------------------------------------------------------
+  const contactForm = document.getElementById('contactForm');
+  const recentFeedbackList = document.getElementById('recentFeedbackList');
+  const feedbackCountPill = document.getElementById('feedbackCountPill');
+  const clearFeedbackBtn = document.getElementById('clearFeedbackBtn');
+  const contactSuccessBanner = document.getElementById('contactSuccessBanner');
+
+  const DEFAULT_FEEDBACK = [
+    {
+      id: 'seed-1',
+      name: 'نور الحمصي',
+      type: 'اقتراح طبخة جديدة',
+      area: 'الطابق السفلي — البوفيه اليومي',
+      rating: 5,
+      message: 'يا ريت تضيفوا «مقلوبة باذنجان بالدجاج» لتصويت الثلاثاء القادم! الأكل بيتي ونظيف والأسعار ممتازة للطلاب.',
+      dateLabel: 'منذ يومين',
+      isUser: false
+    },
+    {
+      id: 'seed-2',
+      name: 'طارق العلي',
+      type: 'تقييم وملاحظات',
+      area: 'الطابق العلوي — Study Café',
+      rating: 5,
+      message: 'الهدوء والطاقة الشمسية 24/7 بالطابق العلوي خلّوني أخلص مشروعي بلا انقطاع. تذكرة الطالب فكرة رائعة!',
+      dateLabel: 'منذ 4 أيام',
+      isUser: false
+    }
+  ];
+
+  const escapeHtml = (str) =>
+    String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const loadUserFeedback = () => {
+    const raw = safeGetStorage(FEEDBACK_STORAGE_KEY);
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  };
+
+  const saveUserFeedback = (items) => {
+    safeSetStorage(FEEDBACK_STORAGE_KEY, JSON.stringify(items));
+  };
+
+  const renderFeedbackList = () => {
+    if (!recentFeedbackList) return;
+    const userItems = loadUserFeedback();
+    const allItems = [...userItems, ...DEFAULT_FEEDBACK];
+
+    if (feedbackCountPill) feedbackCountPill.textContent = String(allItems.length);
+    if (clearFeedbackBtn) clearFeedbackBtn.hidden = userItems.length === 0;
+
+    recentFeedbackList.innerHTML = allItems
+      .map((item) => {
+        const stars = item.rating > 0 ? '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating) : '';
+        return `
+          <article class="feedback-item ${item.isUser ? 'feedback-item--new' : ''}">
+            <div class="feedback-item-top">
+              <strong class="feedback-item-author">${escapeHtml(item.name || 'زائر هومي هون')}</strong>
+              <span class="feedback-item-badges">
+                <span class="feedback-type-tag">${escapeHtml(item.type)}</span>
+                ${item.isUser ? '<span class="feedback-new-tag">جديد ✓</span>' : ''}
+              </span>
+            </div>
+            ${stars ? `<div class="feedback-item-stars" aria-label="التقييم ${item.rating} من 5">${stars}</div>` : ''}
+            <p class="feedback-item-msg">${escapeHtml(item.message)}</p>
+            <div class="feedback-item-meta">
+              <span>${escapeHtml(item.area)}</span>
+              <span>${escapeHtml(item.dateLabel || 'الآن')}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  };
+
+  if (contactForm) {
+    const contactName = document.getElementById('contactName');
+    const contactPhone = document.getElementById('contactPhone');
+    const contactArea = document.getElementById('contactArea');
+    const contactMessage = document.getElementById('contactMessage');
+    const contactCharCount = document.getElementById('contactCharCount');
+    const starContainer = document.getElementById('contactStarRating');
+    const ratingLabel = document.getElementById('contactRatingLabel');
+    const starBtns = starContainer ? Array.from(starContainer.querySelectorAll('.star-btn')) : [];
+
+    let selectedRating = 0;
+    const ratingTexts = {
+      0: 'اختر تقييمك (اختياري)',
+      1: '1 / 5 — يحتاج لتحسين',
+      2: '2 / 5 — مقبول',
+      3: '3 / 5 — جيد',
+      4: '4 / 5 — جيد جداً',
+      5: '5 / 5 — ممتاز!'
+    };
+
+    const syncStars = (hoverVal = 0) => {
+      const displayVal = hoverVal || selectedRating;
+      starBtns.forEach((btn) => {
+        const val = Number(btn.getAttribute('data-rating'));
+        btn.classList.toggle('is-active', val <= selectedRating);
+        btn.classList.toggle('is-hovered', hoverVal > 0 && val <= hoverVal);
+        btn.setAttribute('aria-pressed', String(val <= selectedRating));
+      });
+      if (ratingLabel) ratingLabel.textContent = ratingTexts[displayVal] || ratingTexts[0];
+    };
+
+    starBtns.forEach((btn) => {
+      const val = Number(btn.getAttribute('data-rating'));
+      btn.addEventListener('mouseenter', () => syncStars(val));
+      btn.addEventListener('click', () => {
+        selectedRating = selectedRating === val ? 0 : val;
+        syncStars(0);
+      });
+    });
+    if (starContainer) {
+      starContainer.addEventListener('mouseleave', () => syncStars(0));
+    }
+
+    // Category pill visual sync
+    const syncContactTypePills = () => {
+      contactForm.querySelectorAll('input[name="contactType"]').forEach((radio) => {
+        const pill = radio.closest('.contact-type-pill');
+        if (pill) pill.classList.toggle('is-selected', radio.checked);
+      });
+    };
+    contactForm.querySelectorAll('input[name="contactType"]').forEach((radio) => {
+      radio.addEventListener('change', syncContactTypePills);
+    });
+
+    // Character counter
+    if (contactMessage && contactCharCount) {
+      const updateCharCount = () => {
+        contactCharCount.textContent = `${contactMessage.value.length} / 500`;
+      };
+      contactMessage.addEventListener('input', updateCharCount);
+      updateCharCount();
+    }
+
+    // Pre-fill from registered user if available
+    const savedUser = getSavedUser();
+    if (savedUser) {
+      if (contactName && !contactName.value) contactName.value = savedUser.name || '';
+      if (contactPhone && !contactPhone.value) contactPhone.value = savedUser.phone || '';
+    }
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const message = (contactMessage?.value || '').trim();
+      if (!message) {
+        showToast('يرجى كتابة رسالتك أو اقتراحك قبل الإرسال.');
+        contactMessage?.focus();
+        return;
+      }
+
+      const name = (contactName?.value || '').trim() || 'زائر هومي هون';
+      const contact = (contactPhone?.value || '').trim();
+      const type = contactForm.querySelector('input[name="contactType"]:checked')?.value || 'اقتراح وتوصية';
+      const area = contactArea?.value || 'عام / هومي هون بالكامل';
+
+      const newEntry = {
+        id: `fb-${Date.now()}`,
+        name,
+        contact,
+        type,
+        area,
+        rating: selectedRating,
+        message,
+        dateLabel: 'الآن',
+        isUser: true
+      };
+
+      const existing = loadUserFeedback();
+      existing.unshift(newEntry);
+      saveUserFeedback(existing.slice(0, 20));
+      renderFeedbackList();
+
+      if (contactSuccessBanner) {
+        contactSuccessBanner.textContent = `شكراً لك يا ${name}! تم استلام ${type} بنجاح وإضافته إلى قائمة المقترحات 🎉`;
+        contactSuccessBanner.hidden = false;
+      }
+
+      if (contactMessage) {
+        contactMessage.value = '';
+        if (contactCharCount) contactCharCount.textContent = '0 / 500';
+      }
+      selectedRating = 0;
+      syncStars(0);
+      showToast('تم إرسال رسالتك واقتراحك بنجاح! شكراً لمشاركتك 💛');
+    });
+
+    if (clearFeedbackBtn) {
+      clearFeedbackBtn.addEventListener('click', () => {
+        safeSetStorage(FEEDBACK_STORAGE_KEY, null);
+        renderFeedbackList();
+        if (contactSuccessBanner) contactSuccessBanner.hidden = true;
+        showToast('تم مسح مشاركاتك التجريبية.');
+      });
+    }
+
+    renderFeedbackList();
+  }
 
   renderAllCartViews();
   renderAllVoteViews(false);
