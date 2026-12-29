@@ -307,14 +307,20 @@ ul {
 
 @media (max-width: 640px) {
   .project-banner-inner {
+    flex-direction: column;
     justify-content: center;
     text-align: center;
+    gap: 0.65rem;
+  }
+  .project-banner-uni {
+    flex-direction: column;
+    gap: 0.35rem;
   }
   .project-banner-meta {
     justify-content: center;
   }
   .project-banner-logo {
-    width: 52px;
+    width: 56px;
   }
 }
 
